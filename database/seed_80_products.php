@@ -35,7 +35,7 @@ $products = [
     'meaning' => 'Tượng trưng cho niềm tin, ý chí vươn lên và lời chúc tuổi mới luôn ngập tràn ánh nắng rạng rỡ.',
     'care_guide' => 'Cắt vát gốc 45 độ, thay nước sạch mỗi ngày, cho thêm 1 viên dưỡng hoa.',
     'tags' => 'Bán chạy, Tặng bạn bè, Giao 60 phút',
-    'thumbnail' => 'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD005/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 114
@@ -61,7 +61,7 @@ $products = [
     'meaning' => 'Gửi trao sự ngọt ngào, ấm áp và lời chúc sinh nhật an yên, hạnh phúc tròn đầy.',
     'care_guide' => 'Châm nước mát vào xốp Oasis 1 lần/ngày vào buổi sáng sớm.',
     'tags' => 'Mẫu VIP, Tặng mẹ / Đồng nghiệp',
-    'thumbnail' => 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD006/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 86
@@ -87,7 +87,7 @@ $products = [
     'meaning' => 'Vẻ đẹp ngây thơ, sự chân thành và những tình cảm mộc mạc, bình dị.',
     'care_guide' => 'Cắm vào bình gốm miệng rộng, thay nước 2 ngày/lần.',
     'tags' => 'Được yêu thích, Tặng bạn thân',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD007/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 92
@@ -113,7 +113,7 @@ $products = [
     'meaning' => 'Món quà vừa đẹp sang trọng vừa thực tế và giàu dinh dưỡng tốt cho sức khỏe.',
     'care_guide' => 'Bảo quản nơi thoáng mát hoặc ngăn mát tủ lạnh.',
     'tags' => 'Mẫu VIP, Tặng sếp / Đối tác',
-    'thumbnail' => 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/combos/PRD008/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 45
@@ -139,7 +139,7 @@ $products = [
     'meaning' => 'Tượng trưng cho sự gắn bó thấu hiểu và nét tươi trẻ rạng rỡ của phái đẹp.',
     'care_guide' => 'Tulip ưa lạnh, nên cho vài viên đá nhỏ vào nước cắm.',
     'tags' => 'Xu hướng 2026, Tặng người yêu',
-    'thumbnail' => 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD023/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 68
@@ -165,7 +165,7 @@ $products = [
     'meaning' => 'Chúc tuổi mới luôn bay bổng, tràn ngập sắc màu cổ tích và điều ước thành hiện thực.',
     'care_guide' => 'Có thể để khô tự nhiên trong phòng máy lạnh chơi được từ 1-2 năm.',
     'tags' => 'Chụp ảnh hot trend, Để khô được lâu',
-    'thumbnail' => 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD024/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 77
@@ -191,7 +191,7 @@ $products = [
     'meaning' => 'Cầu chúc một tuổi mới thật bình an, nhẹ nhàng như hương đồng gió nội.',
     'care_guide' => 'Tưới nước vừa ẩm xốp mỗi buổi sáng.',
     'tags' => 'Nhẹ nhàng, Giá mềm',
-    'thumbnail' => 'https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD025/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 53
@@ -217,7 +217,7 @@ $products = [
     'meaning' => 'Tượng trưng cho sự sang trọng, quý phái và lời chúc thành công viên mãn.',
     'care_guide' => 'Bảo quản nơi thoáng gió, tránh phơi trước quạt gió mạnh.',
     'tags' => 'Hoa nhập khẩu, Bán chạy',
-    'thumbnail' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD026/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 64
@@ -243,7 +243,7 @@ $products = [
     'meaning' => 'Gửi gắm lòng biết ơn chân thành và niềm hy vọng vào những điều tốt đẹp.',
     'care_guide' => 'Xịt phun sương trực tiếp lên cánh hoa để hoa ngậm nước tươi lâu.',
     'tags' => 'Thanh lịch, Tặng bạn bè',
-    'thumbnail' => 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD027/main.webp',
     'is_featured' => 0,
     'rating' => 4.7,
     'reviews_count' => 41
@@ -269,7 +269,7 @@ $products = [
     'meaning' => 'Chiêu nạp sinh khí tích cực, xua tan áp lực công việc hàng ngày.',
     'care_guide' => 'Châm nước mát vào miệng bình mỗi ngày 100ml.',
     'tags' => 'Để bàn làm việc, Tươi lâu',
-    'thumbnail' => 'https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/vases/PRD028/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 38
@@ -295,7 +295,7 @@ $products = [
     'meaning' => 'Món quà sinh nhật thời thượng, tinh tế và bảo quản hoa nguyên vẹn tuyệt đối.',
     'care_guide' => 'Mở nắp châm nước vào xốp ẩm 2 ngày một lần.',
     'tags' => 'Mẫu VIP, Có đèn LED',
-    'thumbnail' => 'https://images.unsplash.com/photo-1548094891-c4969f91e32c?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-boxes/PRD029/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 59
@@ -321,7 +321,7 @@ $products = [
     'meaning' => 'Đúng như tên gọi Cát Tường mang ý nghĩa đem lại điều tốt lành và êm ả.',
     'care_guide' => 'Rửa sạch cọng hoa trước khi cắm lại vào bình.',
     'tags' => 'Thanh lịch, Giá tốt',
-    'thumbnail' => 'https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD030/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 47
@@ -347,7 +347,7 @@ $products = [
     'meaning' => 'Món quà xinh xắn gửi lời chúc sinh nhật giản dị nhưng tràn ngập niềm vui.',
     'care_guide' => 'Cắm vào ly thủy tinh để bàn học.',
     'tags' => 'Bình dân, Học sinh / Sinh viên',
-    'thumbnail' => 'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD031/main.webp',
     'is_featured' => 0,
     'rating' => 4.7,
     'reviews_count' => 88
@@ -373,7 +373,7 @@ $products = [
     'meaning' => 'Biểu tượng của sự quyền quý, cao sang và lời chúc sức khỏe dồi dào.',
     'care_guide' => 'Châm nước lạnh 1 lần/ngày vào xốp cắm.',
     'tags' => 'Cao cấp, Tặng sếp nữ',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD032/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 34
@@ -399,7 +399,7 @@ $products = [
     'meaning' => 'Gửi trọn tình cảm dịu dàng, chu đáo đến người phụ nữ bạn yêu quý.',
     'care_guide' => 'Cắt tỉa bớt lá ngập nước để tránh thối nước cắm.',
     'tags' => 'Thanh lịch, Bán chạy',
-    'thumbnail' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD033/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 51
@@ -429,7 +429,7 @@ $products = [
     'meaning' => 'Con số 99 tượng trưng cho lời thề nguyền son sắt, tình yêu trường cửu bất diệt.',
     'care_guide' => 'Để nguyên bó cắm vào bình cao cổ chứa nhiều nước.',
     'tags' => 'Tuyệt phẩm cầu hôn, Đẳng cấp VIP',
-    'thumbnail' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD009/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 142
@@ -455,7 +455,7 @@ $products = [
     'meaning' => 'Em là nàng thơ duy nhất trong lòng anh, kiêu sa và thuần khiết.',
     'care_guide' => 'Thay nước 1 lần mỗi ngày.',
     'tags' => 'Mẫu Hot Valentine, Bạn gái thích',
-    'thumbnail' => 'https://images.unsplash.com/photo-1548094891-c4969f91e32c?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD010/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 96
@@ -481,7 +481,7 @@ $products = [
     'meaning' => 'Gửi gắm cả sự ngọt ngào của vị giác và say đắm của thị giác đến người thương.',
     'care_guide' => 'Bảo quản nơi khô ráo, tránh ánh nắng làm chảy socola.',
     'tags' => 'Quà tặng Valentine, Kèm socola',
-    'thumbnail' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/combos/PRD011/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 84
@@ -507,7 +507,7 @@ $products = [
     'meaning' => 'Tình yêu của anh dành cho em trong sáng và nguyên vẹn như ngày đầu.',
     'care_guide' => 'Treo ngược trong phòng thoáng khí sẽ khô tự nhiên rất đẹp.',
     'tags' => 'Kỷ niệm ngày yêu, Bán chạy',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD012/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 79
@@ -533,7 +533,7 @@ $products = [
     'meaning' => 'Lời tỏ tình chân thành nhất: Dù thế nào anh vẫn mãi yêu em.',
     'care_guide' => 'Thay nước sạch mỗi ngày, tránh để gió điều hòa phả thẳng vào hoa.',
     'tags' => 'Tỏ tình, Cầu hôn',
-    'thumbnail' => 'https://images.unsplash.com/photo-1548094891-c4969f91e32c?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD038/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 58
@@ -559,7 +559,7 @@ $products = [
     'meaning' => 'Tình yêu cao thượng, sự trân trọng tuyệt đối dành cho người bạn đời.',
     'care_guide' => 'Thêm chút đá lạnh vào bình cắm.',
     'tags' => 'Phong cách Hàn Quốc, Sang trọng',
-    'thumbnail' => 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD039/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 62
@@ -585,7 +585,7 @@ $products = [
     'meaning' => 'Con số 19 mang thông điệp kiên nhẫn chờ đợi và một tình yêu chân thành.',
     'care_guide' => 'Để nơi thoáng mát 20-25 độ C.',
     'tags' => 'Bán chạy, Tặng kỷ niệm',
-    'thumbnail' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD040/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 55
@@ -611,7 +611,7 @@ $products = [
     'meaning' => 'Tô điểm không gian hẹn hò thêm thi vị và tràn đầy cảm xúc.',
     'care_guide' => 'Châm nước mát vào xốp 1 lần/ngày.',
     'tags' => 'Để bàn tiệc, Giá tốt',
-    'thumbnail' => 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD041/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 42
@@ -637,7 +637,7 @@ $products = [
     'meaning' => 'Biểu tượng cho cuộc hôn nhân viên mãn, tình yêu sang trọng và quý phái.',
     'care_guide' => 'Tránh ánh nắng trực tiếp, hoa nở to trong 2-3 ngày.',
     'tags' => 'Hoa nhập VIP, Cầu hôn',
-    'thumbnail' => 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD042/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 37
@@ -663,7 +663,7 @@ $products = [
     'meaning' => 'Lời hứa về một tình yêu son sắt bền chặt qua năm tháng.',
     'care_guide' => 'Châm nước vào xốp ẩm định kỳ.',
     'tags' => 'Tím thủy chung, Khắc tên miễn phí',
-    'thumbnail' => 'https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-boxes/PRD043/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 31
@@ -689,7 +689,7 @@ $products = [
     'meaning' => 'Con số 9 tượng trưng cho tình cảm vĩnh viễn, dài lâu.',
     'care_guide' => 'Cắm vào bình nước sạch sau khi nhận.',
     'tags' => 'Giá mềm, Giao 60 phút',
-    'thumbnail' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD044/main.webp',
     'is_featured' => 0,
     'rating' => 4.7,
     'reviews_count' => 69
@@ -715,7 +715,7 @@ $products = [
     'meaning' => 'Bày tỏ tình cảm trong sáng và những rung động đầu đời e ấp.',
     'care_guide' => 'Phun sương giữ ẩm cánh hoa mỗi ngày.',
     'tags' => 'Ngọt ngào, Giá sinh viên',
-    'thumbnail' => 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD045/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 43
@@ -745,7 +745,7 @@ $products = [
     'meaning' => 'Khởi đầu rực rỡ, làm ăn phát đạt, tiền vô như nước, mã đáo thành công.',
     'care_guide' => 'Châm nước vào miếng xốp ở cả 2 tầng mỗi ngày.',
     'tags' => 'Bán chạy nhất, Giao 60 phút, In băng rôn free',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD001/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 148
@@ -771,7 +771,7 @@ $products = [
     'meaning' => 'Mang sinh khí dồi dào, mở rộng quy mô, vươn tầm cao mới.',
     'care_guide' => 'Tưới nước đẫm xốp vào sáng sớm.',
     'tags' => 'Mẫu VIP, Doanh nghiệp lớn',
-    'thumbnail' => 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD002/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 96
@@ -797,7 +797,7 @@ $products = [
     'meaning' => 'Chiêu tài nạp lộc, may mắn gõ cửa cả năm kinh doanh thuận lợi.',
     'care_guide' => 'Châm nước vào xốp ẩm 1 lần/ngày.',
     'tags' => 'Để bàn lễ tân, Giao nhanh',
-    'thumbnail' => 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD003/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 62
@@ -823,7 +823,7 @@ $products = [
     'meaning' => 'Khởi đầu nhẹ nhàng, tinh tế và thu hút khách hàng cao cấp.',
     'care_guide' => 'Tưới nước đẫm xốp cắm.',
     'tags' => 'Xu hướng 2026, Khai trương Spa',
-    'thumbnail' => 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD004/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 49
@@ -849,7 +849,7 @@ $products = [
     'meaning' => 'Chúc doanh nghiệp buôn may bán đắt, mở rộng nhiều chi nhánh.',
     'care_guide' => 'Châm nước 2 lần/ngày nếu đặt ngoài trời.',
     'tags' => 'Phong thủy may mắn, Giá tốt',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD050/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 73
@@ -875,7 +875,7 @@ $products = [
     'meaning' => 'Năng lượng bùng nổ, sự đổi mới sáng tạo không ngừng.',
     'care_guide' => 'Tưới nước vào giữa tâm giỏ mỗi sáng.',
     'tags' => 'Để bàn sang trọng, Bán chạy',
-    'thumbnail' => 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD051/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 54
@@ -901,7 +901,7 @@ $products = [
     'meaning' => 'Lời chúc cao quý nhất gửi đến đối tác chiến lược, vạn sự hanh thông bền vững.',
     'care_guide' => 'Hoa tươi lâu từ 5-7 ngày.',
     'tags' => 'Kệ VIP 3 tầng, Tặng đối tác lớn',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD052/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 38
@@ -927,7 +927,7 @@ $products = [
     'meaning' => 'Gọn gàng, tinh tế không chiếm diện tích nhưng vẫn rực rỡ tài lộc.',
     'care_guide' => 'Châm nước cách ngày.',
     'tags' => 'Khai trương cafe, Gọn đẹp',
-    'thumbnail' => 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-boxes/PRD053/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 46
@@ -953,7 +953,7 @@ $products = [
     'meaning' => 'Vươn ra biển lớn, phát triển vững chắc và vươn xa toàn cầu.',
     'care_guide' => 'Tưới nước đều đặn mỗi sáng.',
     'tags' => 'Độc lạ 2026, Công ty công nghệ',
-    'thumbnail' => 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD054/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 29
@@ -979,7 +979,7 @@ $products = [
     'meaning' => 'Gửi gắm lời chúc mừng trực tiếp và chụp ảnh lưu niệm cùng bạn bè cực đẹp.',
     'care_guide' => 'Cắm vào bình nước tại nhà.',
     'tags' => 'Cầm tay dự tiệc, Giá mềm',
-    'thumbnail' => 'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD055/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 61
@@ -1009,7 +1009,7 @@ $products = [
     'meaning' => 'Chúc bạn luôn tự tin, hướng về phía mặt trời và chinh phục mọi đỉnh cao.',
     'care_guide' => 'Cắt vát gốc cắm bình nước sạch.',
     'tags' => 'Bán chạy tốt nghiệp, Kèm gấu cử nhân',
-    'thumbnail' => 'https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/combos/PRD016/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 112
@@ -1035,7 +1035,7 @@ $products = [
     'meaning' => 'Uống nước nhớ nguồn, tri ân công ơn dạy dỗ bao la của thầy cô.',
     'care_guide' => 'Châm nước mát vào xốp 1 lần/ngày.',
     'tags' => 'Tri ân thầy cô, 20/11',
-    'thumbnail' => 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD017/main.webp',
     'is_featured' => 0,
     'rating' => 5.0,
     'reviews_count' => 58
@@ -1061,7 +1061,7 @@ $products = [
     'meaning' => 'Món quà kỷ niệm chia tay tuổi học trò ngập tràn hồi ức đẹp.',
     'care_guide' => 'Cắm vào cốc nước nhỏ.',
     'tags' => 'Giá rẻ, Học sinh, Bó lẻ',
-    'thumbnail' => 'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/single-flowers/PRD058/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 125
@@ -1087,7 +1087,7 @@ $products = [
     'meaning' => 'Thanh thuần, nhẹ nhàng ghi dấu khoảnh khắc trưởng thành tuyệt đẹp.',
     'care_guide' => 'Thêm chút đá lạnh vào nước cắm.',
     'tags' => 'Chụp ảnh kỷ yếu, Xu hướng 2026',
-    'thumbnail' => 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD059/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 48
@@ -1113,7 +1113,7 @@ $products = [
     'meaning' => 'Điểm 10 trọn vẹn cho chặng đường học tập và sẵn sàng bước vào đời.',
     'care_guide' => 'Cắt tỉa gốc hàng ngày.',
     'tags' => 'Bó lớn hoành tráng, Chụp ảnh nổi bật',
-    'thumbnail' => 'https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD060/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 64
@@ -1139,7 +1139,7 @@ $products = [
     'meaning' => 'Bước sang trang mới của cuộc đời với nhiệt huyết và may mắn.',
     'care_guide' => 'Cắm bình nước mát.',
     'tags' => 'Năng động, Tặng bạn bè',
-    'thumbnail' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD061/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 39
@@ -1165,7 +1165,7 @@ $products = [
     'meaning' => 'Những kỷ niệm ngây ngô dưới mái trường sẽ mãi đọng lại trong tim.',
     'care_guide' => 'Hoa khô tự nhiên không cần tưới nước.',
     'tags' => 'Giữ được lâu, Tặng bạn nữ',
-    'thumbnail' => 'https://images.unsplash.com/photo-1567696911980-2eed69a46042?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD062/main.webp',
     'is_featured' => 0,
     'rating' => 4.7,
     'reviews_count' => 43
@@ -1191,7 +1191,7 @@ $products = [
     'meaning' => 'Kính dâng lòng biết ơn sâu sắc đến người thầy đã dày công dạy dỗ.',
     'care_guide' => 'Châm nước mát vào xốp 2 ngày/lần.',
     'tags' => 'Sang trọng, Để bàn làm việc',
-    'thumbnail' => 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-boxes/PRD063/main.webp',
     'is_featured' => 0,
     'rating' => 5.0,
     'reviews_count' => 33
@@ -1221,7 +1221,7 @@ $products = [
     'meaning' => 'Cảm ơn em đã cùng anh đi qua những năm tháng thanh xuân và dựng xây tổ ấm.',
     'care_guide' => 'Cắt gốc 1-2cm mỗi ngày khi thay nước.',
     'tags' => 'Kỷ niệm ngày cưới, Đẳng cấp VIP',
-    'thumbnail' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD064/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 82
@@ -1247,7 +1247,7 @@ $products = [
     'meaning' => 'Chúc mừng cột mốc vững vàng và bứt phá những tầm cao mới.',
     'care_guide' => 'Châm nước mát vào xốp mỗi sáng.',
     'tags' => 'Doanh nghiệp, Kỷ niệm thành lập',
-    'thumbnail' => 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD065/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 41
@@ -1273,7 +1273,7 @@ $products = [
     'meaning' => 'Cầu chúc mẹ luôn dồi dào sức khỏe, an vui và mãi là chỗ dựa bình yên của con.',
     'care_guide' => 'Hoa cẩm chướng rất bền, có thể chơi 7-10 ngày.',
     'tags' => 'Tặng Mẹ, Bán chạy Ngày của Mẹ',
-    'thumbnail' => 'https://images.unsplash.com/photo-1533616688419-b7a585564566?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD066/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 95
@@ -1299,7 +1299,7 @@ $products = [
     'meaning' => 'Hâm nóng tình cảm gia đình thêm nồng nàn và gắn kết.',
     'care_guide' => 'Châm nước mát vào xốp.',
     'tags' => 'Trang trí phòng khách, Đẹp thanh lịch',
-    'thumbnail' => 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD067/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 38
@@ -1325,7 +1325,7 @@ $products = [
     'meaning' => 'Một năm trôi qua nhanh, nhưng tình yêu anh dành cho em vẫn vẹn nguyên.',
     'care_guide' => 'Tránh chạm tay nhiều vào cánh hoa trắng để không bị thâm cánh.',
     'tags' => 'Kỷ niệm 1 năm, Thuần khiết',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD068/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 52
@@ -1351,7 +1351,7 @@ $products = [
     'meaning' => 'Khoảnh khắc gặp em là điều kỳ diệu nhất cuộc đời anh.',
     'care_guide' => 'Mở nắp châm nước vào xốp ẩm.',
     'tags' => 'Hộp mica cao cấp, Kèm đèn LED',
-    'thumbnail' => 'https://images.unsplash.com/photo-1548094891-c4969f91e32c?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-boxes/PRD069/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 36
@@ -1377,7 +1377,7 @@ $products = [
     'meaning' => 'Gợi nhắc những kỷ niệm tuổi trẻ đẹp đẽ và tươi sáng.',
     'care_guide' => 'Cắm bình nước mát.',
     'tags' => 'Hoài niệm, Giá tốt',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD070/main.webp',
     'is_featured' => 0,
     'rating' => 4.7,
     'reviews_count' => 61
@@ -1403,7 +1403,7 @@ $products = [
     'meaning' => '10 năm đồng hành, trân trọng từng giây phút bên nhau.',
     'care_guide' => 'Ưa nước lạnh có đá.',
     'tags' => 'Kỷ niệm 10 năm, Quý phái',
-    'thumbnail' => 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD071/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 44
@@ -1429,7 +1429,7 @@ $products = [
     'meaning' => 'Chúc gia đình luôn sum vầy, đầm ấm và ngập tràn tiếng cười.',
     'care_guide' => 'Bảo quản nơi khô ráo.',
     'tags' => 'Tặng Bố Mẹ, Sum vầy',
-    'thumbnail' => 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/combos/PRD072/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 35
@@ -1455,7 +1455,7 @@ $products = [
     'meaning' => 'Từng tháng ngày trôi qua bên em đều là những ngày hạnh phúc.',
     'care_guide' => 'Cắm bình nước sạch.',
     'tags' => 'Kỷ niệm tròn tháng, Giá mềm',
-    'thumbnail' => 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD073/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 50
@@ -1485,7 +1485,7 @@ $products = [
     'meaning' => 'Cầu chúc linh hồn người quá cố được thanh thản vãng sinh miền cực lạc.',
     'care_guide' => 'Châm nước mát vào xốp giữ hoa tươi trong suốt lễ viếng.',
     'tags' => 'Giao 60 phút hỏa tốc, In băng rôn miễn phí',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/wreaths/PRD018/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 67
@@ -1511,7 +1511,7 @@ $products = [
     'meaning' => 'Tiễn đưa người về cõi vĩnh hằng với lòng tôn kính và tiếc thương vô hạn.',
     'care_guide' => 'Tưới nước vào xốp cắm mỗi sáng.',
     'tags' => 'Viếng người lớn tuổi, Kệ 2 tầng',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD075/main.webp',
     'is_featured' => 0,
     'rating' => 5.0,
     'reviews_count' => 42
@@ -1537,7 +1537,7 @@ $products = [
     'meaning' => 'Sự trân trọng và chia sẻ sâu sắc nhất từ phía công ty, cơ quan đoàn thể.',
     'care_guide' => 'Lan hồ điệp tươi lâu từ 7-10 ngày.',
     'tags' => 'Kệ VIP Doanh Nghiệp, Đẳng cấp',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD076/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 28
@@ -1563,7 +1563,7 @@ $products = [
     'meaning' => 'Cầu xin Thiên Chúa đón nhận linh hồn người thân về chốn Thiên Đàng bình an.',
     'care_guide' => 'Châm nước mát vào xốp giữ hoa.',
     'tags' => 'Dành cho đạo Công Giáo, Thánh Giá',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/wreaths/PRD077/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 31
@@ -1589,7 +1589,7 @@ $products = [
     'meaning' => 'Tạo không gian thanh tịnh, ấm cúng và an ủi nỗi lòng người ở lại.',
     'care_guide' => 'Tưới nước ẩm xốp mỗi sáng.',
     'tags' => 'Để bàn thờ, Gọn đẹp',
-    'thumbnail' => 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD078/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 24
@@ -1615,7 +1615,7 @@ $products = [
     'meaning' => 'Niềm tiếc thương vô hạn gửi người ra đi, giữ mãi hình bóng trong tâm khảm.',
     'care_guide' => 'Châm nước mát giữ ẩm xốp.',
     'tags' => 'Tone tím, Giá hợp lý',
-    'thumbnail' => 'https://images.unsplash.com/photo-1527061011665-3652c757a4d4?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD079/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 36
@@ -1641,7 +1641,7 @@ $products = [
     'meaning' => 'Thanh thản ra đi như cánh hạc bay về cõi tiên cảnh bình an.',
     'care_guide' => 'Hoa tươi lâu từ 4-6 ngày.',
     'tags' => 'Thiết kế hiện đại, Mới 2026',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-stands/PRD080/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 22
@@ -1667,7 +1667,7 @@ $products = [
     'meaning' => 'Nén tâm nhang và đóa hoa trắng dâng lên người thân đã khuất.',
     'care_guide' => 'Bó hoa cầm tay viếng nghĩa trang.',
     'tags' => 'Viếng nghĩa trang, Gọn nhẹ',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD081/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 39
@@ -1697,7 +1697,7 @@ $products = [
     'meaning' => 'Gợi nhớ mùa đông dịu ngọt của thủ đô, trong trẻo và thanh bình.',
     'care_guide' => 'Cắm bình nước sâu 15cm.',
     'tags' => 'Mùa đông Hà Nội, Giới hạn theo mùa',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD082/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 98
@@ -1723,7 +1723,7 @@ $products = [
     'meaning' => 'Đón xuân tài lộc, bình an, gia đình sung túc thịnh vượng cả năm.',
     'care_guide' => 'Chơi bền suốt mùa Tết từ 2-3 tuần.',
     'tags' => 'Hoa Tết, Đào đông nhập khẩu',
-    'thumbnail' => 'https://images.unsplash.com/photo-1548094891-c4969f91e32c?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/vases/PRD083/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 54
@@ -1749,7 +1749,7 @@ $products = [
     'meaning' => 'Hân hoan chào đón mùa mới với niềm vui và sức sống phơi phới.',
     'care_guide' => 'Thả đá lạnh vào nước cắm.',
     'tags' => 'Mùa xuân, Tulip nhập',
-    'thumbnail' => 'https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD084/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 45
@@ -1775,7 +1775,7 @@ $products = [
     'meaning' => 'Mang không khí Giáng Sinh an lành, ấm áp về căn phòng nhỏ.',
     'care_guide' => 'Tưới nước ẩm gốc 2 ngày/lần, để gần cửa sổ có ánh sáng.',
     'tags' => 'Giáng sinh Noel, Tỏa hương thơm',
-    'thumbnail' => 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/combos/PRD085/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 88
@@ -1801,7 +1801,7 @@ $products = [
     'meaning' => 'Cảm giác ấm cúng, che chở trong những ngày mùa đông se lạnh.',
     'care_guide' => 'Hoa khô vĩnh cửu, không cần tưới nước.',
     'tags' => 'Hoa khô, Tươi mãi mãi',
-    'thumbnail' => 'https://images.unsplash.com/photo-1548094891-c4969f91e32c?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-boxes/PRD086/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 36
@@ -1827,7 +1827,7 @@ $products = [
     'meaning' => 'Thanh tao, quý phái mang vận may và tài lộc khi nở bung dịp đầu năm.',
     'care_guide' => 'Chẻ gốc hoa làm tư và ngâm bình nước sâu.',
     'tags' => 'Tết & Lễ hội, Tươi lâu 2 tuần',
-    'thumbnail' => 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/vases/PRD087/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 47
@@ -1853,7 +1853,7 @@ $products = [
     'meaning' => 'Gia đình sum vầy, đoàn tụ, bình an và làm ăn phát đạt trong năm mới.',
     'care_guide' => 'Châm nước mát vào xốp mỗi sáng.',
     'tags' => 'Hoa trưng Tết, Sum vầy',
-    'thumbnail' => 'https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD088/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 52
@@ -1879,7 +1879,7 @@ $products = [
     'meaning' => 'Nốt lặng bình yên và lãng mạn giữa nhịp sống hối hả.',
     'care_guide' => 'Xịt phun sương cánh hoa.',
     'tags' => 'Mùa thu, Lãng mạn',
-    'thumbnail' => 'https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD089/main.webp',
     'is_featured' => 0,
     'rating' => 4.7,
     'reviews_count' => 32
@@ -1905,7 +1905,7 @@ $products = [
     'meaning' => 'Hãy sống hết mình như ánh nắng mùa hè rực rỡ.',
     'care_guide' => 'Cắt vát cuống cắm bình nước sâu.',
     'tags' => 'Mùa hè, Năng lượng',
-    'thumbnail' => 'https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/bouquets/PRD090/main.webp',
     'is_featured' => 0,
     'rating' => 4.8,
     'reviews_count' => 40
@@ -1936,7 +1936,7 @@ $products = [
     'meaning' => 'Ngũ phúc lâm môn: Phú - Quý - Thọ - Khang - Ninh mang lại may mắn trọn đời.',
     'care_guide' => 'Tưới nước vào gốc 1 tuần/lần, không tưới lên cánh hoa.',
     'tags' => 'Lan hồ điệp VIP, Tươi trên 1 tháng',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/orchid-pots/PRD013/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 54
@@ -1962,7 +1962,7 @@ $products = [
     'meaning' => 'Số 9 cửu đỉnh trường tồn, chúc gia chủ luôn vững vàng trên đỉnh cao danh vọng.',
     'care_guide' => 'Tưới nước 5-7 ngày một lần vào gốc.',
     'tags' => 'Quà tặng đại gia, Tươi 1-2 tháng',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/orchid-pots/PRD014/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 39
@@ -1988,7 +1988,7 @@ $products = [
     'meaning' => 'Vượng khí bốn mùa, 12 tháng hanh thông tài lộc bất tận.',
     'care_guide' => 'Đặt nơi có ánh sáng tán xạ, thoáng gió.',
     'tags' => 'Tuyệt phẩm sảnh lớn, Đẳng cấp tài phiệt',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/orchid-pots/PRD015/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 26
@@ -2014,7 +2014,7 @@ $products = [
     'meaning' => 'Sang trọng, thời thượng và giữ trọn hương thơm quyến rũ.',
     'care_guide' => 'Châm nước mát vào xốp 2 ngày/lần.',
     'tags' => 'Thiết kế VIP, Có đèn LED',
-    'thumbnail' => 'https://images.unsplash.com/photo-1548094891-c4969f91e32c?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/flower-boxes/PRD094/main.webp',
     'is_featured' => 1,
     'rating' => 4.9,
     'reviews_count' => 44
@@ -2040,7 +2040,7 @@ $products = [
     'meaning' => 'Bình yên, giản dị nhưng vô cùng sang trọng và có gu thẩm mỹ cao.',
     'care_guide' => 'Tưới nước vào giữa xốp mỗi sáng.',
     'tags' => 'Đồng quê Pháp, Rất sang',
-    'thumbnail' => 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD095/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 38
@@ -2066,7 +2066,7 @@ $products = [
     'meaning' => 'Đem lại sự thư thái, hương thơm dịu nhẹ và xoa dịu tâm hồn sau ngày dài.',
     'care_guide' => 'Châm nước vào xốp hoa, nến thơm đậy nắp khi không thắp.',
     'tags' => 'Kèm nến thơm, Quà tặng thư giãn',
-    'thumbnail' => 'https://images.unsplash.com/photo-1533616688419-b7a585564566?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/combos/PRD096/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 47
@@ -2092,7 +2092,7 @@ $products = [
     'meaning' => 'Tâm hồn thư thái, tĩnh lặng và thanh tao giữa bộn bề cuộc sống.',
     'care_guide' => 'Châm nước mát vào xốp mỗi sáng.',
     'tags' => 'Thanh mát, Tặng tân gia',
-    'thumbnail' => 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/baskets/PRD097/main.webp',
     'is_featured' => 0,
     'rating' => 4.9,
     'reviews_count' => 31
@@ -2118,7 +2118,7 @@ $products = [
     'meaning' => 'Kiệt tác nghệ thuật cắm hoa đương đại, tôn vinh đẳng cấp của gia chủ.',
     'care_guide' => 'Xịt phun sương rêu và hoa mỗi ngày.',
     'tags' => 'Độc bản Florist, Trưng bày VIP',
-    'thumbnail' => 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80',
+    'thumbnail' => 'uploads/products/vases/PRD098/main.webp',
     'is_featured' => 1,
     'rating' => 5.0,
     'reviews_count' => 22

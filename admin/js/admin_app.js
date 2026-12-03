@@ -1,13 +1,19 @@
 /**
- * BLOOMORA ADMIN 2.0 - MASTER JAVASCRIPT APPLICATION CONTROLLER
- * Full SPA Controller for all 13 Administration Modules
+ * BLOOMORA ADMIN 2.0 - BỘ ĐIỀU KHIỂN ỨNG DỤNG QUẢN TRỊ
+ * Điều khiển toàn bộ 13 phân hệ quản trị SPA
  */
 
-// Global State
+// Trạng thái toàn cục
 let currentView = 'dashboard';
 let currentOrders = [];
 let currentProducts = [];
 let currentCategories = [];
+let currentProductTypes = [];
+let currentAllAttributes = [];
+let modalProductImages = [];
+let modalProductVariants = [];
+let modalProductComboItems = [];
+let modalAttrValuesState = {};
 let currentMaterials = [];
 let currentStaff = [];
 let currentCustomers = [];
@@ -15,8 +21,10 @@ let currentDeliveryOrders = [];
 let availableStaffList = [];
 let deliveryStage = 'all';
 
-// Maps & Formatting Helpers
+// Bảng ánh xạ & hàm định dạng
 const STATUS_MAP = {
+  'pending_payment': { text: '0. Chờ thanh toán', bg: 'bg-amber-50 text-amber-700 border border-amber-200', border: 'border-amber-300' },
+  'confirmed': { text: '1. Đã xác nhận TT', bg: 'bg-emerald-100 text-emerald-800', border: 'border-emerald-300' },
   'received': { text: '1. Tiếp nhận', bg: 'bg-stone-100 text-stone-700', border: 'border-stone-300' },
   'preparing': { text: '2. Đang cắm hoa', bg: 'bg-amber-100 text-amber-800', border: 'border-amber-300' },
   'photo_ready': { text: '3. Đã chụp ảnh QC', bg: 'bg-blue-100 text-blue-800', border: 'border-blue-300' },
@@ -27,10 +35,33 @@ const STATUS_MAP = {
 
 const PAYMENT_METHOD_MAP = {
   'vietqr': { text: 'VietQR (Ngân hàng)', icon: 'ph-bank' },
+  'vnpay': { text: 'Cổng VNPay', icon: 'ph-credit-card' },
   'momo': { text: 'Ví MoMo', icon: 'ph-wallet' },
   'cod': { text: 'Tiền mặt (COD)', icon: 'ph-money' },
   'bank_transfer': { text: 'Chuyển khoản', icon: 'ph-arrows-left-right' }
 };
+
+const PAYMENT_STATUS_MAP = {
+  'paid': { text: '✓ Đã thanh toán', cls: 'bg-emerald-100 text-emerald-800' },
+  'pending': { text: '⏳ Chờ thanh toán', cls: 'bg-amber-100 text-amber-800' },
+  'processing': { text: '🔄 Đang xác minh', cls: 'bg-sky-100 text-sky-800' },
+  'unpaid': { text: '💵 Chờ thu (COD)', cls: 'bg-stone-100 text-stone-700' },
+  'failed': { text: '✕ Thất bại', cls: 'bg-rose-100 text-rose-800' },
+  'expired': { text: '⌛ Hết hạn', cls: 'bg-stone-200 text-stone-700' },
+  'cancelled': { text: 'Đã hủy GD', cls: 'bg-stone-200 text-stone-600' },
+  'partially_refunded': { text: '↩ Hoàn 1 phần', cls: 'bg-purple-100 text-purple-800' },
+  'refunded': { text: '↩ Đã hoàn tiền', cls: 'bg-purple-100 text-purple-900' }
+};
+
+const PROVIDER_LABEL_MAP = {
+  'bank_transfer': 'VietQR / Ngân hàng',
+  'vnpay': 'VNPay 2.1.0',
+  'momo': 'MoMo API v2',
+  'cod': 'COD Nội Bộ'
+};
+
+let currentPaymentsPage = 1;
+let currentPaymentsItems = [];
 
 function escapeHtml(str) {
   if (str === null || str === undefined) return '';
@@ -111,7 +142,7 @@ function toDatetimeLocalValue(dtStr) {
   return String(dtStr).trim().replace(' ', 'T').slice(0, 16);
 }
 
-// Sidebar toggle for mobile
+// Đóng/mở thanh bên trên thiết bị di động
 function toggleSidebar() {
   const sb = document.getElementById('adminSidebar');
   const bd = document.getElementById('sidebarBackdrop');
@@ -124,7 +155,7 @@ function toggleSidebar() {
   }
 }
 
-// Realtime Clock
+// Đồng hồ thời gian thực
 function startClock() {
   const clockEl = document.getElementById('liveClockDisplay');
   function update() {
@@ -138,15 +169,17 @@ function startClock() {
 }
 
 // ==========================================================================
-// VIEW SWITCHER ENGINE
+// BỘ CHUYỂN ĐỔI MÀN HÌNH QUẢN TRỊ
 // ==========================================================================
 const VIEW_METADATA = {
   'dashboard':  { title: 'Bảng Điều Khiển Tổng Quan', breadcrumb: 'Tổng Quan / Bảng Điều Khiển' },
   'orders':     { title: 'Quản Lý Đơn Hàng & Tiến Trình Cắm Hoa', breadcrumb: 'Bán Hàng / Quản Lý Đơn Hàng' },
   'payments':   { title: 'Sổ Đối Soát Thanh Toán & Dòng Tiền', breadcrumb: 'Bán Hàng / Thanh Toán & Đối Soát' },
   'delivery':   { title: 'Điều Phối Florist & Kiểm Định QC Giao Hoa', breadcrumb: 'Bán Hàng / Điều Phối & QC' },
-  'products':   { title: 'Quản Lý Mẫu Hoa & Bảng Giá', breadcrumb: 'Danh Mục & Kho / Sản Phẩm Hoa Tươi' },
-  'categories': { title: 'Danh Mục & Chủ Đề Hoa Tươi', breadcrumb: 'Danh Mục & Kho / Danh Mục Hoa' },
+  'products':      { title: 'Quản Lý Sản Phẩm & Bảng Giá', breadcrumb: 'Danh Mục & Kho / Sản Phẩm' },
+  'product-types': { title: 'Loại Sản Phẩm & Thuộc Tính Động', breadcrumb: 'Danh Mục & Kho / Loại SP & Thuộc Tính' },
+  'images':        { title: 'Thư Viện Hình Ảnh & Bản Quyền', breadcrumb: 'Danh Mục & Kho / Thư Viện Hình Ảnh' },
+  'categories':    { title: 'Danh Mục & Chủ Đề Hoa Tươi', breadcrumb: 'Danh Mục & Kho / Danh Mục Hoa' },
   'inventory':  { title: 'Quản Lý Kho Hoa & Nguyên Phụ Liệu', breadcrumb: 'Danh Mục & Kho / Kho & Nguyên Phụ Liệu' },
   'promotions': { title: 'Chiến Dịch Khuyến Mãi & Vouchers', breadcrumb: 'Marketing / Khuyến Mãi & Vouchers' },
   'reviews':    { title: 'Kiểm Duyệt Đánh Giá & Ảnh Thực Tế', breadcrumb: 'Marketing / Đánh Giá & Ảnh Thực Tế' },
@@ -175,7 +208,7 @@ function switchView(viewName) {
     targetView.classList.remove('hidden');
   }
 
-  // Active button sidebar
+  // Đánh dấu mục đang chọn trên thanh bên
   const activeBtn = document.getElementById(`nav-${viewName}`);
   if (activeBtn) {
     activeBtn.classList.add('active');
@@ -216,8 +249,13 @@ function dispatchViewLoader(viewName) {
       loadDeliveryData();
       break;
     case 'products':
-      loadCategoryDropdown();
-      loadAdminProducts();
+      Promise.all([loadCategoryDropdown(), loadProductTypeDropdowns()]).then(() => loadAdminProducts());
+      break;
+    case 'product-types':
+      loadProductTypesAndAttributes();
+      break;
+    case 'images':
+      loadAdminImagesLibrary();
       break;
     case 'categories':
       loadAdminCategories(1);
@@ -257,7 +295,7 @@ function refreshCurrentView() {
 }
 
 // ==========================================================================
-// 1. DASHBOARD MODULE
+// 1. PHÂN HỆ TỔNG QUAN (DASHBOARD)
 // ==========================================================================
 async function loadDashboardData() {
   try {
@@ -268,7 +306,7 @@ async function loadDashboardData() {
 
     const { kpis, revenueTrend, statusDist, paymentDist, topProducts, recentActivities } = json.data;
 
-    // Update Top 4 KPI Cards
+    // Cập nhật 4 thẻ KPI tổng quan
     document.getElementById('dashTotalRevenue').textContent = formatMoney(kpis.totalRevenue);
     document.getElementById('dashTodayRevenue').textContent = formatMoney(kpis.todayRevenue);
     document.getElementById('dashTotalOrders').textContent = kpis.totalOrders;
@@ -278,7 +316,7 @@ async function loadDashboardData() {
     const totalLowStock = (Number(kpis.lowStockProducts) || 0) + (Number(kpis.lowStockMaterials) || 0);
     document.getElementById('dashLowStockCount').textContent = `${totalLowStock} mục`;
 
-    // Sidebar Badges
+    // Cập nhật số lượng trên thanh bên
     const badgeOrders = document.getElementById('badgeActiveOrders');
     if (badgeOrders) {
       const activeCount = (Number(kpis.pendingOrders) || 0) + (Number(kpis.deliveringOrders) || 0);
@@ -320,19 +358,19 @@ async function loadDashboardData() {
       }
     }
 
-    // Render 7-Day Revenue Trend Chart
+    // Vẽ biểu đồ xu hướng doanh thu 7 ngày
     renderRevenueChart(revenueTrend || []);
 
-    // Render Status Breakdown
+    // Vẽ thống kê theo trạng thái đơn
     renderStatusBreakdown(statusDist || {});
 
-    // Render Payment Breakdown
+    // Vẽ thống kê theo phương thức thanh toán
     renderPaymentBreakdown(paymentDist || []);
 
-    // Render Top Products
+    // Hiển thị sản phẩm bán chạy
     renderTopProducts(topProducts || []);
 
-    // Render Recent Activities
+    // Hiển thị nhật ký hoạt động gần đây
     renderRecentActivities(recentActivities || []);
 
   } catch (err) {
@@ -489,7 +527,7 @@ function renderRecentActivities(activities) {
 }
 
 // ==========================================================================
-// 2. ORDERS MODULE
+// 2. PHÂN HỆ QUẢN LÝ ĐƠN HÀNG
 // ==========================================================================
 async function loadAdminOrders() {
   const status = document.getElementById('orderStatusFilter')?.value || 'all';
@@ -553,8 +591,8 @@ function renderOrdersTable(orders) {
         </td>
         <td class="py-3 px-4 font-bold text-stone-900 whitespace-nowrap">
           ${formatMoney(o.total_amount)}
-          <span class="block text-[10px] text-stone-400 font-normal uppercase">
-            ${escapeHtml(o.payment_method)} • <span class="${o.payment_status === 'paid' ? 'text-emerald-600 font-bold' : 'text-amber-600'}">${escapeHtml(o.payment_status)}</span>
+          <span class="block text-[10px] text-stone-400 font-normal uppercase mt-0.5">
+            ${escapeHtml(o.payment_method)} • <span class="font-bold ${(o.payment_status === 'paid') ? 'text-emerald-600' : (o.payment_status === 'refunded' || o.payment_status === 'partially_refunded' ? 'text-purple-600' : (o.payment_status === 'failed' || o.payment_status === 'expired' ? 'text-rose-600' : 'text-amber-600'))}">${escapeHtml(o.payment_status)}</span>
           </span>
         </td>
         <td class="py-3 px-4 whitespace-nowrap">
@@ -584,7 +622,7 @@ function renderOrdersTable(orders) {
   }).join('');
 }
 
-// Order Details & Print Invoice
+// Xem chi tiết đơn hàng & In hóa đơn
 async function openOrderDetailModal(orderId) {
   const modal = document.getElementById('orderDetailModal');
   const content = document.getElementById('orderDetailContent');
@@ -604,14 +642,35 @@ async function openOrderDetailModal(orderId) {
     const o = json.data;
     header.textContent = `Mã đơn: #${o.order_code} • Ngày đặt: ${o.created_at}`;
 
-    let itemsTable = o.items.map(it => `
+    let itemsTable = o.items.map(it => {
+      let custHtml = '';
+      if (it.variant_name || it.variant_sku) {
+        custHtml += `<span class="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 text-[10px] font-semibold mr-1">Biến thể: ${escapeHtml(it.variant_name || '')} (${escapeHtml(it.variant_sku || '')})</span>`;
+      }
+      if (it.customization_json) {
+        try {
+          const cj = typeof it.customization_json === 'string' ? JSON.parse(it.customization_json) : it.customization_json;
+          if (cj && typeof cj === 'object') {
+            const parts = [];
+            if (cj.ribbon_text) parts.push(`Băng rôn/Thiệp: "${escapeHtml(cj.ribbon_text)}"`);
+            if (cj.pack_note) parts.push(`Đóng gói: ${escapeHtml(cj.pack_note)}`);
+            if (Array.isArray(cj.addons) && cj.addons.length) parts.push(`Quà kèm: ${cj.addons.map(a => escapeHtml(a.name || a.id)).join(', ')}`);
+            if (parts.length) custHtml += `<div class="text-[10px] text-stone-500 mt-0.5">${parts.join(' • ')}</div>`;
+          }
+        } catch (ignore) {}
+      }
+      return `
       <tr class="border-b border-stone-100">
-        <td class="py-2 px-3 font-semibold text-stone-900">${escapeHtml(it.product_name)}</td>
+        <td class="py-2 px-3">
+          <span class="font-semibold text-stone-900 block">${escapeHtml(it.product_name)}</span>
+          ${custHtml}
+        </td>
         <td class="py-2 px-3 text-center">${it.quantity}</td>
         <td class="py-2 px-3 text-right">${formatMoney(it.unit_price)}</td>
         <td class="py-2 px-3 text-right font-bold">${formatMoney(it.total_price)}</td>
       </tr>
-    `).join('');
+    `;
+    }).join('');
 
     let historyTimeline = (o.history || []).map(h => `
       <div class="flex items-start space-x-2 text-[11px] pb-1.5">
@@ -636,7 +695,18 @@ async function openOrderDetailModal(orderId) {
           <h4 class="font-bold text-stone-800 text-xs mb-1">Người Gửi & Thanh Toán:</h4>
           <p class="text-stone-700">Người đặt: ${o.is_anonymous == 1 ? '<strong class="text-rose-600">Giấu danh tính (Ẩn danh)</strong>' : escapeHtml(o.sender_name + ' - ' + o.sender_phone)}</p>
           <p class="text-stone-700">Phương thức: <strong class="uppercase">${escapeHtml(o.payment_method)}</strong> (<span class="${o.payment_status === 'paid' ? 'text-emerald-600 font-bold' : 'text-amber-600'}">${escapeHtml(o.payment_status)}</span>)</p>
-          <p class="text-stone-700">Florist: ${escapeHtml(o.florist_name || 'Chưa gán')} • Shipper: ${escapeHtml(o.shipper_name || 'Chưa gán')}</p>
+          ${o.payment ? `
+            <div class="mt-1 text-[11px] text-stone-600 space-y-0.5">
+              <div>Mã TT: <span class="font-mono font-semibold text-stone-900">${escapeHtml(o.payment.payment_code)}</span> • Tham chiếu: <span class="font-mono">${escapeHtml(o.payment.transaction_reference)}</span></div>
+              ${o.payment.provider_transaction_id ? `<div>Mã GD cổng: <span class="font-mono text-emerald-700 font-bold">${escapeHtml(o.payment.provider_transaction_id)}</span></div>` : ''}
+              ${Number(o.payment.refunded_amount || 0) > 0 ? `<div class="text-purple-700 font-semibold">Đã hoàn tiền: ${formatMoney(o.payment.refunded_amount)}</div>` : ''}
+              <button type="button" onclick="closeOrderDetailModal(); switchView('payments'); setTimeout(() => openPaymentDetailModal(${o.payment.payment_id || o.payment.id}), 200);" class="mt-1 inline-flex items-center space-x-1 text-[11px] font-bold text-rose-600 hover:underline">
+                <i class="ph ph-receipt"></i>
+                <span>Xem hồ sơ giao dịch & webhook</span>
+              </button>
+            </div>
+          ` : ''}
+          <p class="text-stone-700 mt-1">Florist: ${escapeHtml(o.florist_name || 'Chưa gán')} • Shipper: ${escapeHtml(o.shipper_name || 'Chưa gán')}</p>
         </div>
       </div>
 
@@ -847,16 +917,29 @@ async function handleUpdateOrderSubmit(e) {
   btn.textContent = 'Đang lưu...';
 
   try {
-    const res = await fetch('../api/admin/orders.php', {
+    let res = await fetch('../api/admin/orders.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ orderId, status, photoProof, note })
     });
-    const json = await res.json();
+    let json = await res.json();
+
+    // Bảo vệ khi hủy đơn hàng đã thanh toán trực tuyến
+    if (res.status === 409 && json.code === 'CONFIRM_CANCEL_PAID') {
+      const ok = confirm((json.message || 'Đơn hàng đã thanh toán trực tuyến.') + '\n\nLưu ý: Hủy đơn KHÔNG tự động hoàn tiền qua cổng và sẽ đánh dấu cần đối soát hoàn tiền. Bạn có chắc chắn muốn tiếp tục hủy?');
+      if (!ok) return;
+      res = await fetch('../api/admin/orders.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId, status, photoProof, note, confirm_cancel_paid: 1 })
+      });
+      json = await res.json();
+    }
+
     if (json.success) {
       closeUpdateOrderModal();
       loadAdminOrders();
-      alert('Cập nhật trạng thái đơn thành công!');
+      showAdminToast('Cập nhật trạng thái đơn thành công!');
     } else {
       alert('Lỗi: ' + json.message);
     }
@@ -869,36 +952,150 @@ async function handleUpdateOrderSubmit(e) {
 }
 
 // ==========================================================================
-// 3. PAYMENTS & RECONCILIATION MODULE
+// 3. PHÂN HỆ THANH TOÁN, WEBHOOK, HOÀN TIỀN & ĐỐI SOÁT
 // ==========================================================================
-async function loadPaymentsList() {
+function buildPaymentQueryParams(page = 1) {
+  const q = new URLSearchParams();
   const method = document.getElementById('payMethodFilter')?.value || 'all';
+  const provider = document.getElementById('payProviderFilter')?.value || 'all';
   const status = document.getElementById('payStatusFilter')?.value || 'all';
-  const tbody = document.getElementById('paymentsTableBody');
+  const dateFrom = document.getElementById('payDateFrom')?.value || '';
+  const dateTo = document.getElementById('payDateTo')?.value || '';
+  const search = document.getElementById('paySearchInput')?.value.trim() || '';
+  const reconcileOnly = document.getElementById('payReconcileOnly')?.checked ? '1' : '0';
 
-  if (tbody) tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-stone-400">Đang đối soát dữ liệu giao dịch...</td></tr>`;
+  q.set('payment_method', method);
+  q.set('provider', provider);
+  q.set('payment_status', status);
+  if (dateFrom) q.set('date_from', dateFrom);
+  if (dateTo) q.set('date_to', dateTo);
+  if (search) q.set('search', search);
+  if (reconcileOnly === '1') q.set('reconcile_only', '1');
+  q.set('page', String(page));
+  q.set('limit', '30');
+  return q;
+}
+
+function exportPaymentsCsv() {
+  const q = buildPaymentQueryParams(1);
+  q.set('export', 'csv');
+  window.open(`../api/admin/payments.php?${q.toString()}`, '_blank', 'noopener');
+}
+
+function renderGatewayHealthBanner(health) {
+  const box = document.getElementById('payGatewayBadges');
+  if (!box || !health) return;
+  const pill = (label, ok, extra = '') => `
+    <span class="px-2.5 py-1 rounded-full font-semibold border ${ok ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'}">
+      ${ok ? '●' : '○'} ${escapeHtml(label)}: ${ok ? 'Đã cấu hình' : 'Chưa cấu hình khóa'}${extra ? ' (' + escapeHtml(extra) + ')' : ''}
+    </span>
+  `;
+  box.innerHTML = [
+    `<span class="px-2.5 py-1 rounded-full font-bold bg-stone-100 text-stone-700 border border-stone-200">Môi trường: ${escapeHtml((health.env || 'sandbox').toUpperCase())}</span>`,
+    pill('Bank/VietQR Webhook', !!health.bank_transfer),
+    pill('VNPay', !!health.vnpay),
+    pill('MoMo', !!health.momo),
+    `<span class="px-2.5 py-1 rounded-full font-semibold border ${health.sandbox_simulator ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-stone-50 text-stone-500 border-stone-200'}">Sandbox Sim: ${health.sandbox_simulator ? 'Bật' : 'Tắt'}</span>`
+  ].join('');
+}
+
+function renderPaymentAnalytics(byMethod = [], dailyRevenue = []) {
+  const mBox = document.getElementById('payByMethodContainer');
+  if (mBox) {
+    if (!Array.isArray(byMethod) || byMethod.length === 0) {
+      mBox.innerHTML = '<span class="text-stone-400">Chưa có dữ liệu giao dịch.</span>';
+    } else {
+      mBox.innerHTML = byMethod.map(row => `
+        <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200/80">
+          <div class="text-[10px] font-bold text-stone-500 uppercase truncate">${escapeHtml(PROVIDER_LABEL_MAP[row.provider] || row.provider)}</div>
+          <div class="font-bold text-stone-900 font-mono mt-0.5">${formatMoney(row.paid_amount || 0)}</div>
+          <div class="text-[10px] text-stone-500">${row.paid_count || 0}/${row.tx_count || 0} đã thu</div>
+        </div>
+      `).join('');
+    }
+  }
+
+  const dBox = document.getElementById('payDailyRevenueContainer');
+  if (dBox) {
+    if (!Array.isArray(dailyRevenue) || dailyRevenue.length === 0) {
+      dBox.innerHTML = '<span class="text-stone-400">Chưa có doanh thu thực thu trong 14 ngày qua.</span>';
+    } else {
+      const maxAmt = Math.max(...dailyRevenue.map(d => Number(d.net_amount || 0)), 1);
+      dBox.innerHTML = dailyRevenue.map(d => {
+        const amt = Number(d.net_amount || 0);
+        const hPct = Math.max(12, Math.round((amt / maxAmt) * 100));
+        return `
+          <div class="flex flex-col items-center justify-end h-full min-w-[38px]" title="${escapeHtml(d.pay_date)}: ${formatMoney(amt)} (${d.tx_count} GD)">
+            <div class="w-6 rounded-t-md bg-emerald-500/85 hover:bg-emerald-600 transition" style="height: ${hPct}%"></div>
+            <span class="text-[9px] text-stone-400 font-mono mt-1">${escapeHtml(String(d.pay_date || '').slice(5))}</span>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+}
+
+async function loadPaymentsList(page = 1) {
+  currentPaymentsPage = page;
+  const tbody = document.getElementById('paymentsTableBody');
+  if (tbody) tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-stone-400">Đang đối soát dữ liệu giao dịch & webhook...</td></tr>`;
 
   try {
-    const q = new URLSearchParams({ payment_method: method, payment_status: status });
+    const q = buildPaymentQueryParams(page);
     const res = await fetch(`../api/admin/payments.php?${q.toString()}`);
     if (res.status === 401) { window.location.href = 'login.php'; return; }
     const json = await res.json();
 
     if (json.success) {
-      // Summary Cards
+      // Cập nhật thẻ thống kê tài chính
       const s = json.summary || {};
-      document.getElementById('payTotalCollected').textContent = formatMoney(s.total_collected);
-      document.getElementById('payPendingCod').textContent = formatMoney(s.pending_cod);
-      document.getElementById('payTotalRefunded').textContent = formatMoney(s.total_refunded);
-      document.getElementById('payCountPaid').textContent = `${s.count_paid || 0} giao dịch`;
+      const elCollected = document.getElementById('payTotalCollected');
+      const elPendingCod = document.getElementById('payPendingCod');
+      const elTotalRefunded = document.getElementById('payTotalRefunded');
+      const elCountPaid = document.getElementById('payCountPaid');
+      const elPendingMeta = document.getElementById('payPendingMeta');
+      const elReconcile = document.getElementById('payReconcileCount');
+      const elFailedMeta = document.getElementById('payFailedExpiredMeta');
+      const elTotalLabel = document.getElementById('payTotalRecordsLabel');
 
-      renderPaymentsTable(json.data.items || []);
+      if (elCollected) elCollected.textContent = formatMoney(s.total_collected);
+      if (elPendingCod) elPendingCod.textContent = formatMoney(s.pending_cod);
+      if (elTotalRefunded) elTotalRefunded.textContent = formatMoney(s.total_refunded);
+      if (elCountPaid) elCountPaid.textContent = `${s.count_paid || 0} giao dịch đã thanh toán`;
+      if (elPendingMeta) elPendingMeta.textContent = `${s.count_pending || 0} giao dịch đang chờ xử lý`;
+      if (elReconcile) elReconcile.textContent = String(s.count_reconcile || 0);
+      if (elFailedMeta) elFailedMeta.textContent = `Thất bại: ${s.count_failed || 0} • Hết hạn: ${s.count_expired || 0}`;
+
+      renderGatewayHealthBanner(json.gateway_health);
+      renderPaymentAnalytics(json.by_method, json.daily_revenue);
+
+      const items = json.data?.items || [];
+      currentPaymentsItems = items;
+      const total = Number(json.data?.total || items.length);
+      const limit = Number(json.data?.limit || 30);
+      if (elTotalLabel) elTotalLabel.textContent = `Hiển thị ${items.length} / ${total} giao dịch`;
+
+      renderPaymentsTable(items);
+      renderPaymentsPagination(total, page, limit);
     } else {
       if (tbody) tbody.innerHTML = `<tr><td colspan="8" class="text-center py-8 text-rose-500">${escapeHtml(json.message)}</td></tr>`;
     }
   } catch (err) {
     if (tbody) tbody.innerHTML = `<tr><td colspan="8" class="text-center py-8 text-rose-500">Lỗi kết nối máy chủ thanh toán.</td></tr>`;
   }
+}
+
+function renderPaymentsPagination(total, page, limit) {
+  const box = document.getElementById('paymentsPagination');
+  if (!box) return;
+  const totalPages = Math.max(1, Math.ceil(total / limit));
+  box.innerHTML = `
+    <span>Trang <strong class="text-stone-800">${page}</strong> / ${totalPages} (Tổng ${total} giao dịch)</span>
+    <div class="flex items-center gap-1.5">
+      <button type="button" ${page <= 1 ? 'disabled' : `onclick="loadPaymentsList(${page - 1})"`} class="px-3 py-1 rounded-lg border border-stone-200 ${page <= 1 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-stone-100 text-stone-700 font-semibold'}">Trước</button>
+      <button type="button" ${page >= totalPages ? 'disabled' : `onclick="loadPaymentsList(${page + 1})"`} class="px-3 py-1 rounded-lg border border-stone-200 ${page >= totalPages ? 'opacity-40 cursor-not-allowed' : 'hover:bg-stone-100 text-stone-700 font-semibold'}">Sau</button>
+    </div>
+  `;
 }
 
 function renderPaymentsTable(items) {
@@ -912,44 +1109,72 @@ function renderPaymentsTable(items) {
 
   tbody.innerHTML = items.map(tx => {
     const pInfo = PAYMENT_METHOD_MAP[tx.payment_method] || { text: tx.payment_method, icon: 'ph-credit-card' };
-    const isPaid = tx.payment_status === 'paid';
-    const isRefunded = tx.payment_status === 'refunded';
+    const stInfo = PAYMENT_STATUS_MAP[tx.status] || { text: tx.status, cls: 'bg-stone-100 text-stone-700' };
+    const ordSt = STATUS_MAP[tx.order_status] || { text: tx.order_status, bg: 'bg-stone-100 text-stone-700' };
+    const refunded = Number(tx.refunded_amount || 0);
+    const amount = Number(tx.amount || tx.total_amount || 0);
+    const refundableLeft = Math.max(0, amount - refunded);
+    const needRecon = Number(tx.needs_reconciliation || 0) === 1;
+    const isCod = tx.provider === 'cod';
+    const isPaidLike = tx.status === 'paid' || tx.status === 'partially_refunded';
 
     return `
-      <tr class="hover:bg-stone-50 transition">
-        <td class="py-3 px-4 font-mono font-bold text-rose-600">#${escapeHtml(tx.order_code)}</td>
+      <tr class="hover:bg-stone-50 transition ${needRecon ? 'bg-rose-50/40' : ''}">
+        <td class="py-3 px-4 whitespace-nowrap">
+          <div class="font-mono font-bold text-rose-600">#${escapeHtml(tx.order_code)}</div>
+          <div class="font-mono text-[10px] text-stone-500">${escapeHtml(tx.payment_code)}</div>
+          ${tx.transaction_reference ? `<div class="font-mono text-[10px] text-stone-400">Ref: ${escapeHtml(tx.transaction_reference)}</div>` : ''}
+        </td>
         <td class="py-3 px-4">
-          <div class="font-bold text-stone-900">${escapeHtml(tx.sender_name)}</div>
-          <div class="text-[11px] text-stone-400">${escapeHtml(tx.sender_phone)}</div>
+          <div class="font-bold text-stone-900">${escapeHtml(tx.sender_name || tx.receiver_name)}</div>
+          <div class="text-[11px] text-stone-400">${escapeHtml(tx.sender_phone || tx.receiver_phone)}</div>
         </td>
         <td class="py-3 px-4">
           <div class="flex items-center space-x-1.5 font-medium text-stone-800">
             <i class="ph ${pInfo.icon} text-rose-600 text-sm"></i>
-            <span>${pInfo.text}</span>
+            <span>${escapeHtml(pInfo.text)}</span>
           </div>
+          <div class="text-[10px] text-stone-400">${escapeHtml(PROVIDER_LABEL_MAP[tx.provider] || tx.provider)}</div>
+          ${tx.provider_transaction_id ? `<div class="font-mono text-[10px] text-emerald-700 font-semibold truncate max-w-[140px]" title="${escapeHtml(tx.provider_transaction_id)}">GD: ${escapeHtml(tx.provider_transaction_id)}</div>` : ''}
         </td>
-        <td class="py-3 px-4 font-bold text-stone-900 font-mono text-sm">
-          ${formatMoney(tx.total_amount)}
+        <td class="py-3 px-4 whitespace-nowrap">
+          <div class="font-bold text-stone-900 font-mono text-sm">${formatMoney(amount)}</div>
+          ${refunded > 0 ? `<div class="text-[10px] text-purple-700 font-semibold">Đã hoàn: -${formatMoney(refunded)}</div>` : ''}
+        </td>
+        <td class="py-3 px-4 whitespace-nowrap">
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${stInfo.cls}">${escapeHtml(stInfo.text)}</span>
+          ${tx.paid_at ? `<div class="text-[10px] text-stone-400 font-mono mt-0.5">${escapeHtml(tx.paid_at)}</div>` : ''}
         </td>
         <td class="py-3 px-4">
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${isPaid ? 'bg-emerald-100 text-emerald-800' : (isRefunded ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800')}">
-            ${isPaid ? '✓ Đã thu tiền' : (isRefunded ? '↩ Đã hoàn tiền' : '⏳ Chờ thu')}
-          </span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${ordSt.bg}">${escapeHtml(ordSt.text)}</span>
+          ${needRecon ? `
+            <div class="mt-1 px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold inline-block" title="${escapeHtml(tx.reconciliation_note || 'Cần kiểm tra thủ công')}">
+              ⚠ Cần đối soát${tx.reconciliation_note ? ': ' + escapeHtml(String(tx.reconciliation_note).slice(0, 42)) : ''}
+            </div>
+          ` : ''}
         </td>
-        <td class="py-3 px-4 text-stone-600">
-          ${escapeHtml(tx.order_status)}
-        </td>
-        <td class="py-3 px-4 text-stone-400 font-mono text-[11px]">
+        <td class="py-3 px-4 text-stone-400 font-mono text-[11px] whitespace-nowrap">
           ${escapeHtml(tx.created_at)}
         </td>
         <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-          ${!isPaid && !isRefunded ? `
-            <button onclick="handleVerifyPayment(${tx.id})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs shadow-sm transition">
-              Xác Nhận Đã Thu
+          <button type="button" onclick="openPaymentDetailModal(${tx.id})" class="px-2.5 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg font-semibold text-xs transition" title="Xem lịch sử giao dịch & webhook">
+            Chi tiết
+          </button>
+          ${isCod && ['pending', 'processing', 'unpaid'].includes(tx.status) ? `
+            <button type="button" onclick="openPaymentActionModal('confirm_cod', ${tx.order_id}, ${tx.id})" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-xs shadow-sm transition">
+              Thu COD
             </button>
           ` : ''}
-          ${isPaid ? `
-            <button onclick="handleRefundPayment(${tx.id})" class="px-3 py-1.5 bg-stone-100 hover:bg-rose-50 text-stone-600 hover:text-rose-600 rounded-lg font-semibold text-xs transition">
+          ${!isCod && !isPaidLike && tx.status !== 'refunded' ? `
+            <button type="button" onclick="openPaymentActionModal('manual_reconcile', ${tx.order_id}, ${tx.id})" class="px-2.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-bold text-xs shadow-sm transition">
+              Đối Soát
+            </button>
+            <button type="button" onclick="queryProviderStatus(${tx.id})" class="px-2 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 rounded-lg font-semibold text-xs transition" title="Truy vấn trạng thái từ cổng">
+              Query
+            </button>
+          ` : ''}
+          ${isPaidLike && refundableLeft > 0 ? `
+            <button type="button" onclick="openPaymentActionModal('refund', ${tx.order_id}, ${tx.id})" class="px-2.5 py-1.5 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded-lg font-semibold text-xs transition">
               Hoàn Tiền
             </button>
           ` : ''}
@@ -959,49 +1184,224 @@ function renderPaymentsTable(items) {
   }).join('');
 }
 
-async function handleVerifyPayment(orderId) {
-  if (!confirm('Xác nhận đã khớp số tiền thanh toán vào tài khoản cửa hàng?')) return;
+async function openPaymentDetailModal(paymentId) {
+  const modal = document.getElementById('paymentDetailModal');
+  const titleEl = document.getElementById('payDetailTitle');
+  const bodyEl = document.getElementById('payDetailBody');
+  if (!modal || !bodyEl) return;
+
+  modal.classList.remove('hidden');
+  bodyEl.innerHTML = '<div class="py-10 text-center text-stone-400">Đang tải chi tiết giao dịch, log webhook và hoàn tiền...</div>';
+
   try {
-    const res = await fetch('../api/admin/payments.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'verify_payment', orderId, note: 'Đối soát sổ phụ ngân hàng khớp' })
-    });
+    const res = await fetch(`../api/admin/payments.php?id=${paymentId}`);
     const json = await res.json();
-    if (json.success) {
-      alert(json.message);
-      loadPaymentsList();
-    } else {
-      alert('Lỗi: ' + json.message);
+    if (!json.success || !json.data) {
+      bodyEl.innerHTML = `<div class="py-8 text-center text-rose-600 font-semibold">${escapeHtml(json.message || 'Không tìm thấy giao dịch.')}</div>`;
+      return;
     }
+
+    const { payment: p, transactions = [], webhooks = [], refunds = [] } = json.data;
+    const stInfo = PAYMENT_STATUS_MAP[p.status] || { text: p.status, cls: 'bg-stone-100 text-stone-700' };
+    if (titleEl) titleEl.textContent = `Giao dịch ${p.payment_code} (#${p.order_code})`;
+
+    const txRows = transactions.length > 0 ? transactions.map(t => `
+      <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200/80 space-y-1">
+        <div class="flex items-center justify-between font-semibold">
+          <span class="font-mono text-stone-800">${escapeHtml(t.transaction_type)} • ${escapeHtml(t.status)}</span>
+          <span class="font-mono text-[10px] text-stone-400">${escapeHtml(t.created_at)}</span>
+        </div>
+        <div class="text-[11px] text-stone-600">Số tiền: <strong>${formatMoney(t.amount)}</strong>${t.provider_transaction_id ? ` • Mã cổng: <span class="font-mono">${escapeHtml(t.provider_transaction_id)}</span>` : ''}${t.response_message ? ` • ${escapeHtml(t.response_message)}` : ''}</div>
+      </div>
+    `).join('') : '<p class="text-stone-400 italic">Chưa có log lịch sử giao dịch.</p>';
+
+    const whRows = webhooks.length > 0 ? webhooks.map(w => `
+      <div class="p-2.5 rounded-xl bg-stone-50 border border-stone-200/80 space-y-1">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-mono font-bold text-stone-800">${escapeHtml(w.provider)} • Event: ${escapeHtml(w.event_id || 'N/A')}</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${w.processing_status === 'processed' ? 'bg-emerald-100 text-emerald-800' : (w.processing_status === 'failed' ? 'bg-rose-100 text-rose-800' : 'bg-amber-100 text-amber-800')}">
+            Chữ ký: ${w.signature_valid ? 'Hợp lệ' : 'Không hợp lệ'} • ${escapeHtml(w.processing_status)}
+          </span>
+        </div>
+        ${w.error_message ? `<div class="text-[11px] text-rose-600">${escapeHtml(w.error_message)}</div>` : ''}
+        <pre class="text-[10px] font-mono bg-white border border-stone-200 rounded-lg p-2 overflow-x-auto max-h-28 text-stone-600">${escapeHtml(typeof w.payload === 'object' ? JSON.stringify(w.payload, null, 2) : String(w.payload || ''))}</pre>
+      </div>
+    `).join('') : '<p class="text-stone-400 italic">Chưa có Webhook nào được ghi nhận cho giao dịch này.</p>';
+
+    const rfRows = refunds.length > 0 ? refunds.map(r => `
+      <div class="p-2.5 rounded-xl bg-purple-50/70 border border-purple-200 flex items-center justify-between">
+        <div>
+          <span class="font-mono font-bold text-purple-800">${escapeHtml(r.refund_reference)}</span>
+          <span class="px-1.5 py-0.5 ml-1 rounded text-[10px] font-bold ${r.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${escapeHtml(r.status)}</span>
+          <span class="text-stone-700 ml-2">${escapeHtml(r.reason)}</span>
+        </div>
+        <div class="text-right font-mono font-bold text-purple-800">-${formatMoney(r.amount)}</div>
+      </div>
+    `).join('') : '<p class="text-stone-400 italic">Chưa có giao dịch hoàn tiền.</p>';
+
+    bodyEl.innerHTML = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-stone-50 border border-stone-200">
+        <div class="space-y-1">
+          <div>Mã đơn: <strong class="font-mono text-rose-600">#${escapeHtml(p.order_code)}</strong> (${escapeHtml(p.order_status)})</div>
+          <div>Khách hàng: <strong>${escapeHtml(p.sender_name)}</strong> (${escapeHtml(p.sender_phone)})</div>
+          <div>Phương thức: <strong>${escapeHtml(p.payment_method)}</strong> / ${escapeHtml(p.provider)}</div>
+          <div>Tham chiếu: <span class="font-mono font-semibold">${escapeHtml(p.transaction_reference)}</span></div>
+        </div>
+        <div class="space-y-1 sm:text-right">
+          <div><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${stInfo.cls}">${escapeHtml(stInfo.text)}</span></div>
+          <div>Số tiền: <strong class="text-sm font-mono text-stone-900">${formatMoney(p.amount)}</strong></div>
+          ${Number(p.refunded_amount || 0) > 0 ? `<div class="text-purple-700 font-semibold">Đã hoàn: ${formatMoney(p.refunded_amount)}</div>` : ''}
+          <div>Mã GD cổng: <span class="font-mono font-semibold text-emerald-700">${escapeHtml(p.provider_transaction_id || 'Chưa có')}</span></div>
+          <div>Thanh toán lúc: <span class="font-mono">${escapeHtml(p.paid_at || 'Chưa thanh toán')}</span></div>
+        </div>
+      </div>
+
+      ${p.needs_reconciliation == 1 ? `
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-semibold">
+          ⚠ Cảnh báo đối soát: ${escapeHtml(p.reconciliation_note || 'Giao dịch cần kiểm tra và xác nhận thủ công.')}
+        </div>
+      ` : ''}
+
+      <div class="space-y-2">
+        <h4 class="font-bold text-stone-800 uppercase text-[11px] tracking-wider">Lịch Sử Trạng Thái Giao Dịch (payment_transactions)</h4>
+        ${txRows}
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-bold text-stone-800 uppercase text-[11px] tracking-wider">Nhật Ký Webhook Nhận Được (đã che khóa bí mật)</h4>
+        ${whRows}
+      </div>
+
+      <div class="space-y-2">
+        <h4 class="font-bold text-stone-800 uppercase text-[11px] tracking-wider">Lịch Sử Hoàn Tiền (refunds)</h4>
+        ${rfRows}
+      </div>
+    `;
   } catch (err) {
-    alert('Lỗi kết nối máy chủ.');
+    bodyEl.innerHTML = '<div class="py-8 text-center text-rose-600">Lỗi kết nối khi tải chi tiết giao dịch.</div>';
   }
 }
 
-async function handleRefundPayment(orderId) {
-  const reason = prompt('Nhập lý do hoàn tiền cho đơn hàng này:');
-  if (reason === null) return;
+function closePaymentDetailModal() {
+  document.getElementById('paymentDetailModal')?.classList.add('hidden');
+}
+
+function openPaymentActionModal(actionType, orderId, paymentId) {
+  const tx = currentPaymentsItems.find(x => Number(x.id) === Number(paymentId)) || {};
+  const modal = document.getElementById('paymentActionModal');
+  if (!modal) return;
+
+  document.getElementById('payActionType').value = actionType;
+  document.getElementById('payActionOrderId').value = String(orderId || tx.order_id || '');
+  document.getElementById('payActionPaymentId').value = String(paymentId || tx.id || '');
+  document.getElementById('payActionBankRef').value = tx.provider_transaction_id || '';
+  document.getElementById('payActionNote').value = '';
+
+  const bankGroup = document.getElementById('payActionBankRefGroup');
+  const amtGroup = document.getElementById('payActionAmountGroup');
+  const bankInput = document.getElementById('payActionBankRef');
+  const amtInput = document.getElementById('payActionAmount');
+  const titleEl = document.getElementById('payActionTitle');
+  const subEl = document.getElementById('payActionSubtitle');
+
+  bankGroup.classList.add('hidden');
+  amtGroup.classList.add('hidden');
+  bankInput.required = false;
+  amtInput.required = false;
+
+  if (actionType === 'confirm_cod') {
+    titleEl.textContent = 'Xác Nhận Thu Tiền COD';
+    subEl.textContent = `Đơn #${tx.order_code || orderId} • Số tiền: ${formatMoney(tx.amount || 0)}`;
+    document.getElementById('payActionNote').value = 'Shipper đã thu đủ tiền mặt COD từ khách hàng';
+  } else if (actionType === 'manual_reconcile') {
+    titleEl.textContent = 'Đối Soát & Xác Nhận Thủ Công';
+    subEl.textContent = `Đơn #${tx.order_code || orderId} • Khớp theo sao kê ngân hàng / cổng`;
+    bankGroup.classList.remove('hidden');
+    bankInput.required = true;
+    document.getElementById('payActionNote').value = 'Đã kiểm tra sao kê ngân hàng khớp đúng số tiền';
+  } else if (actionType === 'refund') {
+    const maxRefund = Math.max(0, Number(tx.amount || 0) - Number(tx.refunded_amount || 0));
+    titleEl.textContent = 'Hoàn Tiền Giao Dịch (Toàn Phần / Một Phần)';
+    subEl.textContent = `Đơn #${tx.order_code || orderId} • Có thể hoàn tối đa: ${formatMoney(maxRefund)}`;
+    amtGroup.classList.remove('hidden');
+    amtInput.required = true;
+    amtInput.max = String(maxRefund);
+    amtInput.value = String(maxRefund);
+    document.getElementById('payActionMaxRefundHint').textContent = `Tối đa còn lại: ${formatMoney(maxRefund)} (nhập nhỏ hơn để hoàn một phần).`;
+    document.getElementById('payActionNote').value = 'Hoàn tiền theo yêu cầu khách hàng / hủy đơn';
+  }
+
+  modal.classList.remove('hidden');
+}
+
+function closePaymentActionModal() {
+  document.getElementById('paymentActionModal')?.classList.add('hidden');
+}
+
+async function submitPaymentActionModal(e) {
+  e.preventDefault();
+  const actionType = document.getElementById('payActionType').value;
+  const orderId = Number(document.getElementById('payActionOrderId').value || 0);
+  const paymentId = Number(document.getElementById('payActionPaymentId').value || 0);
+  const bankRef = document.getElementById('payActionBankRef').value.trim();
+  const amount = document.getElementById('payActionAmount').value;
+  const note = document.getElementById('payActionNote').value.trim();
+  const btn = document.getElementById('payActionSubmitBtn');
+
+  const payload = { action: actionType, orderId, paymentId, note };
+  if (actionType === 'manual_reconcile') {
+    if (!bankRef) {
+      showAdminToast('Vui lòng nhập mã giao dịch / sao kê ngân hàng.', 'warning');
+      return;
+    }
+    payload.bankRef = bankRef;
+  }
+  if (actionType === 'refund') {
+    payload.amount = Number(amount || 0);
+    payload.reason = note;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Đang xử lý...';
   try {
     const res = await fetch('../api/admin/payments.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: 'refund_payment', orderId, note: reason })
+      body: JSON.stringify(payload)
     });
     const json = await res.json();
     if (json.success) {
-      alert(json.message);
-      loadPaymentsList();
+      closePaymentActionModal();
+      showAdminToast(json.message || 'Thao tác thành công!', 'success');
+      loadPaymentsList(currentPaymentsPage);
     } else {
-      alert('Lỗi: ' + json.message);
+      showAdminToast(json.message || 'Thao tác thất bại.', 'error');
     }
   } catch (err) {
-    alert('Lỗi kết nối máy chủ.');
+    showAdminToast('Lỗi kết nối máy chủ thanh toán.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Xác Nhận';
+  }
+}
+
+async function queryProviderStatus(paymentId) {
+  try {
+    const res = await fetch('../api/admin/payments.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'query_provider', paymentId })
+    });
+    const json = await res.json();
+    showAdminToast(json.message || 'Đã truy vấn cổng thanh toán.', json.success ? 'success' : 'warning');
+    loadPaymentsList(currentPaymentsPage);
+  } catch (err) {
+    showAdminToast('Lỗi khi truy vấn cổng thanh toán.', 'error');
   }
 }
 
 // ==========================================================================
-// 4. DELIVERY & QUALITY CHECK (QC) MODULE
+// 4. PHÂN HỆ GIAO HÀNG & KIỂM ĐỊNH CHẤT LƯỢNG (QC)
 // ==========================================================================
 function switchDeliveryStage(stage) {
   deliveryStage = stage;
@@ -1243,24 +1643,49 @@ function promptAssignStaff(orderId, type) {
 }
 
 // ==========================================================================
-// 5. PRODUCTS MODULE
+// 5. PHÂN HỆ SẢN PHẨM (Loại SP động, Thuộc tính, Biến thể, Ảnh & Combo)
 // ==========================================================================
 async function loadCategoryDropdown() {
   try {
-    const res = await fetch('../api/admin/categories.php');
+    const res = await fetch('../api/admin/categories.php?all=1');
     const json = await res.json();
     if (json.success) {
-      currentCategories = json.data;
+      currentCategories = json.data || [];
       const filterSel = document.getElementById('productCategoryFilter');
       const modalSel = document.getElementById('prodCategoryId');
 
       if (filterSel) {
+        const prev = filterSel.value;
         filterSel.innerHTML = `<option value="0">Tất cả danh mục</option>` +
-          json.data.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+          currentCategories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+        if (prev) filterSel.value = prev;
       }
 
       if (modalSel) {
-        modalSel.innerHTML = json.data.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+        modalSel.innerHTML = currentCategories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      }
+    }
+  } catch (e) {}
+}
+
+async function loadProductTypeDropdowns() {
+  try {
+    const res = await fetch('../api/admin/product_types.php');
+    const json = await res.json();
+    if (json.success) {
+      currentProductTypes = json.data || [];
+      const filterSel = document.getElementById('productTypeFilter');
+      const modalSel = document.getElementById('prodProductTypeId');
+
+      if (filterSel) {
+        const prev = filterSel.value;
+        filterSel.innerHTML = `<option value="0">Tất cả loại SP</option>` +
+          currentProductTypes.map(t => `<option value="${t.id}">${escapeHtml(t.name)} (${t.active_product_count || 0})</option>`).join('');
+        if (prev) filterSel.value = prev;
+      }
+
+      if (modalSel) {
+        modalSel.innerHTML = currentProductTypes.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
       }
     }
   } catch (e) {}
@@ -1268,16 +1693,17 @@ async function loadCategoryDropdown() {
 
 async function loadAdminProducts() {
   const cid = document.getElementById('productCategoryFilter')?.value || '0';
+  const ptid = document.getElementById('productTypeFilter')?.value || '0';
   const status = document.getElementById('productStatusFilter')?.value || '';
   const stockStatus = document.getElementById('productStockFilter')?.value || '';
   const sort = document.getElementById('productSortFilter')?.value || 'id_desc';
   const search = document.getElementById('productSearchInput')?.value || '';
   const tbody = document.getElementById('productsTableBody');
 
-  if (tbody) tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-stone-400">Đang tải sản phẩm hoa tươi...</td></tr>`;
+  if (tbody) tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-stone-400">Đang tải sản phẩm...</td></tr>`;
 
   try {
-    const q = new URLSearchParams({ category_id: cid, status, stock_status: stockStatus, sort, search, limit: 100 });
+    const q = new URLSearchParams({ category_id: cid, product_type_id: ptid, status, stock_status: stockStatus, sort, search, limit: 150 });
     const res = await fetch(`../api/admin/products.php?${q.toString()}`);
     if (res.status === 401) { window.location.href = 'login.php'; return; }
     const json = await res.json();
@@ -1298,16 +1724,24 @@ function renderProductsTable(products) {
   if (!tbody) return;
 
   if (products.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-12 text-stone-400">Không tìm thấy sản phẩm hoa nào.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-12 text-stone-400">Không tìm thấy sản phẩm nào.</td></tr>`;
     return;
   }
 
   tbody.innerHTML = products.map(p => {
     const margin = Number(p.profit_margin) || 0;
     const marginColor = margin >= 35 ? 'text-emerald-600' : (margin >= 20 ? 'text-amber-600' : 'text-rose-600');
-    const isLowStock = Number(p.stock_quantity) <= 5;
-    const formLabels = { bo: 'Bó hoa', gio: 'Giỏ hoa', hop: 'Hộp hoa', ke: 'Kệ hoa', lang: 'Lẵng hoa', chau: 'Chậu hoa' };
-    const formText = formLabels[p.product_form] || p.product_form || '';
+    const avail = p.available_stock !== undefined ? Number(p.available_stock) : Number(p.stock_quantity);
+    const isLowStock = avail <= 5;
+    const typeName = p.product_type_name || 'Chưa phân loại';
+    const varCount = Number(p.variant_count || (p.variants ? p.variants.length : 0));
+    const imgCount = Number(p.image_count || (p.images ? p.images.length : 1));
+    const comboCount = Number(p.combo_count || (p.combo_items ? p.combo_items.length : 0));
+
+    let priceHtml = formatMoney(p.price);
+    if (varCount > 0 && p.price_min !== undefined && p.price_max !== undefined && p.price_min !== p.price_max) {
+      priceHtml = `${formatMoney(p.price_min)} – ${formatMoney(p.price_max)}`;
+    }
 
     return `
       <tr class="hover:bg-stone-50 transition">
@@ -1316,29 +1750,30 @@ function renderProductsTable(products) {
             <img src="${escapeHtml(p.thumbnail)}" onclick="openAdminLightbox('${escapeHtml(p.thumbnail)}')" alt="${escapeHtml(p.name)}" class="w-12 h-12 rounded-xl object-cover border border-stone-200 cursor-pointer shadow-sm" />
             <div>
               <h4 class="font-bold text-stone-900 text-xs">${escapeHtml(p.name)}</h4>
-              <span class="text-[11px] text-stone-400 block">${escapeHtml(p.primary_flower || 'Hoa tuyển chọn')}${p.stem_count ? ` • ${p.stem_count} cành` : ''}${p.color_name ? ` • ${escapeHtml(p.color_name)}` : ''}</span>
-              ${p.short_description ? `<p class="text-[10px] text-stone-500 line-clamp-1 italic max-w-xs">${escapeHtml(p.short_description)}</p>` : ''}
+              <div class="flex flex-wrap items-center gap-1 mt-0.5">
+                <span class="px-1.5 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 rounded text-[10px] font-semibold">${escapeHtml(typeName)}</span>
+                ${varCount > 0 ? `<span class="px-1.5 py-0.5 bg-purple-50 text-purple-700 border border-purple-200 rounded text-[10px] font-semibold">${varCount} biến thể</span>` : ''}
+                ${comboCount > 0 ? `<span class="px-1.5 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded text-[10px] font-semibold">${comboCount} thành phần</span>` : ''}
+                ${imgCount > 1 ? `<span class="px-1.5 py-0.5 bg-stone-100 text-stone-600 rounded text-[10px]">${imgCount} ảnh</span>` : ''}
+              </div>
+              ${p.short_description ? `<p class="text-[10px] text-stone-500 line-clamp-1 italic max-w-xs mt-0.5">${escapeHtml(p.short_description)}</p>` : ''}
             </div>
           </div>
         </td>
         <td class="py-3 px-4">
           <span class="font-mono font-semibold text-stone-700 block">${escapeHtml(p.sku)}</span>
           <span class="text-[11px] text-stone-500 font-medium">${escapeHtml(p.categoryName || 'Hoa Tươi')}</span>
-          ${formText ? `<span class="inline-block mt-0.5 px-1.5 py-0.2 bg-stone-100 text-stone-600 rounded text-[10px]">${formText}</span>` : ''}
         </td>
         <td class="py-3 px-4 font-bold text-stone-900 font-mono">
-          ${formatMoney(p.price)}
-          ${p.sale_price && p.sale_price > p.price ? `<span class="block text-[10px] text-rose-600 line-through">${formatMoney(p.sale_price)}</span>` : ''}
+          ${priceHtml}
+          ${p.sale_price && Number(p.sale_price) > Number(p.price) ? `<span class="block text-[10px] text-rose-600 line-through">${formatMoney(p.sale_price)}</span>` : ''}
         </td>
-        <td class="py-3 px-4 font-mono text-stone-600">
-          ${formatMoney(p.cost_price)}
-        </td>
-        <td class="py-3 px-4 font-bold ${marginColor} font-mono">
-          ${margin}%
-        </td>
+        <td class="py-3 px-4 font-mono text-stone-600">${formatMoney(p.cost_price)}</td>
+        <td class="py-3 px-4 font-bold ${marginColor} font-mono">${margin}%</td>
         <td class="py-3 px-4">
-          <span class="font-bold font-mono ${isLowStock ? 'text-rose-600' : 'text-stone-800'}">${p.stock_quantity}</span>
-          ${isLowStock ? `<span class="block text-[10px] text-rose-500 font-semibold">Sắp hết hàng!</span>` : ''}
+          <span class="font-bold font-mono ${isLowStock ? 'text-rose-600' : 'text-stone-800'}">${avail}</span>
+          ${Number(p.reserved_quantity || 0) > 0 ? `<span class="block text-[10px] text-amber-600">Giữ chỗ: ${p.reserved_quantity}</span>` : ''}
+          ${isLowStock ? `<span class="block text-[10px] text-rose-500 font-semibold">${avail === 0 ? 'Hết hàng!' : 'Sắp hết!'}</span>` : ''}
         </td>
         <td class="py-3 px-4">
           <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.is_active == 1 ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-100 text-stone-500'}">
@@ -1346,11 +1781,14 @@ function renderProductsTable(products) {
           </span>
         </td>
         <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
-          <button onclick="openProductModal(${p.id})" class="p-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg transition" title="Chỉnh sửa chi tiết">
+          <button onclick="openProductDetailModal(${p.id})" class="p-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg transition" title="Xem chi tiết đầy đủ">
+            <i class="ph ph-eye text-sm"></i>
+          </button>
+          <button onclick="openProductModal(${p.id})" class="p-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg transition" title="Chỉnh sửa sản phẩm">
             <i class="ph ph-pencil-simple text-sm"></i>
           </button>
-          <button onclick="handleToggleProductActive(${p.id}, ${p.is_active})" class="p-1.5 ${p.is_active == 1 ? 'hover:bg-rose-50 text-rose-600' : 'hover:bg-emerald-50 text-emerald-600'} rounded-lg transition" title="${p.is_active == 1 ? 'Tạm ẩn mẫu này' : 'Mở bán lại'}">
-            <i class="ph ${p.is_active == 1 ? 'ph-eye-slash' : 'ph-eye'} text-sm"></i>
+          <button onclick="handleToggleProductActive(${p.id}, ${p.is_active})" class="p-1.5 ${p.is_active == 1 ? 'hover:bg-rose-50 text-rose-600' : 'hover:bg-emerald-50 text-emerald-600'} rounded-lg transition" title="${p.is_active == 1 ? 'Tạm ẩn' : 'Mở bán lại'}">
+            <i class="ph ${p.is_active == 1 ? 'ph-eye-slash' : 'ph-check-circle'} text-sm"></i>
           </button>
           <button onclick="handleDeleteProduct(${p.id}, '${escapeHtml(p.name).replace(/'/g, "\\'")}')" class="p-1.5 hover:bg-rose-100 text-rose-500 rounded-lg transition" title="Lưu trữ / Xóa">
             <i class="ph ph-trash text-sm"></i>
@@ -1361,92 +1799,568 @@ function renderProductsTable(products) {
   }).join('');
 }
 
-function openProductModal(prodId = null) {
+async function openProductModal(prodId = null) {
   const modal = document.getElementById('productModal');
   const title = document.getElementById('productModalTitle');
+  showFormAlert('prodFormAlert', '');
+  document.getElementById('prodTypeChangeWarning')?.classList.add('hidden');
+  document.getElementById('prodConfirmTypeChange').checked = false;
+
+  if (currentCategories.length === 0) await loadCategoryDropdown();
+  if (currentProductTypes.length === 0) await loadProductTypeDropdowns();
+
+  modalAttrValuesState = {};
+  modalProductImages = [];
+  modalProductVariants = [];
+  modalProductComboItems = [];
 
   if (prodId) {
-    const p = currentProducts.find(x => x.id == prodId);
-    if (!p) return;
-    title.textContent = `Chỉnh Sửa Sản Phẩm: ${p.name}`;
-    document.getElementById('prodEditId').value = p.id;
-    document.getElementById('prodName').value = p.name || '';
-    document.getElementById('prodSku').value = p.sku || '';
-    document.getElementById('prodCategoryId').value = p.category_id || 1;
-    document.getElementById('prodProductForm').value = p.product_form || 'bo';
-    document.getElementById('prodPrimaryFlower').value = p.primary_flower || '';
-    document.getElementById('prodSecondaryFlower').value = p.secondary_flower || '';
-    document.getElementById('prodStemCount').value = (p.stem_count !== null && p.stem_count !== undefined) ? p.stem_count : '';
-    document.getElementById('prodColor').value = p.color || 'do';
-    document.getElementById('prodColorName').value = p.color_name || '';
-    document.getElementById('prodPrice').value = p.price || 0;
-    document.getElementById('prodCostPrice').value = p.cost_price || 0;
-    document.getElementById('prodSalePrice').value = p.sale_price || '';
-    document.getElementById('prodStockQty').value = p.stock_quantity || 0;
-    document.getElementById('prodSize').value = p.size_dimensions || '';
-    document.getElementById('prodWrappingPaper').value = p.wrapping_paper || '';
-    document.getElementById('prodThumbnail').value = p.thumbnail || '';
-    document.getElementById('prodShortDesc').value = p.short_description || '';
-    document.getElementById('prodMeaning').value = p.meaning || '';
-    document.getElementById('prodCareGuide').value = p.care_guide || '';
-    document.getElementById('prodIsActive').checked = p.is_active == 1;
-    document.getElementById('prodIsFeatured').checked = p.is_featured == 1;
+    title.textContent = 'Đang tải thông tin sản phẩm...';
+    modal.classList.remove('hidden');
+    try {
+      const res = await fetch(`../api/admin/products.php?id=${prodId}`);
+      const json = await res.json();
+      if (!json.success || !json.data) {
+        showFormAlert('prodFormAlert', json.message || 'Không tải được dữ liệu sản phẩm.');
+        return;
+      }
+      const p = json.data;
+      title.textContent = `Chỉnh Sửa Sản Phẩm: ${p.name}`;
+      document.getElementById('prodEditId').value = p.id;
+      document.getElementById('prodOriginalTypeId').value = p.product_type_id || '';
+      document.getElementById('prodName').value = p.name || '';
+      document.getElementById('prodSku').value = p.sku || '';
+      document.getElementById('prodSlug').value = p.slug || '';
+      document.getElementById('prodCategoryId').value = p.category_id || (currentCategories[0]?.id || 1);
+      document.getElementById('prodProductTypeId').value = p.product_type_id || (currentProductTypes[0]?.id || 1);
+      document.getElementById('prodUnit').value = p.unit || '';
+      document.getElementById('prodTags').value = p.tags || '';
+      document.getElementById('prodPrice').value = p.price ?? 0;
+      document.getElementById('prodCostPrice').value = p.cost_price ?? 0;
+      document.getElementById('prodSalePrice').value = p.sale_price || '';
+      document.getElementById('prodStockQty').value = p.stock_quantity ?? 0;
+      document.getElementById('prodReservedQty').value = p.reserved_quantity ?? 0;
+      document.getElementById('prodPrepTime').value = p.prep_time || '';
+      document.getElementById('prodShortDesc').value = p.short_description || '';
+      document.getElementById('prodDeliveryCond').value = p.delivery_conditions || '';
+      document.getElementById('prodMeaning').value = p.meaning || '';
+      document.getElementById('prodCareGuide').value = p.care_guide || '';
+      document.getElementById('prodReplacePolicy').value = p.replacement_policy || '';
+      document.getElementById('prodInternalNote').value = p.internal_note || '';
+      document.getElementById('prodIsActive').checked = p.is_active == 1;
+      document.getElementById('prodIsFeatured').checked = p.is_featured == 1;
+
+      if (p.attribute_map) {
+        Object.entries(p.attribute_map).forEach(([code, item]) => {
+          modalAttrValuesState[code] = item;
+        });
+      }
+      modalProductImages = (p.images || []).map((img, i) => ({
+        image_path: img.image_path,
+        alt_text: img.alt_text || p.name || '',
+        is_primary: Number(img.is_primary) === 1 ? 1 : 0,
+        sort_order: i + 1
+      }));
+      modalProductVariants = (p.variants || []).map(v => ({ ...v }));
+      modalProductComboItems = (p.combo_items || []).map(c => ({ ...c }));
+
+      renderDynamicProductAttributes(parseInt(document.getElementById('prodProductTypeId').value, 10));
+      renderProductImagesGallery();
+      renderProductVariantsRows();
+      toggleComboSectionByType(parseInt(document.getElementById('prodProductTypeId').value, 10));
+      renderProductComboRows();
+    } catch (e) {
+      showFormAlert('prodFormAlert', 'Lỗi kết nối tải chi tiết sản phẩm.');
+    }
   } else {
-    title.textContent = 'Thêm Sản Phẩm Hoa Tươi Mới';
+    title.textContent = 'Thêm Sản Phẩm Mới (Đa Loại & Đa Thuộc Tính)';
     document.getElementById('prodEditId').value = '';
+    document.getElementById('prodOriginalTypeId').value = '';
     document.getElementById('prodName').value = '';
     document.getElementById('prodSku').value = 'FLW-' + Math.floor(1000 + Math.random() * 9000);
-    document.getElementById('prodProductForm').value = 'bo';
-    document.getElementById('prodPrimaryFlower').value = '';
-    document.getElementById('prodSecondaryFlower').value = '';
-    document.getElementById('prodStemCount').value = '';
-    document.getElementById('prodColor').value = 'do';
-    document.getElementById('prodColorName').value = '';
+    document.getElementById('prodSlug').value = '';
+    document.getElementById('prodUnit').value = '';
+    document.getElementById('prodTags').value = '';
     document.getElementById('prodPrice').value = '';
-    document.getElementById('prodCostPrice').value = '';
+    document.getElementById('prodCostPrice').value = '0';
     document.getElementById('prodSalePrice').value = '';
-    document.getElementById('prodStockQty').value = '50';
-    document.getElementById('prodSize').value = 'Cao 55cm x Rộng 40cm';
-    document.getElementById('prodWrappingPaper').value = 'Giấy xi măng vintage, nơ ruy băng lụa cao cấp';
-    document.getElementById('prodThumbnail').value = 'https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80';
+    document.getElementById('prodStockQty').value = '20';
+    document.getElementById('prodReservedQty').value = '0';
+    document.getElementById('prodPrepTime').value = '60 - 90 phút';
     document.getElementById('prodShortDesc').value = '';
+    document.getElementById('prodDeliveryCond').value = '';
     document.getElementById('prodMeaning').value = '';
-    document.getElementById('prodCareGuide').value = 'Cắt vát gốc 45 độ, thay nước sạch mỗi ngày, tránh gió máy lạnh trực tiếp.';
+    document.getElementById('prodCareGuide').value = '';
+    document.getElementById('prodReplacePolicy').value = '';
+    document.getElementById('prodInternalNote').value = '';
     document.getElementById('prodIsActive').checked = true;
-    document.getElementById('prodIsFeatured').checked = true;
-  }
+    document.getElementById('prodIsFeatured').checked = false;
 
-  modal.classList.remove('hidden');
+    const defaultTypeId = parseInt(document.getElementById('prodProductTypeId').value || currentProductTypes[0]?.id || 1, 10);
+    renderDynamicProductAttributes(defaultTypeId);
+    renderProductImagesGallery();
+    renderProductVariantsRows();
+    toggleComboSectionByType(defaultTypeId);
+    renderProductComboRows();
+    modal.classList.remove('hidden');
+  }
 }
 
 function closeProductModal() {
   document.getElementById('productModal').classList.add('hidden');
 }
 
+function snapshotCurrentDynamicInputs() {
+  const container = document.getElementById('prodDynamicAttrsContainer');
+  if (!container) return;
+  container.querySelectorAll('[data-attr-code]').forEach(wrapper => {
+    const code = wrapper.getAttribute('data-attr-code');
+    const dtype = wrapper.getAttribute('data-attr-type');
+    if (!code) return;
+    if (dtype === 'multi_select') {
+      const checked = Array.from(wrapper.querySelectorAll('input[type="checkbox"]:checked')).map(c => c.value);
+      const customNote = wrapper.querySelector('[data-multi-custom]')?.value.trim() || '';
+      modalAttrValuesState[code] = { value_json: checked, value_text: customNote || checked.join(', ') };
+    } else if (dtype === 'dimension') {
+      const h = wrapper.querySelector('[data-dim="height"]')?.value;
+      const w = wrapper.querySelector('[data-dim="width"]')?.value;
+      const l = wrapper.querySelector('[data-dim="length"]')?.value;
+      const lbl = wrapper.querySelector('[data-dim="label"]')?.value.trim();
+      modalAttrValuesState[code] = { value_json: { height: h, width: w, length: l, label: lbl }, value_text: lbl || '' };
+    } else if (dtype === 'boolean') {
+      const sel = wrapper.querySelector('select')?.value;
+      if (sel !== '') modalAttrValuesState[code] = { value_number: Number(sel), value_text: sel === '1' ? 'Có' : 'Không' };
+    } else {
+      const input = wrapper.querySelector('input, select, textarea');
+      if (input && input.value !== '') {
+        modalAttrValuesState[code] = { value_text: input.value, value_number: input.value };
+      }
+    }
+  });
+}
+
+async function handleAdminProductTypeChange(newTypeIdStr) {
+  snapshotCurrentDynamicInputs();
+  const newTypeId = parseInt(newTypeIdStr, 10);
+  const prodId = document.getElementById('prodEditId').value;
+  const origTypeId = parseInt(document.getElementById('prodOriginalTypeId').value || '0', 10);
+  const warnBox = document.getElementById('prodTypeChangeWarning');
+  const warnDetails = document.getElementById('prodTypeChangePreviewDetails');
+  document.getElementById('prodConfirmTypeChange').checked = false;
+
+  if (prodId && origTypeId > 0 && newTypeId !== origTypeId) {
+    try {
+      const res = await fetch(`../api/admin/products.php?preview_type_change=1&id=${prodId}&new_type_id=${newTypeId}`);
+      const json = await res.json();
+      if (json.success && json.data && json.data.has_existing_data) {
+        const pv = json.data;
+        let msg = `Giữ lại <strong>${pv.compatible_count}</strong> thuộc tính tương thích.`;
+        if (pv.dropped_count > 0) {
+          const dropNames = (pv.incompatible || []).map(x => `${escapeHtml(x.name)} (${escapeHtml(x.value || '')})`).join(', ');
+          msg += `<br>Thuộc tính không áp dụng ở loại mới (${pv.dropped_count}): <span class="text-rose-700 font-semibold">${dropNames}</span>.`;
+        }
+        if ((pv.missing_required || []).length > 0) {
+          msg += `<br>Trường bắt buộc cần bổ sung: <strong>${pv.missing_required.map(x => escapeHtml(x.name)).join(', ')}</strong>.`;
+        }
+        warnDetails.innerHTML = msg;
+        warnBox.classList.remove('hidden');
+      } else {
+        warnBox.classList.add('hidden');
+      }
+    } catch (e) {}
+  } else {
+    warnBox?.classList.add('hidden');
+  }
+
+  renderDynamicProductAttributes(newTypeId);
+  toggleComboSectionByType(newTypeId);
+}
+
+function toggleComboSectionByType(typeId) {
+  const pt = currentProductTypes.find(t => t.id == typeId);
+  const sec = document.getElementById('prodComboSection');
+  if (sec) sec.classList.toggle('hidden', !pt || pt.code !== 'combo');
+}
+
+function renderDynamicProductAttributes(typeId) {
+  const container = document.getElementById('prodDynamicAttrsContainer');
+  const badge = document.getElementById('prodDynamicTypeBadge');
+  if (!container) return;
+
+  const pt = currentProductTypes.find(t => t.id == typeId);
+  if (badge) badge.textContent = pt ? pt.name : '--';
+
+  const schemas = pt ? (pt.attributes || []) : [];
+  if (schemas.length === 0) {
+    container.innerHTML = `<div class="col-span-full text-stone-400 py-3">Loại sản phẩm này chưa có thuộc tính động nào được gắn.</div>`;
+    return;
+  }
+
+  container.innerHTML = schemas.map(sch => {
+    const code = sch.code;
+    const reqMark = sch.is_required == 1 ? '<span class="text-rose-600">*</span>' : '';
+    const unitHint = sch.unit ? ` <span class="text-stone-400 font-normal">(${escapeHtml(sch.unit)})</span>` : '';
+    const saved = modalAttrValuesState[code] || null;
+    const savedText = saved?.value_text ?? sch.default_value ?? '';
+    const savedNum = saved?.value_number ?? '';
+    const savedJson = saved?.value_json ?? null;
+
+    let fieldHtml = '';
+    if (sch.data_type === 'select') {
+      let currentVal = '';
+      if (savedJson && typeof savedJson === 'object' && savedJson.value !== undefined) currentVal = savedJson.value;
+      else if (typeof savedText === 'string') {
+        const matchOpt = (sch.options || []).find(o => o.option_value === savedText || o.option_label === savedText);
+        currentVal = matchOpt ? matchOpt.option_value : savedText;
+      }
+      fieldHtml = `<select class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none">
+        <option value="">-- Chọn ${escapeHtml(sch.name)} --</option>
+        ${(sch.options || []).map(o => `<option value="${escapeHtml(o.option_value)}" ${String(currentVal) === String(o.option_value) ? 'selected' : ''}>${escapeHtml(o.option_label)}</option>`).join('')}
+      </select>`;
+    } else if (sch.data_type === 'multi_select') {
+      const selectedArr = Array.isArray(savedJson) ? savedJson : [];
+      const customDisplay = (savedText && !selectedArr.every(v => savedText.includes(v))) ? savedText : '';
+      fieldHtml = `
+        <div class="bg-stone-50 border border-stone-200 rounded-xl p-2.5 space-y-2">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-32 overflow-y-auto">
+            ${(sch.options || []).map(o => `
+              <label class="flex items-center gap-1.5 text-[11px] text-stone-700 cursor-pointer">
+                <input type="checkbox" value="${escapeHtml(o.option_value)}" ${selectedArr.includes(o.option_value) ? 'checked' : ''} class="rounded text-rose-600" />
+                <span class="truncate">${escapeHtml(o.option_label)}</span>
+              </label>
+            `).join('')}
+          </div>
+          <input type="text" data-multi-custom="1" value="${escapeHtml(customDisplay)}" placeholder="Mô tả chi tiết hiển thị (VD: Hồng Đỏ Ecuador & Baby...)" class="w-full bg-white border border-stone-200 rounded-lg px-2.5 py-1.5 text-[11px]" />
+        </div>`;
+    } else if (sch.data_type === 'boolean') {
+      const bVal = savedNum === 1 || savedNum === '1' || savedText === 'Có' ? '1' : (savedNum === 0 || savedNum === '0' || savedText === 'Không' ? '0' : '');
+      fieldHtml = `<select class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none">
+        <option value="">-- Chọn --</option>
+        <option value="1" ${bVal === '1' ? 'selected' : ''}>Có</option>
+        <option value="0" ${bVal === '0' ? 'selected' : ''}>Không</option>
+      </select>`;
+    } else if (sch.data_type === 'number' || sch.data_type === 'decimal') {
+      const step = sch.data_type === 'decimal' ? '0.01' : '1';
+      fieldHtml = `<input type="number" min="0" step="${step}" value="${escapeHtml(savedNum !== '' && savedNum !== null ? savedNum : '')}" placeholder="Nhập số${unitHint ? ' (' + escapeHtml(sch.unit) + ')' : ''}" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />`;
+    } else if (sch.data_type === 'dimension') {
+      const dj = (savedJson && typeof savedJson === 'object') ? savedJson : {};
+      fieldHtml = `
+        <div class="grid grid-cols-3 gap-1.5 mb-1.5">
+          <input type="number" step="0.1" min="0" data-dim="height" value="${escapeHtml(dj.height ?? '')}" placeholder="Cao (cm)" class="bg-stone-50 border border-stone-300 rounded-lg px-2 py-1.5 text-[11px]" />
+          <input type="number" step="0.1" min="0" data-dim="width" value="${escapeHtml(dj.width ?? '')}" placeholder="Rộng (cm)" class="bg-stone-50 border border-stone-300 rounded-lg px-2 py-1.5 text-[11px]" />
+          <input type="number" step="0.1" min="0" data-dim="length" value="${escapeHtml(dj.length ?? '')}" placeholder="Dài (cm)" class="bg-stone-50 border border-stone-300 rounded-lg px-2 py-1.5 text-[11px]" />
+        </div>
+        <input type="text" data-dim="label" value="${escapeHtml(dj.label || savedText || '')}" placeholder="Hiển thị: VD Cao 55cm x Rộng 40cm" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-[11px]" />`;
+    } else if (sch.data_type === 'textarea') {
+      fieldHtml = `<textarea rows="2" class="w-full bg-stone-50 border border-stone-300 rounded-xl p-2 text-stone-800 focus:outline-none">${escapeHtml(savedText)}</textarea>`;
+    } else if (sch.data_type === 'date') {
+      fieldHtml = `<input type="date" value="${escapeHtml(savedText)}" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />`;
+    } else {
+      fieldHtml = `<input type="text" value="${escapeHtml(savedText)}" placeholder="${escapeHtml(sch.description || '')}" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />`;
+    }
+
+    const spanFull = (sch.data_type === 'multi_select' || sch.data_type === 'textarea') ? 'sm:col-span-2' : '';
+    return `
+      <div class="${spanFull}" data-attr-code="${escapeHtml(code)}" data-attr-type="${escapeHtml(sch.data_type)}" data-attr-req="${sch.is_required}">
+        <label class="block font-semibold text-stone-700 mb-1">${escapeHtml(sch.name)} ${reqMark}${unitHint}</label>
+        ${fieldHtml}
+      </div>
+    `;
+  }).join('');
+}
+
+function collectDynamicAttributePayload() {
+  const payload = {};
+  const container = document.getElementById('prodDynamicAttrsContainer');
+  if (!container) return payload;
+
+  container.querySelectorAll('[data-attr-code]').forEach(wrapper => {
+    const code = wrapper.getAttribute('data-attr-code');
+    const dtype = wrapper.getAttribute('data-attr-type');
+    if (dtype === 'multi_select') {
+      const checked = Array.from(wrapper.querySelectorAll('input[type="checkbox"]:checked')).map(c => c.value);
+      const customNote = wrapper.querySelector('[data-multi-custom]')?.value.trim() || '';
+      if (checked.length > 0) {
+        payload[code] = customNote ? { values: checked, display_text: customNote } : checked;
+      }
+    } else if (dtype === 'dimension') {
+      const h = wrapper.querySelector('[data-dim="height"]')?.value;
+      const w = wrapper.querySelector('[data-dim="width"]')?.value;
+      const l = wrapper.querySelector('[data-dim="length"]')?.value;
+      const lbl = wrapper.querySelector('[data-dim="label"]')?.value.trim();
+      if (h || w || l || lbl) {
+        payload[code] = { height: h || null, width: w || null, length: l || null, label: lbl || '' };
+      }
+    } else {
+      const el = wrapper.querySelector('input, select, textarea');
+      if (el && String(el.value).trim() !== '') {
+        payload[code] = String(el.value).trim();
+      }
+    }
+  });
+  return payload;
+}
+
+// Quản lý thư viện nhiều hình ảnh
+async function handleAdminUploadImages(fileInput) {
+  const files = fileInput.files;
+  if (!files || files.length === 0) return;
+
+  const fd = new FormData();
+  for (let i = 0; i < files.length; i++) {
+    fd.append('images[]', files[i]);
+  }
+  fd.append('target', 'products');
+
+  try {
+    const res = await fetch('../api/admin/upload.php', { method: 'POST', body: fd });
+    const json = await res.json();
+    if (json.success && json.data?.paths) {
+      json.data.paths.forEach(p => {
+        modalProductImages.push({
+          image_path: p,
+          alt_text: document.getElementById('prodName')?.value.trim() || '',
+          is_primary: modalProductImages.length === 0 ? 1 : 0,
+          sort_order: modalProductImages.length + 1
+        });
+      });
+      renderProductImagesGallery();
+      showAdminToast(`Đã tải lên ${json.data.paths.length} ảnh!`);
+    } else {
+      showAdminToast(json.message || 'Lỗi tải ảnh lên.', 'error');
+    }
+  } catch (e) {
+    showAdminToast('Không thể upload ảnh lúc này.', 'error');
+  } finally {
+    fileInput.value = '';
+  }
+}
+
+function addProductImageUrlFromInput() {
+  const input = document.getElementById('prodAddImageUrlInput');
+  const url = input ? input.value.trim() : '';
+  if (!url) return;
+  modalProductImages.push({
+    image_path: url,
+    alt_text: document.getElementById('prodName')?.value.trim() || '',
+    is_primary: modalProductImages.length === 0 ? 1 : 0,
+    sort_order: modalProductImages.length + 1
+  });
+  input.value = '';
+  renderProductImagesGallery();
+}
+
+function setPrimaryProductImage(idx) {
+  modalProductImages = modalProductImages.map((img, i) => ({ ...img, is_primary: i === idx ? 1 : 0 }));
+  renderProductImagesGallery();
+}
+
+function moveProductImage(idx, dir) {
+  const next = idx + dir;
+  if (next < 0 || next >= modalProductImages.length) return;
+  const tmp = modalProductImages[idx];
+  modalProductImages[idx] = modalProductImages[next];
+  modalProductImages[next] = tmp;
+  renderProductImagesGallery();
+}
+
+function removeProductImage(idx) {
+  const wasPrim = modalProductImages[idx]?.is_primary === 1;
+  modalProductImages.splice(idx, 1);
+  if (wasPrim && modalProductImages.length > 0) modalProductImages[0].is_primary = 1;
+  renderProductImagesGallery();
+}
+
+function renderProductImagesGallery() {
+  const box = document.getElementById('prodImagesGalleryList');
+  if (!box) return;
+  if (modalProductImages.length === 0) {
+    box.innerHTML = `<div class="col-span-full text-stone-400 italic py-2">Chưa có ảnh nào. Hãy tải ảnh từ máy hoặc dán URL ảnh phía trên.</div>`;
+    return;
+  }
+  box.innerHTML = modalProductImages.map((img, idx) => `
+    <div class="flex items-center gap-2.5 p-2 rounded-xl bg-white border ${img.is_primary == 1 ? 'border-rose-400 ring-1 ring-rose-300' : 'border-stone-200'}">
+      <img src="${escapeHtml(img.image_path.startsWith('http') ? img.image_path : '../' + img.image_path)}" onerror="this.src='https://placehold.co/80x80?text=Err'" class="w-14 h-14 rounded-lg object-cover border border-stone-200 shrink-0" />
+      <div class="flex-1 min-w-0 space-y-1">
+        <div class="flex items-center gap-1.5">
+          ${img.is_primary == 1
+            ? `<span class="text-[10px] font-bold bg-rose-600 text-white px-2 py-0.5 rounded-full">Ảnh đại diện</span>`
+            : `<button type="button" onclick="setPrimaryProductImage(${idx})" class="text-[10px] font-semibold bg-stone-100 hover:bg-rose-50 hover:text-rose-700 px-2 py-0.5 rounded-full">Đặt làm ảnh chính</button>`
+          }
+          <span class="text-[10px] text-stone-400 truncate">${escapeHtml(img.image_path)}</span>
+        </div>
+        <input type="text" value="${escapeHtml(img.alt_text || '')}" oninput="modalProductImages[${idx}].alt_text=this.value" placeholder="Mô tả ảnh (Alt text)" class="w-full text-[11px] bg-stone-50 border border-stone-200 rounded px-2 py-1" />
+      </div>
+      <div class="flex flex-col gap-1 shrink-0">
+        <button type="button" onclick="moveProductImage(${idx}, -1)" class="p-1 bg-stone-100 hover:bg-stone-200 rounded text-[11px]" title="Lên"><i class="ph ph-arrow-up"></i></button>
+        <button type="button" onclick="moveProductImage(${idx}, 1)" class="p-1 bg-stone-100 hover:bg-stone-200 rounded text-[11px]" title="Xuống"><i class="ph ph-arrow-down"></i></button>
+        <button type="button" onclick="removeProductImage(${idx})" class="p-1 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded text-[11px]" title="Xóa ảnh"><i class="ph ph-trash"></i></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Quản lý biến thể sản phẩm
+function addProductVariantRow() {
+  const baseSku = (document.getElementById('prodSku')?.value.trim() || 'SKU').toUpperCase();
+  const idx = modalProductVariants.length + 1;
+  modalProductVariants.push({
+    id: null,
+    variant_name: `Size ${idx === 1 ? 'S' : idx === 2 ? 'M' : 'L'}`,
+    sku: `${baseSku}-V${idx}`,
+    price: parseFloat(document.getElementById('prodPrice')?.value || 0) || 0,
+    original_price: '',
+    cost_price: parseFloat(document.getElementById('prodCostPrice')?.value || 0) || 0,
+    stock_quantity: 10,
+    status: 'active'
+  });
+  renderProductVariantsRows();
+}
+
+function removeProductVariantRow(idx) {
+  modalProductVariants.splice(idx, 1);
+  renderProductVariantsRows();
+}
+
+function renderProductVariantsRows() {
+  const box = document.getElementById('prodVariantsContainer');
+  if (!box) return;
+  if (modalProductVariants.length === 0) {
+    box.innerHTML = `<div class="text-stone-400 italic py-1">Chưa cấu hình biến thể (Sản phẩm bán theo 1 giá và 1 tồn kho chung).</div>`;
+    return;
+  }
+  box.innerHTML = modalProductVariants.map((v, idx) => `
+    <div class="grid grid-cols-12 gap-2 items-center p-2 bg-stone-50 border border-stone-200 rounded-xl">
+      <div class="col-span-3">
+        <label class="block text-[10px] text-stone-500">Tên biến thể *</label>
+        <input type="text" value="${escapeHtml(v.variant_name || '')}" oninput="modalProductVariants[${idx}].variant_name=this.value" placeholder="Size M (20 cành)" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs" />
+      </div>
+      <div class="col-span-2">
+        <label class="block text-[10px] text-stone-500">SKU *</label>
+        <input type="text" value="${escapeHtml(v.sku || '')}" oninput="modalProductVariants[${idx}].sku=this.value" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 font-mono uppercase text-xs" />
+      </div>
+      <div class="col-span-2">
+        <label class="block text-[10px] text-stone-500">Giá bán *</label>
+        <input type="number" min="0" step="1000" value="${v.price ?? 0}" oninput="modalProductVariants[${idx}].price=this.value" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs" />
+      </div>
+      <div class="col-span-2">
+        <label class="block text-[10px] text-stone-500">Tồn kho *</label>
+        <input type="number" min="0" value="${v.stock_quantity ?? 0}" oninput="modalProductVariants[${idx}].stock_quantity=this.value" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs" />
+      </div>
+      <div class="col-span-2">
+        <label class="block text-[10px] text-stone-500">Trạng thái</label>
+        <select onchange="modalProductVariants[${idx}].status=this.value" class="w-full bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs">
+          <option value="active" ${v.status === 'active' ? 'selected' : ''}>Đang bán</option>
+          <option value="inactive" ${v.status === 'inactive' ? 'selected' : ''}>Ngừng bán</option>
+        </select>
+      </div>
+      <div class="col-span-1 text-right pt-3">
+        <button type="button" onclick="removeProductVariantRow(${idx})" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg"><i class="ph ph-trash"></i></button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Quản lý thành phần Combo
+function addProductComboRow() {
+  modalProductComboItems.push({ component_product_id: '', component_name: '', quantity: 1, unit: 'sản phẩm', notes: '' });
+  renderProductComboRows();
+}
+
+function removeProductComboRow(idx) {
+  modalProductComboItems.splice(idx, 1);
+  renderProductComboRows();
+}
+
+function renderProductComboRows() {
+  const box = document.getElementById('prodComboRowsContainer');
+  if (!box) return;
+  const selfId = parseInt(document.getElementById('prodEditId')?.value || '0', 10);
+  const availProds = currentProducts.filter(p => p.id != selfId && p.is_active == 1);
+
+  if (modalProductComboItems.length === 0) {
+    box.innerHTML = `<div class="text-amber-700 italic text-[11px]">Chưa có thành phần nào trong combo. Nhấn "+ Thêm Thành Phần".</div>`;
+    return;
+  }
+
+  box.innerHTML = modalProductComboItems.map((c, idx) => `
+    <div class="grid grid-cols-12 gap-2 items-center p-2 bg-white border border-amber-200 rounded-xl">
+      <div class="col-span-4">
+        <label class="block text-[10px] text-stone-500">Liên kết SP trong kho (tùy chọn)</label>
+        <select onchange="modalProductComboItems[${idx}].component_product_id=this.value; if(this.value){const sp=currentProducts.find(x=>x.id==this.value); if(sp) modalProductComboItems[${idx}].component_name=sp.name;}" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-[11px]">
+          <option value="">-- Thành phần mô tả riêng --</option>
+          ${availProds.map(ap => `<option value="${ap.id}" ${String(c.component_product_id || '') === String(ap.id) ? 'selected' : ''}>${escapeHtml(ap.sku)} - ${escapeHtml(ap.name)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="col-span-3">
+        <label class="block text-[10px] text-stone-500">Tên thành phần *</label>
+        <input type="text" value="${escapeHtml(c.component_name || '')}" oninput="modalProductComboItems[${idx}].component_name=this.value" placeholder="Hoa hồng đỏ / 3kg trái cây..." class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-[11px]" />
+      </div>
+      <div class="col-span-2">
+        <label class="block text-[10px] text-stone-500">Số lượng *</label>
+        <input type="number" step="0.1" min="0.1" value="${c.quantity ?? 1}" oninput="modalProductComboItems[${idx}].quantity=this.value" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-[11px]" />
+      </div>
+      <div class="col-span-2">
+        <label class="block text-[10px] text-stone-500">Đơn vị</label>
+        <input type="text" value="${escapeHtml(c.unit || '')}" oninput="modalProductComboItems[${idx}].unit=this.value" placeholder="cành / kg / hũ" class="w-full bg-stone-50 border border-stone-300 rounded-lg px-2 py-1 text-[11px]" />
+      </div>
+      <div class="col-span-1 text-right pt-3">
+        <button type="button" onclick="removeProductComboRow(${idx})" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg"><i class="ph ph-trash"></i></button>
+      </div>
+    </div>
+  `).join('');
+}
+
 async function handleProductSubmit(e) {
   e.preventDefault();
+  showFormAlert('prodFormAlert', '');
   const id = document.getElementById('prodEditId').value;
   const isEdit = id !== '';
+  const origTypeId = parseInt(document.getElementById('prodOriginalTypeId').value || '0', 10);
+  const typeId = parseInt(document.getElementById('prodProductTypeId').value, 10);
+
+  if (isEdit && origTypeId > 0 && typeId !== origTypeId) {
+    const warnVisible = !document.getElementById('prodTypeChangeWarning').classList.contains('hidden');
+    if (warnVisible && !document.getElementById('prodConfirmTypeChange').checked) {
+      showFormAlert('prodFormAlert', 'Vui lòng tích xác nhận chuyển đổi loại sản phẩm trước khi lưu.');
+      return;
+    }
+  }
+
+  if (modalProductImages.length === 0) {
+    showFormAlert('prodFormAlert', 'Sản phẩm phải có ít nhất 1 hình ảnh đại diện.');
+    return;
+  }
+
+  const primaryImg = modalProductImages.find(x => x.is_primary == 1) || modalProductImages[0];
+  const pt = currentProductTypes.find(t => t.id == typeId);
+
   const payload = {
     name: document.getElementById('prodName').value.trim(),
-    sku: document.getElementById('prodSku').value.trim(),
+    sku: document.getElementById('prodSku').value.trim().toUpperCase(),
+    slug: document.getElementById('prodSlug').value.trim(),
     category_id: parseInt(document.getElementById('prodCategoryId').value, 10),
-    product_form: document.getElementById('prodProductForm').value,
-    primary_flower: document.getElementById('prodPrimaryFlower').value.trim(),
-    secondary_flower: document.getElementById('prodSecondaryFlower').value.trim(),
-    stem_count: document.getElementById('prodStemCount').value !== '' ? parseInt(document.getElementById('prodStemCount').value, 10) : null,
-    color: document.getElementById('prodColor').value,
-    color_name: document.getElementById('prodColorName').value.trim(),
+    product_type_id: typeId,
+    confirm_type_change: document.getElementById('prodConfirmTypeChange').checked ? 1 : 0,
+    unit: document.getElementById('prodUnit').value.trim(),
+    tags: document.getElementById('prodTags').value.trim(),
     price: parseFloat(document.getElementById('prodPrice').value),
     cost_price: parseFloat(document.getElementById('prodCostPrice').value || 0),
     sale_price: document.getElementById('prodSalePrice').value ? parseFloat(document.getElementById('prodSalePrice').value) : null,
     stock_quantity: parseInt(document.getElementById('prodStockQty').value, 10),
-    size_dimensions: document.getElementById('prodSize').value.trim(),
-    wrapping_paper: document.getElementById('prodWrappingPaper').value.trim(),
-    thumbnail: document.getElementById('prodThumbnail').value.trim(),
+    reserved_quantity: parseInt(document.getElementById('prodReservedQty').value || 0, 10),
+    prep_time: document.getElementById('prodPrepTime').value.trim(),
     short_description: document.getElementById('prodShortDesc').value.trim(),
+    delivery_conditions: document.getElementById('prodDeliveryCond').value.trim(),
     meaning: document.getElementById('prodMeaning').value.trim(),
     care_guide: document.getElementById('prodCareGuide').value.trim(),
+    replacement_policy: document.getElementById('prodReplacePolicy').value.trim(),
+    internal_note: document.getElementById('prodInternalNote').value.trim(),
+    thumbnail: primaryImg.image_path,
+    images: modalProductImages,
+    attributes: collectDynamicAttributePayload(),
+    variants: modalProductVariants,
+    combo_items: (pt && pt.code === 'combo') ? modalProductComboItems : [],
     is_active: document.getElementById('prodIsActive').checked ? 1 : 0,
     is_featured: document.getElementById('prodIsFeatured').checked ? 1 : 0,
   };
@@ -1465,18 +2379,127 @@ async function handleProductSubmit(e) {
     });
     const json = await res.json();
     if (json.success) {
-      alert(json.message);
+      showAdminToast(json.message);
       closeProductModal();
       loadAdminProducts();
+      loadProductTypeDropdowns();
     } else {
-      alert('Lỗi: ' + json.message);
+      showFormAlert('prodFormAlert', json.message || 'Không thể lưu sản phẩm.');
     }
   } catch (err) {
-    alert('Lỗi kết nối máy chủ.');
+    showFormAlert('prodFormAlert', 'Lỗi kết nối máy chủ.');
   } finally {
     btn.disabled = false;
     btn.textContent = 'Lưu Sản Phẩm';
   }
+}
+
+async function openProductDetailModal(id) {
+  const modal = document.getElementById('productDetailModal');
+  const title = document.getElementById('prodDetailTitle');
+  const content = document.getElementById('prodDetailContent');
+  content.innerHTML = `<div class="py-10 text-center text-stone-400">Đang tải chi tiết sản phẩm...</div>`;
+  modal.classList.remove('hidden');
+
+  try {
+    const res = await fetch(`../api/admin/products.php?id=${id}`);
+    const json = await res.json();
+    if (!json.success || !json.data) {
+      content.innerHTML = `<div class="text-rose-500 py-6 text-center">${escapeHtml(json.message || 'Lỗi tải dữ liệu.')}</div>`;
+      return;
+    }
+    const p = json.data;
+    title.textContent = `${p.name} (${p.sku})`;
+
+    const attrsHtml = (p.visible_attributes || []).length > 0
+      ? (p.visible_attributes || []).map(a => `
+          <div class="p-2.5 bg-stone-50 rounded-xl border border-stone-200/70">
+            <span class="text-[10px] uppercase font-bold text-stone-400 block">${escapeHtml(a.name)}</span>
+            <strong class="text-stone-800 text-xs">${escapeHtml(a.value_text || (a.value_number !== null ? String(a.value_number) : '--'))}</strong>
+          </div>`).join('')
+      : `<div class="col-span-full text-stone-400 italic">Chưa nhập thuộc tính riêng.</div>`;
+
+    const varsHtml = (p.variants || []).length > 0
+      ? `<table class="w-full text-left border border-stone-200 rounded-xl overflow-hidden text-xs">
+          <thead class="bg-stone-50 text-[10px] uppercase text-stone-400">
+            <tr><th class="py-2 px-3">Biến thể</th><th class="py-2 px-3">SKU</th><th class="py-2 px-3">Giá bán</th><th class="py-2 px-3">Tồn kho</th><th class="py-2 px-3">Trạng thái</th></tr>
+          </thead>
+          <tbody class="divide-y divide-stone-100">
+            ${p.variants.map(v => `<tr>
+              <td class="py-2 px-3 font-semibold">${escapeHtml(v.variant_name)}</td>
+              <td class="py-2 px-3 font-mono">${escapeHtml(v.sku)}</td>
+              <td class="py-2 px-3 font-bold text-rose-600">${formatMoney(v.price)}</td>
+              <td class="py-2 px-3">${v.stock_quantity}</td>
+              <td class="py-2 px-3">${v.status === 'active' ? 'Đang bán' : 'Ngừng bán'}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>`
+      : `<p class="text-stone-400 italic">Sản phẩm không chia biến thể.</p>`;
+
+    const comboHtml = (p.combo_items || []).length > 0
+      ? `<div class="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+          <h5 class="font-bold text-amber-900 mb-2">Thành phần trong Combo</h5>
+          <ul class="space-y-1 text-xs text-amber-900">
+            ${p.combo_items.map(c => `<li>• <strong>${escapeHtml(c.linked_product_name || c.component_name)}</strong> — SL: <strong>${c.quantity} ${escapeHtml(c.unit || '')}</strong> ${c.notes ? `(${escapeHtml(c.notes)})` : ''}</li>`).join('')}
+          </ul>
+        </div>`
+      : '';
+
+    const imgsHtml = (p.images || []).map(img => `
+      <div class="relative">
+        <img src="${escapeHtml(img.image_path.startsWith('http') ? img.image_path : '../' + img.image_path)}" class="w-16 h-16 rounded-xl object-cover border ${img.is_primary == 1 ? 'border-rose-500 ring-2 ring-rose-300' : 'border-stone-200'}" />
+        ${img.is_primary == 1 ? `<span class="absolute -top-1 -right-1 bg-rose-600 text-white text-[9px] px-1 rounded">Chính</span>` : ''}
+      </div>`).join('');
+
+    const logsHtml = (p.inventory_logs || []).length > 0
+      ? (p.inventory_logs || []).slice(0, 6).map(l => `<div class="text-[11px] text-stone-600 flex justify-between border-b border-stone-100 py-1"><span>${escapeHtml(l.reason)} (${l.change_quantity > 0 ? '+' : ''}${l.change_quantity} → còn ${l.remaining_quantity}) ${l.note ? '• ' + escapeHtml(l.note) : ''}</span><span class="text-stone-400">${formatDateVN(l.created_at)}</span></div>`).join('')
+      : `<p class="text-stone-400 italic">Chưa có biến động kho.</p>`;
+
+    content.innerHTML = `
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="space-y-2">
+          <img src="${escapeHtml(p.thumbnail.startsWith('http') ? p.thumbnail : '../' + p.thumbnail)}" class="w-full aspect-square object-cover rounded-2xl border border-stone-200" />
+          <div class="flex flex-wrap gap-2 pt-1">${imgsHtml}</div>
+        </div>
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 font-bold">${escapeHtml(p.product_type_name || 'Chưa phân loại')}</span>
+            <span class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-700 font-semibold">${escapeHtml(p.categoryName || '')}</span>
+            <span class="px-2.5 py-1 rounded-full ${p.is_active == 1 ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-600'} font-bold">${p.is_active == 1 ? 'Đang mở bán' : 'Đang ẩn'}</span>
+          </div>
+          <div class="grid grid-cols-3 gap-3 bg-stone-50 p-3 rounded-xl border border-stone-200">
+            <div><span class="text-[10px] text-stone-400 block">Giá bán</span><strong class="text-rose-600 text-sm">${formatMoney(p.price)}</strong></div>
+            <div><span class="text-[10px] text-stone-400 block">Giá vốn nội bộ</span><strong class="text-stone-800 text-sm">${formatMoney(p.cost_price)}</strong></div>
+            <div><span class="text-[10px] text-stone-400 block">Tồn kho khả dụng</span><strong class="text-emerald-700 text-sm">${p.available_stock} (Đơn mua: ${p.order_count || 0})</strong></div>
+          </div>
+          ${p.short_description ? `<p class="text-stone-600 bg-stone-50 p-2.5 rounded-xl">${escapeHtml(p.short_description)}</p>` : ''}
+          <div>
+            <h5 class="font-bold text-stone-800 mb-1.5">Thuộc Tính Riêng Theo Loại</h5>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${attrsHtml}</div>
+          </div>
+          ${comboHtml}
+          <div>
+            <h5 class="font-bold text-stone-800 mb-1.5">Biến Thể Sản Phẩm</h5>
+            ${varsHtml}
+          </div>
+          ${p.internal_note ? `<div class="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900"><strong>Ghi chú nội bộ:</strong> ${escapeHtml(p.internal_note)}</div>` : ''}
+          <div>
+            <h5 class="font-bold text-stone-800 mb-1">Nhật Ký Kho Gần Đây</h5>
+            ${logsHtml}
+          </div>
+        </div>
+      </div>
+      <div class="pt-3 border-t border-stone-100 flex justify-end gap-2">
+        <button onclick="closeProductDetailModal(); openProductModal(${p.id});" class="px-4 py-2 bg-stone-900 text-white rounded-xl font-bold">Chỉnh Sửa</button>
+      </div>
+    `;
+  } catch (e) {
+    content.innerHTML = `<div class="text-rose-500 py-6 text-center">Lỗi kết nối.</div>`;
+  }
+}
+
+function closeProductDetailModal() {
+  document.getElementById('productDetailModal').classList.add('hidden');
 }
 
 async function handleToggleProductActive(id, currentActive) {
@@ -1489,31 +2512,338 @@ async function handleToggleProductActive(id, currentActive) {
     });
     const json = await res.json();
     if (json.success) {
+      showAdminToast(newActive === 1 ? 'Đã mở bán lại sản phẩm.' : 'Đã tạm ẩn sản phẩm.');
       loadAdminProducts();
     }
   } catch (e) {}
 }
 
 async function handleDeleteProduct(id, name) {
-  if (!confirm(`Bạn có chắc muốn lưu trữ hoặc xóa mẫu hoa "${name}"?`)) return;
+  if (!confirm(`Bạn có chắc muốn lưu trữ hoặc xóa sản phẩm "${name}"?`)) return;
   try {
-    const res = await fetch(`../api/admin/products.php?id=${id}`, {
-      method: 'DELETE'
-    });
+    const res = await fetch(`../api/admin/products.php?id=${id}`, { method: 'DELETE' });
     const json = await res.json();
     if (json.success) {
-      alert(json.message);
+      showAdminToast(json.message);
       loadAdminProducts();
     } else {
-      alert('Lỗi: ' + json.message);
+      showAdminToast(json.message || 'Không thể xóa.', 'error');
     }
   } catch (err) {
-    alert('Lỗi kết nối máy chủ.');
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
   }
 }
 
 // ==========================================================================
-// 6. CATEGORIES MODULE (Full CRUD, View Detail, Hide/Show, Safe Delete)
+// 5B. PHÂN HỆ QUẢN LÝ LOẠI SẢN PHẨM & THUỘC TÍNH ĐỘNG
+// ==========================================================================
+function switchProductTypeSubTab(tab) {
+  const isTypes = tab === 'types';
+  document.getElementById('productTypesPanel').classList.toggle('hidden', !isTypes);
+  document.getElementById('attributesPanel').classList.toggle('hidden', isTypes);
+  document.getElementById('btnSubTabTypes').className = isTypes
+    ? 'px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm flex items-center space-x-1.5'
+    : 'px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 hover:text-stone-900 border border-stone-200 flex items-center space-x-1.5';
+  document.getElementById('btnSubTabAttrs').className = !isTypes
+    ? 'px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm flex items-center space-x-1.5'
+    : 'px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 hover:text-stone-900 border border-stone-200 flex items-center space-x-1.5';
+}
+
+async function loadProductTypesAndAttributes() {
+  try {
+    const [resT, resA] = await Promise.all([
+      fetch('../api/admin/product_types.php'),
+      fetch('../api/admin/attributes.php')
+    ]);
+    const jsonT = await resT.json();
+    const jsonA = await resA.json();
+    if (jsonT.success) currentProductTypes = jsonT.data || [];
+    if (jsonA.success) currentAllAttributes = jsonA.data || [];
+    renderProductTypesTable();
+    renderAttributesTable();
+  } catch (e) {
+    showAdminToast('Không thể tải dữ liệu loại sản phẩm & thuộc tính.', 'error');
+  }
+}
+
+function renderProductTypesTable() {
+  const tbody = document.getElementById('productTypesTableBody');
+  if (!tbody) return;
+  if (currentProductTypes.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-stone-400">Chưa có loại sản phẩm nào.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = currentProductTypes.map(t => {
+    const chips = (t.attributes || []).slice(0, 6).map(a =>
+      `<span class="inline-block px-1.5 py-0.5 bg-stone-100 text-stone-700 rounded text-[10px] mr-1 mb-1">${escapeHtml(a.name)}${a.is_required == 1 ? '<span class="text-rose-600">*</span>' : ''}</span>`
+    ).join('') + ((t.attributes || []).length > 6 ? `<span class="text-[10px] text-stone-400">+${t.attributes.length - 6} khác</span>` : '');
+    const isActive = t.status === 'active';
+    return `
+      <tr class="hover:bg-stone-50">
+        <td class="py-3 px-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="ph ${escapeHtml(t.icon || 'ph-flower-lotus')}"></i></div>
+            <div><strong class="text-stone-900">${escapeHtml(t.name)}</strong><p class="text-[10px] text-stone-400 line-clamp-1">${escapeHtml(t.description || '')}</p></div>
+          </div>
+        </td>
+        <td class="py-3 px-4 font-mono text-[11px] text-stone-600">${escapeHtml(t.code)}<span class="block text-stone-400">/${escapeHtml(t.slug)}</span></td>
+        <td class="py-3 px-4 max-w-xs">${chips || '<span class="text-stone-400 italic">Chưa gán thuộc tính</span>'}</td>
+        <td class="py-3 px-4 text-center font-bold text-stone-800">${t.total_product_count || 0}</td>
+        <td class="py-3 px-4 font-mono">${t.sort_order}</td>
+        <td class="py-3 px-4">
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-600'}">${isActive ? 'Hiển thị' : 'Đang ẩn'}</span>
+        </td>
+        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+          <button onclick="openProductTypeModal(${t.id})" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-lg text-[11px] font-semibold">Sửa &amp; Thuộc tính</button>
+          <button onclick="toggleProductTypeStatus(${t.id}, '${t.status}')" class="p-1.5 hover:bg-amber-50 text-amber-600 rounded-lg" title="${isActive ? 'Ẩn loại' : 'Hiện loại'}"><i class="ph ${isActive ? 'ph-eye-slash' : 'ph-eye'}"></i></button>
+          <button onclick="deleteProductType(${t.id}, '${escapeHtml(t.name).replace(/'/g, "\\'")}', ${t.total_product_count || 0})" class="p-1.5 hover:bg-rose-100 text-rose-600 rounded-lg" title="Xóa an toàn"><i class="ph ph-trash"></i></button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function openProductTypeModal(typeId = null) {
+  showFormAlert('ptFormAlert', '');
+  const t = typeId ? currentProductTypes.find(x => x.id == typeId) : null;
+  document.getElementById('ptModalTitle').textContent = t ? `Cấu Hình Loại: ${t.name}` : 'Thêm Loại Sản Phẩm Mới';
+  document.getElementById('ptEditId').value = t ? t.id : '';
+  document.getElementById('ptName').value = t ? t.name : '';
+  document.getElementById('ptCode').value = t ? t.code : '';
+  document.getElementById('ptCode').readOnly = Boolean(t);
+  document.getElementById('ptIcon').value = t ? (t.icon || 'ph-flower-lotus') : 'ph-flower-lotus';
+  document.getElementById('ptSortOrder').value = t ? (t.sort_order ?? 1) : (currentProductTypes.length + 1);
+  document.getElementById('ptStatus').value = t ? (t.status || 'active') : 'active';
+  document.getElementById('ptDesc').value = t ? (t.description || '') : '';
+
+  const assignedMap = {};
+  if (t && Array.isArray(t.attributes)) {
+    t.attributes.forEach(a => { assignedMap[a.id] = a; });
+  }
+
+  const listBox = document.getElementById('ptAttributesAssignList');
+  listBox.innerHTML = currentAllAttributes.map(a => {
+    const link = assignedMap[a.id] || null;
+    return `
+      <div class="flex flex-wrap items-center justify-between gap-2 py-1.5 px-2 hover:bg-white rounded-lg" data-pt-attr-id="${a.id}">
+        <label class="flex items-center gap-2 cursor-pointer min-w-[180px]">
+          <input type="checkbox" class="pt-attr-chk rounded text-rose-600" ${link ? 'checked' : ''} />
+          <span class="font-semibold text-stone-800">${escapeHtml(a.name)}</span>
+          <span class="text-[10px] font-mono text-stone-400">(${escapeHtml(a.data_type)})</span>
+        </label>
+        <div class="flex items-center gap-3 text-[11px]">
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="pt-attr-req rounded text-rose-600" ${link && link.is_required == 1 ? 'checked' : ''} /><span>Bắt buộc</span></label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="pt-attr-filt rounded text-rose-600" ${link ? (link.type_filterable == 1 ? 'checked' : '') : (a.is_filterable == 1 ? 'checked' : '')} /><span>Lọc Client</span></label>
+          <label class="flex items-center gap-1 cursor-pointer"><input type="checkbox" class="pt-attr-vis rounded text-rose-600" ${!link || link.is_visible == 1 ? 'checked' : ''} /><span>Hiện SP</span></label>
+          <input type="number" min="0" value="${link ? (link.sort_order ?? 1) : 99}" class="pt-attr-sort w-14 bg-white border border-stone-300 rounded px-1.5 py-0.5 text-center" title="Thứ tự" />
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('productTypeModal').classList.remove('hidden');
+}
+
+function closeProductTypeModal() {
+  document.getElementById('productTypeModal').classList.add('hidden');
+}
+
+async function handleProductTypeSubmit(e, confirmRemoveUsed = false) {
+  if (e) e.preventDefault();
+  const id = document.getElementById('ptEditId').value;
+  const isEdit = id !== '';
+  const attrs = [];
+  document.querySelectorAll('#ptAttributesAssignList [data-pt-attr-id]').forEach(row => {
+    if (row.querySelector('.pt-attr-chk')?.checked) {
+      attrs.push({
+        attribute_id: parseInt(row.getAttribute('data-pt-attr-id'), 10),
+        is_required: row.querySelector('.pt-attr-req')?.checked ? 1 : 0,
+        is_filterable: row.querySelector('.pt-attr-filt')?.checked ? 1 : 0,
+        is_visible: row.querySelector('.pt-attr-vis')?.checked ? 1 : 0,
+        sort_order: parseInt(row.querySelector('.pt-attr-sort')?.value || '99', 10),
+      });
+    }
+  });
+  attrs.sort((a, b) => a.sort_order - b.sort_order);
+
+  const payload = {
+    name: document.getElementById('ptName').value.trim(),
+    code: document.getElementById('ptCode').value.trim(),
+    icon: document.getElementById('ptIcon').value.trim(),
+    sort_order: parseInt(document.getElementById('ptSortOrder').value || '0', 10),
+    status: document.getElementById('ptStatus').value,
+    description: document.getElementById('ptDesc').value.trim(),
+    attributes: attrs,
+    confirm_remove_used: confirmRemoveUsed ? 1 : 0
+  };
+
+  try {
+    const res = await fetch(isEdit ? `../api/admin/product_types.php?id=${id}` : '../api/admin/product_types.php', {
+      method: isEdit ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (res.status === 409 && json.code === 'ATTRIBUTES_IN_USE') {
+      if (confirm(json.message)) {
+        return handleProductTypeSubmit(null, true);
+      }
+      return;
+    }
+    if (json.success) {
+      showAdminToast(json.message);
+      closeProductTypeModal();
+      loadProductTypesAndAttributes();
+    } else {
+      showFormAlert('ptFormAlert', json.message || 'Lỗi lưu loại sản phẩm.');
+    }
+  } catch (err) {
+    showFormAlert('ptFormAlert', 'Lỗi kết nối.');
+  }
+}
+
+async function toggleProductTypeStatus(id, curStatus) {
+  const newStatus = curStatus === 'active' ? 'hidden' : 'active';
+  const res = await fetch(`../api/admin/product_types.php?id=${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ status: newStatus })
+  });
+  const json = await res.json();
+  if (json.success) { showAdminToast(json.message); loadProductTypesAndAttributes(); }
+}
+
+async function deleteProductType(id, name, prodCount) {
+  let url = `../api/admin/product_types.php?id=${id}`;
+  if (prodCount > 0) {
+    const others = currentProductTypes.filter(t => t.id != id).map(t => `${t.id}: ${t.name}`).join('\n');
+    const targetId = prompt(`Loại "${name}" đang có ${prodCount} sản phẩm sử dụng.\nNhập ID loại sản phẩm muốn chuyển sản phẩm sang trước khi xóa:\n${others}`);
+    if (!targetId) return;
+    url += `&reassign_to_type_id=${encodeURIComponent(targetId.trim())}`;
+  } else if (!confirm(`Xác nhận xóa loại sản phẩm "${name}"?`)) {
+    return;
+  }
+  const res = await fetch(url, { method: 'DELETE' });
+  const json = await res.json();
+  if (json.success) { showAdminToast(json.message); loadProductTypesAndAttributes(); }
+  else showAdminToast(json.message || 'Không thể xóa.', 'error');
+}
+
+function renderAttributesTable() {
+  const tbody = document.getElementById('attributesTableBody');
+  if (!tbody) return;
+  const q = (document.getElementById('attrSearchInput')?.value || '').trim().toLowerCase();
+  const list = currentAllAttributes.filter(a => !q || a.name.toLowerCase().includes(q) || a.code.toLowerCase().includes(q));
+  if (list.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-stone-400">Không tìm thấy thuộc tính.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(a => {
+    const typesHtml = (a.assigned_types || []).map(tl => `<span class="inline-block px-1.5 py-0.5 bg-rose-50 text-rose-700 rounded text-[10px] mr-1 mb-0.5">${escapeHtml(tl.type_name)}</span>`).join('');
+    return `
+      <tr class="hover:bg-stone-50">
+        <td class="py-3 px-4"><strong class="text-stone-900 block">${escapeHtml(a.name)}</strong><span class="font-mono text-[10px] text-stone-400">${escapeHtml(a.code)}</span></td>
+        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-stone-100 font-mono text-[11px]">${escapeHtml(a.data_type)}</span></td>
+        <td class="py-3 px-4 text-[11px]">${a.unit ? `ĐV: <strong>${escapeHtml(a.unit)}</strong>` : ''} ${a.options?.length ? `<span class="text-stone-500">(${a.options.length} lựa chọn)</span>` : ''}</td>
+        <td class="py-3 px-4">${a.is_filterable == 1 ? '<span class="text-emerald-700 font-bold">Có lọc</span>' : '<span class="text-stone-400">Không</span>'}</td>
+        <td class="py-3 px-4 max-w-xs">${typesHtml || '<span class="text-stone-400 italic">Chưa gán</span>'}</td>
+        <td class="py-3 px-4 text-center font-mono">${a.values_count || 0}</td>
+        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+          <button onclick="openAttributeModal(${a.id})" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 rounded-lg text-[11px] font-semibold">Sửa</button>
+          <button onclick="deleteAttribute(${a.id}, '${escapeHtml(a.name).replace(/'/g, "\\'")}', ${a.values_count || 0})" class="p-1.5 hover:bg-rose-100 text-rose-600 rounded-lg"><i class="ph ph-trash"></i></button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function toggleAttrOptionsBlock() {
+  const dt = document.getElementById('attrDataType')?.value;
+  document.getElementById('attrOptionsBlock').classList.toggle('hidden', dt !== 'select' && dt !== 'multi_select');
+}
+
+function openAttributeModal(attrId = null) {
+  showFormAlert('attrFormAlert', '');
+  const a = attrId ? currentAllAttributes.find(x => x.id == attrId) : null;
+  document.getElementById('attrModalTitle').textContent = a ? `Sửa Thuộc Tính: ${a.name}` : 'Thêm Thuộc Tính Động Mới';
+  document.getElementById('attrEditId').value = a ? a.id : '';
+  document.getElementById('attrName').value = a ? a.name : '';
+  document.getElementById('attrCode').value = a ? a.code : '';
+  document.getElementById('attrCode').readOnly = Boolean(a);
+  document.getElementById('attrDataType').value = a ? a.data_type : 'text';
+  document.getElementById('attrUnit').value = a ? (a.unit || '') : '';
+  document.getElementById('attrDesc').value = a ? (a.description || '') : '';
+  document.getElementById('attrIsFilterable').checked = a ? a.is_filterable == 1 : false;
+  document.getElementById('attrIsActive').checked = a ? a.is_active == 1 : true;
+  document.getElementById('attrOptionsText').value = (a && a.options) ? a.options.map(o => `${o.option_value} | ${o.option_label}`).join('\n') : '';
+  toggleAttrOptionsBlock();
+  document.getElementById('attributeModal').classList.remove('hidden');
+}
+
+function closeAttributeModal() {
+  document.getElementById('attributeModal').classList.add('hidden');
+}
+
+async function handleAttributeSubmit(e) {
+  e.preventDefault();
+  const id = document.getElementById('attrEditId').value;
+  const isEdit = id !== '';
+  const dt = document.getElementById('attrDataType').value;
+  const options = [];
+  if (dt === 'select' || dt === 'multi_select') {
+    const lines = document.getElementById('attrOptionsText').value.split('\n').map(s => s.trim()).filter(Boolean);
+    lines.forEach((line, idx) => {
+      if (line.includes('|')) {
+        const [val, lbl] = line.split('|').map(x => x.trim());
+        options.push({ option_value: val, option_label: lbl || val, sort_order: idx + 1 });
+      } else {
+        options.push({ option_label: line, sort_order: idx + 1 });
+      }
+    });
+  }
+
+  const payload = {
+    name: document.getElementById('attrName').value.trim(),
+    code: document.getElementById('attrCode').value.trim(),
+    data_type: dt,
+    unit: document.getElementById('attrUnit').value.trim(),
+    description: document.getElementById('attrDesc').value.trim(),
+    is_filterable: document.getElementById('attrIsFilterable').checked ? 1 : 0,
+    is_active: document.getElementById('attrIsActive').checked ? 1 : 0,
+    options
+  };
+
+  const res = await fetch(isEdit ? `../api/admin/attributes.php?id=${id}` : '../api/admin/attributes.php', {
+    method: isEdit ? 'PUT' : 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const json = await res.json();
+  if (json.success) {
+    showAdminToast(json.message);
+    closeAttributeModal();
+    loadProductTypesAndAttributes();
+  } else {
+    showFormAlert('attrFormAlert', json.message || 'Lỗi lưu thuộc tính.');
+  }
+}
+
+async function deleteAttribute(id, name, valCnt) {
+  let url = `../api/admin/attributes.php?id=${id}`;
+  if (valCnt > 0) {
+    if (!confirm(`Thuộc tính "${name}" đang có ${valCnt} dữ liệu sản phẩm. Bạn có chắc muốn xóa kèm toàn bộ giá trị này khỏi các sản phẩm không?`)) return;
+    url += '&force_clear_values=1';
+  } else if (!confirm(`Xác nhận xóa thuộc tính "${name}"?`)) {
+    return;
+  }
+  const res = await fetch(url, { method: 'DELETE' });
+  const json = await res.json();
+  if (json.success) { showAdminToast(json.message); loadProductTypesAndAttributes(); }
+  else showAdminToast(json.message || 'Không thể xóa.', 'error');
+}
+
+// ==========================================================================
+// 6. PHÂN HỆ DANH MỤC (CRUD đầy đủ, Xem chi tiết, Ẩn/Hiện, Xóa an toàn)
 // ==========================================================================
 let currentCategoriesPage = 1;
 let allCategoriesCache = [];
@@ -1979,7 +3309,7 @@ async function confirmCategoryDelete(catId, withReassign) {
 }
 
 // ==========================================================================
-// 7. INVENTORY & MATERIALS MODULE
+// 7. PHÂN HỆ TỒN KHO & NGUYÊN VẬT LIỆU
 // ==========================================================================
 function switchInventorySubTab(tab) {
   const btnMat = document.getElementById('btnInvMaterials');
@@ -2240,7 +3570,7 @@ function promptAdjustProductStock(pid, name) {
 }
 
 // ==========================================================================
-// 8. PROMOTIONS & VOUCHERS MODULE (Full Professional Campaign Management)
+// 8. PHÂN HỆ KHUYẾN MÃI & VOUCHER
 // ==========================================================================
 let currentPromotions = [];
 let currentPromotionsPage = 1;
@@ -2616,7 +3946,7 @@ async function openPromotionModal(promoId = null) {
     document.getElementById('promoScopeType').value = 'all';
     document.getElementById('promoCustomerScope').value = 'all';
 
-    // Default start = now, end = +7 days (local Vietnam time formatting)
+    // Mặc định bắt đầu = hiện tại, kết thúc = +7 ngày (theo giờ Việt Nam)
     const now = new Date();
     const end = new Date(now.getTime() + 7 * 86400000);
     const fmt = d => {
@@ -2915,7 +4245,7 @@ async function handleDeletePromotion(id, code) {
 }
 
 // ==========================================================================
-// 9. REVIEWS MODERATION MODULE
+// 9. PHÂN HỆ KIỂM DUYỆT ĐÁNH GIÁ
 // ==========================================================================
 let currentReviewsPage = 1;
 
@@ -3144,7 +4474,7 @@ async function handleReplySubmit(e) {
 }
 
 // ==========================================================================
-// 10. CUSTOMERS MODULE
+// 10. PHÂN HỆ KHÁCH HÀNG
 // ==========================================================================
 async function loadAdminCustomers() {
   const search = document.getElementById('customerSearchInput')?.value || '';
@@ -3231,7 +4561,7 @@ async function handleToggleCustomer(id, currentStatus) {
 }
 
 // ==========================================================================
-// 11. REPORTS MODULE
+// 11. PHÂN HỆ BÁO CÁO
 // ==========================================================================
 async function loadReportsData() {
   try {
@@ -3251,7 +4581,7 @@ async function loadReportsData() {
     const successRate = totalOrders > 0 ? Math.round((completedOrders / totalOrders) * 100) : 100;
     document.getElementById('repSuccessRate').textContent = `${successRate}%`;
 
-    // Payment Channel Table
+    // Bảng thống kê kênh thanh toán
     const payTable = document.getElementById('repPaymentTable');
     if (payTable) {
       payTable.innerHTML = `
@@ -3276,7 +4606,7 @@ async function loadReportsData() {
       `;
     }
 
-    // Status Table
+    // Bảng thống kê trạng thái
     const stTable = document.getElementById('repStatusTable');
     if (stTable) {
       stTable.innerHTML = `
@@ -3306,7 +4636,7 @@ function printReportSummary() {
 }
 
 // ==========================================================================
-// 12. STAFF & RBAC MODULE
+// 12. PHÂN HỆ NHÂN SỰ & PHÂN QUYỀN (RBAC)
 // ==========================================================================
 async function loadAdminStaff() {
   const tbody = document.getElementById('staffTableBody');
@@ -3465,7 +4795,7 @@ async function handleToggleStaffStatus(id, currentStatus) {
 }
 
 // ==========================================================================
-// 13. SETTINGS & SYSTEM AUDIT LOGS MODULE
+// 13. PHÂN HỆ CÀI ĐẶT & NHẬT KÝ HỆ THỐNG
 // ==========================================================================
 async function loadStoreSettings() {
   try {
@@ -3595,7 +4925,481 @@ async function handleAdminLogout() {
 }
 
 // ==========================================================================
-// APPLICATION INITIALIZATION
+// 5C. PHÂN HỆ QUẢN LÝ THƯ VIỆN HÌNH ẢNH & BẢN QUYỀN
+// ==========================================================================
+let adminImagesCache = [];
+let adminMissingProductsCache = [];
+let adminImagesProductsList = [];
+let adminImagesCategoriesList = [];
+let imgSearchTimer = null;
+
+function resolveAdminImgSrc(path) {
+  const p = String(path || '').trim();
+  if (!p) return '';
+  if (/^https?:\/\//i.test(p) || p.startsWith('data:')) return p;
+  if (p.startsWith('../') || p.startsWith('/')) return p;
+  return '../' + p;
+}
+
+function debounceLoadImages() {
+  clearTimeout(imgSearchTimer);
+  imgSearchTimer = setTimeout(() => loadAdminImagesLibrary(), 300);
+}
+
+async function ensureAdminCategoriesForImageFilter() {
+  if (adminImagesCategoriesList.length > 0) return adminImagesCategoriesList;
+  try {
+    const res = await fetch('../api/admin/categories.php?all=1');
+    const json = await res.json();
+    if (json.success && Array.isArray(json.data)) {
+      adminImagesCategoriesList = json.data;
+    }
+  } catch (e) {}
+  return adminImagesCategoriesList;
+}
+
+function getSelectedImageCategoryIds(catIdNum) {
+  if (!catIdNum || catIdNum <= 0) return [];
+  const ids = [catIdNum];
+  adminImagesCategoriesList.forEach(c => {
+    if (Number(c.parent_id) === catIdNum) ids.push(Number(c.id));
+  });
+  return ids;
+}
+
+async function populateImageCategoryFilter() {
+  const cats = await ensureAdminCategoriesForImageFilter();
+  const catSel = document.getElementById('imgCategoryFilter');
+  if (!catSel) return;
+  const prev = catSel.value || '0';
+  catSel.innerHTML = '<option value="0">Tất cả danh mục</option>' + cats.map(c =>
+    `<option value="${c.id}">${c.parent_id ? '↳ ' : ''}${escapeHtml(c.name)}${c.status === 'hidden' ? ' (Đã ẩn)' : ''}</option>`
+  ).join('');
+  if ([...catSel.options].some(o => o.value === prev)) {
+    catSel.value = prev;
+  } else {
+    catSel.value = '0';
+  }
+}
+
+async function ensureAdminProductsForImageSelect() {
+  if (adminImagesProductsList.length > 0) return adminImagesProductsList;
+  try {
+    const res = await fetch('../api/admin/products.php?limit=200&sort=id_asc');
+    const json = await res.json();
+    if (json.success && json.data && Array.isArray(json.data.items)) {
+      adminImagesProductsList = json.data.items;
+    }
+  } catch (e) {}
+  return adminImagesProductsList;
+}
+
+async function populateImageProductDropdowns() {
+  await populateImageCategoryFilter();
+  const prods = await ensureAdminProductsForImageSelect();
+  const filterSel = document.getElementById('imgProductFilter');
+  const bulkSel = document.getElementById('bulkImgProdSelect');
+  const selectedCatId = Number(document.getElementById('imgCategoryFilter')?.value || '0');
+  const allowedCatIds = getSelectedImageCategoryIds(selectedCatId);
+
+  const filteredProds = (selectedCatId > 0)
+    ? prods.filter(p => allowedCatIds.includes(Number(p.category_id)))
+    : prods;
+
+  if (filterSel) {
+    const prev = filterSel.value || '0';
+    filterSel.innerHTML = '<option value="0">Tất cả sản phẩm</option>' + filteredProds.map(p =>
+      `<option value="${p.id}">PRD${String(p.id).padStart(3, '0')} • ${escapeHtml(p.sku)} - ${escapeHtml(p.name)}</option>`
+    ).join('');
+    filterSel.value = [...filterSel.options].some(o => o.value === prev) ? prev : '0';
+  }
+  if (bulkSel) {
+    const prev = bulkSel.value || '';
+    bulkSel.innerHTML = '<option value="">-- Chọn sản phẩm --</option>' + prods.map(p =>
+      `<option value="${p.id}">PRD${String(p.id).padStart(3, '0')} • ${escapeHtml(p.sku)} - ${escapeHtml(p.name)}</option>`
+    ).join('');
+    if (prev) bulkSel.value = prev;
+  }
+}
+
+function onImgCategoryFilterChange() {
+  const prodSel = document.getElementById('imgProductFilter');
+  if (prodSel) {
+    // Đặt lại bộ lọc sản phẩm về Tất cả để khớp danh mục mới chọn
+    prodSel.value = '0';
+  }
+  loadAdminImagesLibrary();
+}
+
+async function loadAdminImagesLibrary() {
+  await populateImageProductDropdowns();
+  const filterStatus = document.getElementById('imgFilterStatus')?.value || 'all';
+  const catId = document.getElementById('imgCategoryFilter')?.value || '0';
+  const prodId = document.getElementById('imgProductFilter')?.value || '0';
+  const search = document.getElementById('imgSearchInput')?.value.trim() || '';
+
+  const params = new URLSearchParams({ filter: filterStatus });
+  if (Number(catId) > 0) params.set('category_id', catId);
+  if (Number(prodId) > 0) params.set('product_id', prodId);
+  if (search) params.set('search', search);
+
+  const grid = document.getElementById('imagesLibraryGrid');
+  if (grid) {
+    grid.innerHTML = '<div class="col-span-full py-12 text-center text-xs text-stone-400">Đang tải thư viện hình ảnh...</div>';
+  }
+
+  try {
+    const res = await fetch(`../api/admin/images.php?${params.toString()}`);
+    const json = await res.json();
+    if (!json.success) {
+      showAdminToast(json.message || 'Không thể tải thư viện ảnh.', 'error');
+      return;
+    }
+    adminImagesCache = Array.isArray(json.data) ? json.data : [];
+    adminMissingProductsCache = Array.isArray(json.missing_products) ? json.missing_products : [];
+    const audit = json.audit || {};
+
+    const elTotal = document.getElementById('imgStatTotal');
+    const elMain = document.getElementById('imgStatMainOk');
+    const elDet = document.getElementById('imgStatDetailOk');
+    const elIss = document.getElementById('imgStatIssues');
+    const elUnv = document.getElementById('imgStatUnverified');
+    if (elTotal) elTotal.textContent = `${audit.total_products ?? 0} SP / ${audit.total_images ?? 0} ảnh`;
+    if (elMain) elMain.textContent = `${audit.with_primary_image ?? 0}/${audit.total_products ?? 0} SP`;
+    if (elDet) elDet.textContent = `${audit.with_sufficient_details ?? 0}/${audit.total_products ?? 0} SP`;
+    if (elIss) elIss.textContent = `${audit.duplicate_hash_groups ?? 0} trùng • ${(audit.broken_image_count ?? 0) + (audit.hotlink_image_count ?? 0)} lỗi/hotlink`;
+    if (elUnv) elUnv.textContent = `${audit.unverified_license_count ?? 0} ảnh`;
+
+    renderAdminImagesGrid();
+    renderMissingImagesProducts();
+  } catch (e) {
+    console.error('Lỗi loadAdminImagesLibrary:', e);
+    showAdminToast('Lỗi kết nối khi tải thư viện hình ảnh.', 'error');
+  }
+}
+
+function renderAdminImagesGrid() {
+  const grid = document.getElementById('imagesLibraryGrid');
+  if (!grid) return;
+
+  if (adminImagesCache.length === 0) {
+    grid.innerHTML = '<div class="col-span-full py-12 text-center text-xs text-stone-400">Không có hình ảnh nào phù hợp bộ lọc hiện tại.</div>';
+    return;
+  }
+
+  grid.innerHTML = adminImagesCache.map(img => {
+    const previewSrc = resolveAdminImgSrc(img.thumbnail_path || img.image_path);
+    const fullSrc = resolveAdminImgSrc(img.image_path);
+    const sizeKB = img.file_size ? Math.round(Number(img.file_size) / 1024) + ' KB' : '--';
+    const dimStr = (img.width && img.height) ? `${img.width}x${img.height}` : '--';
+    const isMain = Number(img.is_primary) === 1 || img.image_type === 'main';
+
+    return `
+      <div class="bg-stone-50/70 rounded-2xl border ${img.is_broken ? 'border-rose-300 bg-rose-50/40' : 'border-stone-200'} overflow-hidden flex flex-col justify-between">
+        <div>
+          <div class="relative aspect-square bg-stone-100 overflow-hidden cursor-pointer group" onclick="openAdminLightbox('${escapeHtml(fullSrc)}')">
+            <img src="${escapeHtml(previewSrc)}" alt="${escapeHtml(img.alt_text || img.product_name)}"
+                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><rect width=%22400%22 height=%22400%22 fill=%22%23f5f5f4%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23a8a29e%22 font-size=%2214%22>Ảnh lỗi / Chưa tải được</text></svg>';"
+                 class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" />
+            <div class="absolute top-2 left-2 flex flex-wrap gap-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isMain ? 'bg-rose-600 text-white' : 'bg-stone-900/80 text-white'}">
+                ${isMain ? 'Ảnh chính (1:1)' : `Chi tiết #${img.sort_order}`}
+              </span>
+              ${img.is_duplicate ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-white">Trùng ${img.duplicate_product_count} SP</span>` : ''}
+              ${img.is_remote_hotlink ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-600 text-white">Hotlink lỗi</span>' : ''}
+            </div>
+            <div class="absolute bottom-2 right-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${img.license_verified ? 'bg-emerald-600 text-white' : 'bg-stone-700/85 text-amber-200'}">
+                ${img.license_verified ? 'Đã xác minh GP' : 'Chưa xác minh GP'}
+              </span>
+            </div>
+          </div>
+
+          <div class="p-3 space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-mono text-[10px] font-bold text-rose-600">${escapeHtml(img.prd_code)} • ${escapeHtml(img.product_sku)}</span>
+              <span class="text-[10px] text-stone-400">${escapeHtml(dimStr)} • ${escapeHtml(sizeKB)}</span>
+            </div>
+            <div class="font-bold text-stone-900 line-clamp-1" title="${escapeHtml(img.product_name)}">${escapeHtml(img.product_name)}</div>
+            <div class="flex items-center justify-between gap-1 text-[10px] text-stone-500">
+              <span class="truncate">${escapeHtml(img.category_name || 'Chưa phân danh mục')}</span>
+              <span class="text-stone-400 shrink-0">${escapeHtml(img.product_type_name || '')}</span>
+            </div>
+            <div class="text-[11px] text-stone-500 truncate" title="${escapeHtml(img.image_path)}">${escapeHtml(img.image_path)}</div>
+            <div class="text-[10px] text-stone-500 truncate">
+              Nguồn: <strong>${escapeHtml(img.source_platform || 'unknown')}</strong>${img.author ? ` • ${escapeHtml(img.author)}` : ''}
+            </div>
+          </div>
+        </div>
+
+        <div class="px-3 pb-3 pt-2 border-t border-stone-200/70 flex items-center justify-between gap-1 text-[11px]">
+          ${!isMain ? `
+            <button type="button" onclick="setAdminImagePrimary(${img.id})" class="px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg font-semibold transition" title="Đặt làm ảnh đại diện">
+              Đại diện
+            </button>
+          ` : '<span class="px-2 py-1 text-emerald-700 font-bold">Đang đại diện</span>'}
+          <div class="flex items-center gap-1 ml-auto">
+            <button type="button" onclick="openEditImageMetaModal(${img.id})" class="px-2 py-1 bg-white border border-stone-200 hover:border-stone-400 text-stone-700 rounded-lg font-semibold transition">
+              Sửa / Thay
+            </button>
+            <button type="button" onclick="deleteAdminImage(${img.id})" class="px-2 py-1 bg-white border border-rose-200 hover:bg-rose-50 text-rose-600 rounded-lg font-semibold transition">
+              Xóa
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderMissingImagesProducts() {
+  const tbody = document.getElementById('missingImagesProductsBody');
+  const badge = document.getElementById('missingProductsBadge');
+  const selectedCatId = Number(document.getElementById('imgCategoryFilter')?.value || '0');
+  const allowedCatIds = getSelectedImageCategoryIds(selectedCatId);
+
+  const filteredMissing = selectedCatId > 0
+    ? adminMissingProductsCache.filter(m => allowedCatIds.includes(Number(m.category_id)) || allowedCatIds.includes(Number(m.parent_category_id)))
+    : adminMissingProductsCache;
+
+  if (badge) badge.textContent = `${filteredMissing.length} sản phẩm`;
+  if (!tbody) return;
+
+  if (filteredMissing.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" class="py-6 text-center text-emerald-600 font-semibold">Không có sản phẩm thiếu ảnh trong phạm vi lọc hiện tại!</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filteredMissing.map(m => `
+    <tr class="hover:bg-stone-50">
+      <td class="py-2.5 px-4 font-mono font-bold text-stone-800">${escapeHtml(m.prd_code)} <span class="text-stone-400">/ ${escapeHtml(m.sku)}</span></td>
+      <td class="py-2.5 px-4 font-semibold text-stone-900">${escapeHtml(m.name)}</td>
+      <td class="py-2.5 px-4 text-stone-500">
+        <div>${escapeHtml(m.product_type_name || m.product_type_code || '--')}</div>
+        ${m.category_name ? `<div class="text-[10px] text-stone-400">${escapeHtml(m.category_name)}</div>` : ''}
+      </td>
+      <td class="py-2.5 px-4 text-center">${m.has_main ? '<span class="text-emerald-600 font-bold">Có</span>' : '<span class="text-rose-600 font-bold">Thiếu</span>'}</td>
+      <td class="py-2.5 px-4 text-center"><span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 font-bold">${m.detail_count}/3+</span></td>
+      <td class="py-2.5 px-4 text-right">
+        <button type="button" onclick="openBulkImageUploadModal(${m.product_id})" class="px-3 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-bold">
+          + Tải ảnh
+        </button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function openBulkImageUploadModal(preselectProductId = null) {
+  await populateImageProductDropdowns();
+  const modal = document.getElementById('bulkImageUploadModal');
+  if (!modal) return;
+  const sel = document.getElementById('bulkImgProdSelect');
+  if (sel && preselectProductId) sel.value = String(preselectProductId);
+  const fileIn = document.getElementById('bulkImgFilesInput');
+  if (fileIn) fileIn.value = '';
+  const prev = document.getElementById('bulkImgPreviewWrap');
+  if (prev) prev.innerHTML = '';
+  modal.classList.remove('hidden');
+}
+
+function closeBulkImageUploadModal() {
+  const modal = document.getElementById('bulkImageUploadModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function previewBulkSelectedImages(files) {
+  const wrap = document.getElementById('bulkImgPreviewWrap');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  Array.from(files || []).slice(0, 10).forEach(f => {
+    const url = URL.createObjectURL(f);
+    const box = document.createElement('div');
+    box.className = 'aspect-square rounded-xl overflow-hidden border border-stone-200 bg-stone-50';
+    box.innerHTML = `<img src="${url}" class="w-full h-full object-cover" />`;
+    wrap.appendChild(box);
+  });
+}
+
+async function handleBulkImageUploadSubmit(e) {
+  e.preventDefault();
+  const pid = document.getElementById('bulkImgProdSelect')?.value;
+  const files = document.getElementById('bulkImgFilesInput')?.files;
+  if (!pid || !files || files.length === 0) {
+    showAdminToast('Vui lòng chọn sản phẩm và ít nhất 1 tệp ảnh.', 'warning');
+    return;
+  }
+
+  const fd = new FormData();
+  fd.append('product_id', pid);
+  fd.append('image_type', document.getElementById('bulkImgTypeSelect')?.value || 'detail');
+  fd.append('source_platform', document.getElementById('bulkImgPlatform')?.value || 'local_upload');
+  fd.append('author', document.getElementById('bulkImgAuthor')?.value.trim() || '');
+  fd.append('source_url', document.getElementById('bulkImgSourceUrl')?.value.trim() || '');
+  fd.append('license_info', document.getElementById('bulkImgLicenseInfo')?.value.trim() || '');
+  fd.append('license_verified', document.getElementById('bulkImgLicenseVerified')?.checked ? '1' : '0');
+  Array.from(files).forEach(f => fd.append('images[]', f));
+
+  const btn = document.getElementById('bulkImgSubmitBtn');
+  if (btn) btn.disabled = true;
+  try {
+    const res = await fetch('../api/admin/images.php', { method: 'POST', body: fd });
+    const json = await res.json();
+    if (!json.success) {
+      showAdminToast(json.message || 'Lỗi tải ảnh lên.', 'error');
+      return;
+    }
+    showAdminToast(json.message || 'Đã lưu ảnh thành công!', 'success');
+    if (Array.isArray(json.dup_warnings) && json.dup_warnings.length > 0) {
+      showAdminToast('Cảnh báo trùng ảnh: ' + json.dup_warnings[0], 'warning');
+    }
+    closeBulkImageUploadModal();
+    loadAdminImagesLibrary();
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ khi tải ảnh.', 'error');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+function openEditImageMetaModal(imgId) {
+  const img = adminImagesCache.find(i => Number(i.id) === Number(imgId));
+  if (!img) return;
+  document.getElementById('editImgId').value = img.id;
+  document.getElementById('editImgPreview').src = resolveAdminImgSrc(img.thumbnail_path || img.image_path);
+  document.getElementById('editImgPathText').textContent = img.image_path;
+  document.getElementById('editImgSpecsText').textContent = `${img.prd_code} • ${img.width || '--'}x${img.height || '--'} • ${img.mime_type || ''}`;
+  document.getElementById('editImgType').value = img.image_type || 'detail';
+  document.getElementById('editImgSortOrder').value = img.sort_order || 1;
+  document.getElementById('editImgAlt').value = img.alt_text || '';
+  document.getElementById('editImgPlatform').value = img.source_platform || 'unknown';
+  document.getElementById('editImgAuthor').value = img.author || '';
+  document.getElementById('editImgSourceUrl').value = img.source_url || '';
+  document.getElementById('editImgLicenseInfo').value = img.license_info || '';
+  document.getElementById('editImgLicenseVerified').checked = Number(img.license_verified) === 1;
+  document.getElementById('editImgIsPrimary').checked = Number(img.is_primary) === 1;
+  const repIn = document.getElementById('editImgReplaceFile');
+  if (repIn) repIn.value = '';
+  document.getElementById('editImageMetaModal')?.classList.remove('hidden');
+}
+
+function closeEditImageMetaModal() {
+  document.getElementById('editImageMetaModal')?.classList.add('hidden');
+}
+
+async function handleEditImageMetaSubmit(e) {
+  e.preventDefault();
+  const id = Number(document.getElementById('editImgId')?.value || 0);
+  if (!id) return;
+
+  const replaceFile = document.getElementById('editImgReplaceFile')?.files?.[0];
+  try {
+    if (replaceFile) {
+      const fd = new FormData();
+      fd.append('replace_image_id', String(id));
+      fd.append('image_type', document.getElementById('editImgType').value);
+      fd.append('alt_text', document.getElementById('editImgAlt').value.trim());
+      fd.append('source_platform', document.getElementById('editImgPlatform').value);
+      fd.append('author', document.getElementById('editImgAuthor').value.trim());
+      fd.append('source_url', document.getElementById('editImgSourceUrl').value.trim());
+      fd.append('license_info', document.getElementById('editImgLicenseInfo').value.trim());
+      fd.append('license_verified', document.getElementById('editImgLicenseVerified').checked ? '1' : '0');
+      fd.append('image', replaceFile);
+      const rUp = await fetch('../api/admin/images.php', { method: 'POST', body: fd });
+      const jUp = await rUp.json();
+      if (!jUp.success) {
+        showAdminToast(jUp.message || 'Lỗi thay thế ảnh.', 'error');
+        return;
+      }
+    }
+
+    const res = await fetch(`../api/admin/images.php?id=${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id,
+        image_type: document.getElementById('editImgType').value,
+        sort_order: Number(document.getElementById('editImgSortOrder').value || 1),
+        alt_text: document.getElementById('editImgAlt').value.trim(),
+        source_platform: document.getElementById('editImgPlatform').value,
+        author: document.getElementById('editImgAuthor').value.trim(),
+        source_url: document.getElementById('editImgSourceUrl').value.trim(),
+        license_info: document.getElementById('editImgLicenseInfo').value.trim(),
+        license_verified: document.getElementById('editImgLicenseVerified').checked ? 1 : 0,
+        is_primary: document.getElementById('editImgIsPrimary').checked ? 1 : 0,
+      })
+    });
+    const json = await res.json();
+    if (!json.success) {
+      showAdminToast(json.message || 'Không thể cập nhật thông tin ảnh.', 'error');
+      return;
+    }
+    showAdminToast('Đã cập nhật hình ảnh & bản quyền!', 'success');
+    closeEditImageMetaModal();
+    loadAdminImagesLibrary();
+  } catch (err) {
+    showAdminToast('Lỗi kết nối khi cập nhật hình ảnh.', 'error');
+  }
+}
+
+async function setAdminImagePrimary(imgId) {
+  try {
+    const res = await fetch(`../api/admin/images.php?id=${imgId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: imgId, action: 'set_primary' })
+    });
+    const json = await res.json();
+    if (!json.success) {
+      showAdminToast(json.message || 'Không thể đặt ảnh đại diện.', 'error');
+      return;
+    }
+    showAdminToast(json.message, 'success');
+    loadAdminImagesLibrary();
+  } catch (e) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+async function deleteAdminImage(imgId) {
+  try {
+    let res = await fetch(`../api/admin/images.php?id=${imgId}`, { method: 'DELETE' });
+    let json = await res.json();
+    if (res.status === 409 && json.requires_confirmation) {
+      if (!confirm(`${json.message}\n\nBạn có chắc chắn muốn tiếp tục xóa?`)) return;
+      res = await fetch(`../api/admin/images.php?id=${imgId}&confirm_delete=1`, { method: 'DELETE' });
+      json = await res.json();
+    }
+    if (!json.success) {
+      showAdminToast(json.message || 'Không thể xóa ảnh.', 'error');
+      return;
+    }
+    showAdminToast(json.message, 'success');
+    loadAdminImagesLibrary();
+  } catch (e) {
+    showAdminToast('Lỗi kết nối khi xóa ảnh.', 'error');
+  }
+}
+
+async function syncImagesManifest() {
+  try {
+    const res = await fetch('../api/admin/images.php', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'export_manifest' })
+    });
+    const json = await res.json();
+    if (json.success) {
+      showAdminToast(`Đã đồng bộ manifest JSON (${json.metadata?.total_images ?? 0} ảnh / ${json.metadata?.total_products ?? 0} SP)!`, 'success');
+    } else {
+      showAdminToast(json.message || 'Lỗi đồng bộ manifest.', 'error');
+    }
+  } catch (e) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+// ==========================================================================
+// KHỞI TẠO ỨNG DỤNG ADMIN
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
   startClock();

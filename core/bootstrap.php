@@ -6,12 +6,15 @@ declare(strict_types=1);
  */
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/helpers.php';
+require_once __DIR__ . '/../config/payment.php';
 
 spl_autoload_register(function (string $class): void {
-    $base = __DIR__ . '/../app/Services/';
-    $file = $base . $class . '.php';
-    if (is_file($file)) {
-        require_once $file;
+    foreach ([__DIR__ . '/../app/Services/', __DIR__ . '/../app/Payments/'] as $base) {
+        $file = $base . $class . '.php';
+        if (is_file($file)) {
+            require_once $file;
+            return;
+        }
     }
 });
 

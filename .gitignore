@@ -9,7 +9,14 @@ Thumbs.db
 error_log
 *.log
 
-# IDE
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# IDE & Agent workdirs
 .vscode/
 .idea/
+.kilo/
+.kilocode/
 

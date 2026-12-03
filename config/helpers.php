@@ -9,9 +9,54 @@ if (function_exists('mb_internal_encoding')) {
     mb_internal_encoding('UTF-8');
 }
 
+function bloomora_load_dotenv(): array {
+    static $loaded = null;
+    if ($loaded !== null) {
+        return $loaded;
+    }
+    $loaded = [];
+    $envPath = __DIR__ . '/../.env';
+    if (!is_file($envPath)) {
+        return $loaded;
+    }
+    $lines = @file($envPath, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if (!is_array($lines)) {
+        return $loaded;
+    }
+    foreach ($lines as $line) {
+        $trim = trim($line);
+        if ($trim === '' || $trim[0] === '#') {
+            continue;
+        }
+        $eq = strpos($trim, '=');
+        if ($eq === false) {
+            continue;
+        }
+        $k = trim(substr($trim, 0, $eq));
+        $v = trim(substr($trim, $eq + 1));
+        if ((str_starts_with($v, '"') && str_ends_with($v, '"')) || (str_starts_with($v, "'") && str_ends_with($v, "'"))) {
+            $v = substr($v, 1, -1);
+        }
+        if ($k !== '') {
+            $loaded[$k] = $v;
+        }
+    }
+    return $loaded;
+}
+
 function bloomora_env(string $key, $default = null) {
     $v = getenv($key);
-    return $v !== false ? $v : $default;
+    if ($v !== false && $v !== '') {
+        return $v;
+    }
+    if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+        return $_ENV[$key];
+    }
+    $dotenv = bloomora_load_dotenv();
+    if (array_key_exists($key, $dotenv) && $dotenv[$key] !== '') {
+        return $dotenv[$key];
+    }
+    return $default;
 }
 
 function get_json_input(): array {

@@ -3,9 +3,8 @@ declare(strict_types=1);
 
 /**
  * BLOOMORA - Promotion Service
- * Handles timezone-aware scheduling (Asia/Ho_Chi_Minh), unique voucher generation,
- * strict server-side validation (status, date bounds, global/per-user/guest limits,
- * category/product/customer scopes, min order, max discount), and atomic redemption/refund.
+ * Xử lý lịch chạy theo múi giờ Việt Nam (Asia/Ho_Chi_Minh), sinh mã voucher duy nhất,
+ * kiểm tra hợp lệ chặt chẽ trên máy chủ và ghi nhận/hoàn trả lượt dùng nguyên tử.
  */
 class PromotionService
 {
@@ -17,14 +16,14 @@ class PromotionService
     }
 
     /**
-     * Synchronize scheduled and expired statuses for vouchers and campaigns using Asia/Ho_Chi_Minh.
+     * Đồng bộ trạng thái sắp diễn ra và hết hạn cho voucher và chiến dịch theo giờ Asia/Ho_Chi_Minh.
      */
     public static function syncStatuses(PDO $pdo): void
     {
         $now = self::nowString();
 
         try {
-            // 1. Vouchers: scheduled -> active when start_at <= now <= end_at
+            // 1. Voucher: scheduled -> active khi start_at <= hiện tại <= end_at
             $st1 = $pdo->prepare("
                 UPDATE vouchers
                 SET status = 'active', is_active = 1
@@ -32,7 +31,7 @@ class PromotionService
             ");
             $st1->execute([':n1' => $now, ':n2' => $now]);
 
-            // 2. Vouchers: active/scheduled -> ended when end_at < now
+            // 2. Voucher: active/scheduled -> ended khi end_at < hiện tại
             $st2 = $pdo->prepare("
                 UPDATE vouchers
                 SET status = 'ended', is_active = 0
@@ -40,7 +39,7 @@ class PromotionService
             ");
             $st2->execute([':n1' => $now]);
 
-            // 3. Vouchers: active -> scheduled if start_at moved to future
+            // 3. Voucher: active -> scheduled nếu dời start_at ra tương lai
             $st3 = $pdo->prepare("
                 UPDATE vouchers
                 SET status = 'scheduled'
@@ -48,7 +47,7 @@ class PromotionService
             ");
             $st3->execute([':n1' => $now]);
 
-            // 4. Campaigns sync
+            // 4. Đồng bộ trạng thái chiến dịch
             $c1 = $pdo->prepare("
                 UPDATE campaigns
                 SET status = 'active'
@@ -69,7 +68,7 @@ class PromotionService
     }
 
     /**
-     * Generate a guaranteed unique promotion code in vouchers table.
+     * Sinh mã khuyến mãi đảm bảo duy nhất trong bảng vouchers.
      */
     public static function generateUniqueCode(PDO $pdo, string $prefix = 'BLOOM', int $suffixLen = 5): string
     {
@@ -100,7 +99,7 @@ class PromotionService
     }
 
     /**
-     * Normalize phone digits for reliable guest per-user limits.
+     * Chuẩn hóa số điện thoại để kiểm tra giới hạn lượt dùng theo khách vãng lai.
      */
     public static function normalizePhone(?string $phone): string
     {
@@ -111,7 +110,7 @@ class PromotionService
     }
 
     /**
-     * Load category and product IDs restricted by a voucher (or fallback campaign).
+     * Tải danh sách ID danh mục và sản phẩm được phép áp dụng của voucher (hoặc chiến dịch).
      */
     public static function getVoucherScopes(PDO $pdo, int $voucherId, ?int $campaignId = null): array
     {
@@ -175,15 +174,15 @@ class PromotionService
     }
 
     /**
-     * Validate voucher strictly on server side and compute authoritative discount.
+     * Kiểm tra hợp lệ voucher chặt chẽ trên máy chủ và tính mức giảm chính xác.
      *
      * @param PDO         $pdo
      * @param string      $code
      * @param float       $subtotal
      * @param int|null    $userId
-     * @param array       $cartItems     Array of ['id'|'productId', 'quantity', 'addons']
-     * @param string|null $customerPhone Optional guest/customer phone for guest limits
-     * @param bool        $forUpdate     Pass true inside checkout transaction for row-level lock
+     * @param array       $cartItems     Danh sách phần tử ['id'|'productId', 'quantity', 'addons']
+     * @param string|null $customerPhone Số điện thoại khách hàng để kiểm tra giới hạn lượt dùng
+     * @param bool        $forUpdate     Truyền true trong transaction thanh toán để khóa dòng dữ liệu
      */
     public static function checkVoucher(
         PDO $pdo,
@@ -213,7 +212,7 @@ class PromotionService
             return ['valid' => false, 'voucher' => null, 'discountAmount' => 0.0, 'eligibleSubtotal' => 0.0, 'message' => "Mã khuyến mãi \"{$cleanCode}\" không tồn tại."];
         }
 
-        // 1. Check status & active flags
+        // 1. Kiểm tra trạng thái & cờ kích hoạt
         $vStatus = (string)($voucher['status'] ?? ((int)$voucher['is_active'] === 1 ? 'active' : 'paused'));
         if ($vStatus === 'draft') {
             return ['valid' => false, 'voucher' => $voucher, 'discountAmount' => 0.0, 'eligibleSubtotal' => 0.0, 'message' => 'Mã khuyến mãi đang ở trạng thái Nháp, chưa được kích hoạt.'];
@@ -229,7 +228,7 @@ class PromotionService
             return ['valid' => false, 'voucher' => $voucher, 'discountAmount' => 0.0, 'eligibleSubtotal' => 0.0, 'message' => "Mã khuyến mãi chưa đến thời gian bắt đầu (hiệu lực từ {$startFormatted})."];
         }
 
-        // 2. Check linked campaign if present
+        // 2. Kiểm tra chiến dịch liên kết (nếu có)
         $campaign = null;
         if (!empty($voucher['campaign_id'])) {
             $cSql = "SELECT * FROM campaigns WHERE id = :cid LIMIT 1" . $lockSql;
@@ -259,14 +258,14 @@ class PromotionService
             }
         }
 
-        // 3. Global usage limit
+        // 3. Giới hạn tổng lượt sử dụng
         $usageLimit = (int)$voucher['usage_limit'];
         $usedCount = (int)$voucher['used_count'];
         if ($usageLimit > 0 && $usedCount >= $usageLimit) {
             return ['valid' => false, 'voucher' => $voucher, 'discountAmount' => 0.0, 'eligibleSubtotal' => 0.0, 'message' => 'Mã khuyến mãi đã hết lượt sử dụng trên toàn hệ thống.'];
         }
 
-        // 4. Per-user / per-guest-phone limit
+        // 4. Giới hạn lượt dùng theo tài khoản / số điện thoại
         $perUserLimit = (int)$voucher['per_user_limit'];
         $cleanPhone = self::normalizePhone($customerPhone);
         if ($perUserLimit > 0) {
@@ -300,7 +299,7 @@ class PromotionService
             }
         }
 
-        // 5. Customer eligibility scope ('all', 'new_customer', 'vip')
+        // 5. Phạm vi khách hàng áp dụng ('all', 'new_customer', 'vip')
         $customerScope = (string)($voucher['customer_scope'] ?? 'all');
         if ($customerScope === 'new_customer') {
             if (($userId === null || $userId <= 0) && $cleanPhone === '') {
@@ -337,7 +336,7 @@ class PromotionService
             }
         }
 
-        // 6. Product / Category Scope validation & eligible subtotal computation
+        // 6. Kiểm tra phạm vi Sản phẩm / Danh mục & tính tổng tiền hợp lệ
         $scopeType = (string)($voucher['scope_type'] ?? 'all');
         $scopes = self::getVoucherScopes($pdo, (int)$voucher['id'], isset($voucher['campaign_id']) ? (int)$voucher['campaign_id'] : null);
 
@@ -356,6 +355,7 @@ class PromotionService
             $parsedItems = [];
             foreach ($cartItems as $it) {
                 $rawId = $it['id'] ?? ($it['productId'] ?? ($it['product_id'] ?? null));
+                $variantId = isset($it['variantId']) ? (int)$it['variantId'] : (isset($it['variant_id']) ? (int)$it['variant_id'] : 0);
                 $qty = max(1, (int)($it['quantity'] ?? 1));
                 if ($rawId === null || $rawId === '') {
                     continue;
@@ -370,11 +370,12 @@ class PromotionService
                     }
                 }
                 $itemIds[] = $rawId;
-                $parsedItems[] = ['rawId' => $rawId, 'qty' => $qty, 'addonsExtra' => $addonsExtra];
+                $parsedItems[] = ['rawId' => $rawId, 'variantId' => $variantId, 'qty' => $qty, 'addonsExtra' => $addonsExtra];
             }
 
             if (!empty($parsedItems)) {
                 $prodStmt = $pdo->prepare("SELECT id, sku, category_id, price FROM products WHERE id = :id OR sku = :sku LIMIT 1");
+                $varStmt = $pdo->prepare("SELECT id, price FROM product_variants WHERE id = :vid AND product_id = :pid AND status = 'active' LIMIT 1");
                 $computedSubtotal = 0.0;
                 $eligibleSubtotal = 0.0;
 
@@ -384,7 +385,15 @@ class PromotionService
                     if (!$pRow) {
                         continue;
                     }
-                    $lineTotal = ((float)$pRow['price'] + $pi['addonsExtra']) * $pi['qty'];
+                    $unitPrice = (float)$pRow['price'];
+                    if ($pi['variantId'] > 0) {
+                        $varStmt->execute([':vid' => $pi['variantId'], ':pid' => (int)$pRow['id']]);
+                        $vRow = $varStmt->fetch(PDO::FETCH_ASSOC);
+                        if ($vRow) {
+                            $unitPrice = (float)$vRow['price'];
+                        }
+                    }
+                    $lineTotal = ($unitPrice + $pi['addonsExtra']) * $pi['qty'];
                     $computedSubtotal += $lineTotal;
 
                     if ($scopeType === 'all') {
@@ -417,7 +426,7 @@ class PromotionService
             return ['valid' => false, 'voucher' => $voucher, 'discountAmount' => 0.0, 'eligibleSubtotal' => 0.0, 'message' => "Mã \"{$cleanCode}\" chỉ áp dụng cho các sản phẩm quy định ({$label}...)."];
         }
 
-        // 7. Minimum order value check
+        // 7. Kiểm tra giá trị đơn hàng tối thiểu
         $minOrder = (float)$voucher['min_order_value'];
         if ($minOrder > 0 && $subtotal < $minOrder) {
             $formatted = number_format($minOrder, 0, ',', '.');
@@ -425,7 +434,7 @@ class PromotionService
             return ['valid' => false, 'voucher' => $voucher, 'discountAmount' => 0.0, 'eligibleSubtotal' => $eligibleSubtotal, 'message' => "Đơn hàng cần tối thiểu {$formatted}₫ để áp dụng mã này (còn thiếu {$diff}₫)."];
         }
 
-        // 8. Calculate server-side discount capped by max_discount_amount, max_discount_per_order, eligibleSubtotal
+        // 8. Tính mức giảm trên máy chủ, giới hạn bởi mức giảm tối đa & tổng tiền hợp lệ
         $maxCap = isset($voucher['max_discount_amount']) && $voucher['max_discount_amount'] !== null && (float)$voucher['max_discount_amount'] > 0
             ? (float)$voucher['max_discount_amount']
             : null;
@@ -445,7 +454,7 @@ class PromotionService
             $effectiveCap
         );
 
-        // Also enforce remaining campaign budget ceiling & explicit margin safety if configured
+        // Giới hạn thêm theo ngân sách còn lại của chiến dịch & biên lợi nhuận nếu có cấu hình
         if ($campaign) {
             if ((float)$campaign['budget_limit'] > 0) {
                 $budgetRemaining = max(0.0, (float)$campaign['budget_limit'] - (float)$campaign['budget_used']);
@@ -501,8 +510,8 @@ class PromotionService
     }
 
     /**
-     * Atomically record voucher usage inside checkout transaction.
-     * Caller MUST hold transaction & FOR UPDATE lock on voucher.
+     * Ghi nhận lượt dùng voucher nguyên tử bên trong transaction thanh toán.
+     * Bên gọi BẮT BUỘC phải đang giữ transaction & khóa FOR UPDATE trên voucher.
      */
     public static function redeemVoucher(
         PDO $pdo,
@@ -517,7 +526,7 @@ class PromotionService
         $cleanPhone = self::normalizePhone($customerPhone);
         $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 
-        // Enforce strict concurrency-safe increment
+        // Tăng lượt dùng an toàn khi có nhiều đơn đồng thời
         $incStmt = $pdo->prepare("
             UPDATE vouchers
             SET used_count = used_count + 1, updated_at = NOW()
@@ -528,7 +537,7 @@ class PromotionService
             throw new RuntimeException('Mã khuyến mãi vừa hết lượt sử dụng. Vui lòng kiểm tra lại.');
         }
 
-        // Insert immutable usage log (uk_voucher_usages_order guarantees max 1 voucher per order)
+        // Lưu lịch sử sử dụng bất biến (uk_voucher_usages_order đảm bảo tối đa 1 voucher/đơn)
         $logStmt = $pdo->prepare("
             INSERT INTO voucher_usages (voucher_id, voucher_code, order_id, order_code, user_id, customer_phone, discount_amount, status, ip_address, used_at)
             VALUES (:vid, :vcode, :oid, :ocode, :uid, :ph, :disc, 'used', :ip, NOW())
@@ -544,7 +553,7 @@ class PromotionService
             ':ip'    => $ip
         ]);
 
-        // Deduct campaign budget if linked & budget_limit > 0
+        // Trừ ngân sách chiến dịch nếu có liên kết & budget_limit > 0
         if (!empty($voucher['campaign_id']) && class_exists('BudgetService')) {
             $cChk = $pdo->prepare('SELECT budget_limit FROM campaigns WHERE id = :id LIMIT 1');
             $cChk->execute([':id' => (int)$voucher['campaign_id']]);
@@ -556,7 +565,7 @@ class PromotionService
     }
 
     /**
-     * Refund voucher usage & budget when an order is cancelled.
+     * Hoàn lại lượt dùng voucher & ngân sách chiến dịch khi hủy đơn hàng.
      */
     public static function refundVoucherForOrder(PDO $pdo, int $orderId): void
     {
@@ -586,7 +595,7 @@ class PromotionService
     }
 
     /**
-     * Get active, approved campaigns that are within budget and date range.
+     * Lấy danh sách chiến dịch đang chạy, đã duyệt, còn ngân sách và trong thời hạn.
      */
     public static function getActiveCampaigns(PDO $pdo, ?int $productId = null): array
     {
@@ -615,7 +624,7 @@ class PromotionService
     }
 
     /**
-     * Calculate exact discount amount.
+     * Tính chính xác số tiền được giảm.
      */
     public static function calculateDiscount(string $discountType, float $discountValue, float $subtotal, ?float $maxDiscountAmount): float
     {

@@ -1,0 +1,6388 @@
+{
+  "metadata": {
+    "dataset_name": "Bloomora Demo Seed Dataset",
+    "version": "1.0.0",
+    "generated_at": "2026-11-30",
+    "locale": "vi-VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "is_demo_data": true,
+    "warning": "Toàn bộ dữ liệu là dữ liệu giả lập; không dùng làm giao dịch hoặc thông tin khách hàng thật."
+  },
+  "categories": [
+    {
+      "id": "CAT001",
+      "name": "Hoa sinh nhật",
+      "slug": "hoa-sinh-nhat",
+      "description": "Những thiết kế hoa tươi dành cho ngày sinh nhật.",
+      "status": "active"
+    },
+    {
+      "id": "CAT002",
+      "name": "Hoa tình yêu",
+      "slug": "hoa-tinh-yeu",
+      "description": "Trao gửi yêu thương qua những đóa hoa.",
+      "status": "active"
+    },
+    {
+      "id": "CAT003",
+      "name": "Hoa khai trương",
+      "slug": "hoa-khai-truong",
+      "description": "Hoa chúc mừng khai trương và khởi đầu mới.",
+      "status": "active"
+    },
+    {
+      "id": "CAT004",
+      "name": "Hoa chia buồn",
+      "slug": "hoa-chia-buon",
+      "description": "Thiết kế trang nhã để gửi lời chia sẻ.",
+      "status": "active"
+    },
+    {
+      "id": "CAT005",
+      "name": "Hoa tốt nghiệp",
+      "slug": "hoa-tot-nghiep",
+      "description": "Hoa chúc mừng thành tích và cột mốc mới.",
+      "status": "active"
+    },
+    {
+      "id": "CAT006",
+      "name": "Hoa cảm ơn",
+      "slug": "hoa-cam-on",
+      "description": "Lời cảm ơn được gửi gắm qua hoa.",
+      "status": "active"
+    },
+    {
+      "id": "CAT007",
+      "name": "Hoa theo mùa",
+      "slug": "hoa-theo-mua",
+      "description": "Những thiết kế theo mùa và dịp đặc biệt.",
+      "status": "active"
+    },
+    {
+      "id": "CAT008",
+      "name": "Hoa trang trí",
+      "slug": "hoa-trang-tri",
+      "description": "Hoa trang trí không gian sống và làm việc.",
+      "status": "active"
+    },
+    {
+      "id": "CAT009",
+      "name": "Combo quà tặng",
+      "slug": "combo-qua-tang",
+      "description": "Hoa kết hợp quà tặng tinh tế.",
+      "status": "active"
+    },
+    {
+      "id": "CAT010",
+      "name": "Phụ kiện hoa",
+      "slug": "phu-kien-hoa",
+      "description": "Thiệp, gấu bông và phụ kiện đi kèm.",
+      "status": "active"
+    },
+    {
+      "id": "CAT011",
+      "name": "Hoa cưới",
+      "slug": "hoa-cuoi",
+      "description": "Hoa dành cho ngày trọng đại.",
+      "status": "active"
+    },
+    {
+      "id": "CAT012",
+      "name": "Hoa chúc mừng",
+      "slug": "hoa-chuc-mung",
+      "description": "Thiết kế chúc mừng nhiều dịp.",
+      "status": "active"
+    }
+  ],
+  "product_types": [
+    {
+      "id": "TYP01",
+      "name": "Bó hoa",
+      "slug": "bouquet"
+    },
+    {
+      "id": "TYP02",
+      "name": "Giỏ hoa",
+      "slug": "basket"
+    },
+    {
+      "id": "TYP03",
+      "name": "Hộp hoa",
+      "slug": "flower_box"
+    },
+    {
+      "id": "TYP04",
+      "name": "Bình hoa",
+      "slug": "vase"
+    },
+    {
+      "id": "TYP05",
+      "name": "Kệ hoa",
+      "slug": "flower_stand"
+    },
+    {
+      "id": "TYP06",
+      "name": "Vòng hoa",
+      "slug": "wreath"
+    },
+    {
+      "id": "TYP07",
+      "name": "Chậu lan",
+      "slug": "orchid_pot"
+    },
+    {
+      "id": "TYP08",
+      "name": "Combo quà tặng",
+      "slug": "combo"
+    },
+    {
+      "id": "TYP09",
+      "name": "Hoa đơn",
+      "slug": "single_flower"
+    },
+    {
+      "id": "TYP10",
+      "name": "Gấu bông",
+      "slug": "teddy_bear"
+    },
+    {
+      "id": "TYP11",
+      "name": "Thiệp",
+      "slug": "greeting_card"
+    },
+    {
+      "id": "TYP12",
+      "name": "Phụ kiện",
+      "slug": "accessory"
+    }
+  ],
+  "attributes": [
+    {
+      "id": "ATT-bouquet-01",
+      "product_type_id": "TYP01",
+      "key": "flower_main",
+      "name": "Loại hoa chính",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-bouquet-02",
+      "product_type_id": "TYP01",
+      "key": "flower_count",
+      "name": "Số cành",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-bouquet-03",
+      "product_type_id": "TYP01",
+      "key": "wrap_color",
+      "name": "Màu giấy gói",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-bouquet-04",
+      "product_type_id": "TYP01",
+      "key": "size",
+      "name": "Kích thước",
+      "data_type": "select",
+      "options": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "id": "ATT-bouquet-05",
+      "product_type_id": "TYP01",
+      "key": "occasion",
+      "name": "Dịp tặng",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-basket-01",
+      "product_type_id": "TYP02",
+      "key": "basket_material",
+      "name": "Chất liệu giỏ",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-basket-02",
+      "product_type_id": "TYP02",
+      "key": "flower_main",
+      "name": "Loại hoa chính",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-basket-03",
+      "product_type_id": "TYP02",
+      "key": "flower_count",
+      "name": "Số cành",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-basket-04",
+      "product_type_id": "TYP02",
+      "key": "size",
+      "name": "Kích thước",
+      "data_type": "select",
+      "options": [
+        "S",
+        "M",
+        "L"
+      ]
+    },
+    {
+      "id": "ATT-flower_box-01",
+      "product_type_id": "TYP03",
+      "key": "box_shape",
+      "name": "Kiểu hộp",
+      "data_type": "select",
+      "options": [
+        "Tròn",
+        "Vuông",
+        "Trái tim"
+      ]
+    },
+    {
+      "id": "ATT-flower_box-02",
+      "product_type_id": "TYP03",
+      "key": "box_color",
+      "name": "Màu hộp",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-flower_box-03",
+      "product_type_id": "TYP03",
+      "key": "flower_main",
+      "name": "Loại hoa chính",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-flower_box-04",
+      "product_type_id": "TYP03",
+      "key": "flower_count",
+      "name": "Số cành",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-vase-01",
+      "product_type_id": "TYP04",
+      "key": "vase_material",
+      "name": "Chất liệu bình",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-vase-02",
+      "product_type_id": "TYP04",
+      "key": "vase_height_cm",
+      "name": "Chiều cao bình (cm)",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-vase-03",
+      "product_type_id": "TYP04",
+      "key": "flower_main",
+      "name": "Loại hoa chính",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-vase-04",
+      "product_type_id": "TYP04",
+      "key": "arrangement_style",
+      "name": "Kiểu cắm",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-flower_stand-01",
+      "product_type_id": "TYP05",
+      "key": "tiers",
+      "name": "Số tầng",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-flower_stand-02",
+      "product_type_id": "TYP05",
+      "key": "stand_height_cm",
+      "name": "Chiều cao (cm)",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-flower_stand-03",
+      "product_type_id": "TYP05",
+      "key": "banner_text",
+      "name": "Nội dung banner",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-flower_stand-04",
+      "product_type_id": "TYP05",
+      "key": "flower_main",
+      "name": "Loại hoa chính",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-wreath-01",
+      "product_type_id": "TYP06",
+      "key": "diameter_cm",
+      "name": "Đường kính (cm)",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-wreath-02",
+      "product_type_id": "TYP06",
+      "key": "frame_material",
+      "name": "Chất liệu khung",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-wreath-03",
+      "product_type_id": "TYP06",
+      "key": "ribbon_text",
+      "name": "Nội dung băng rôn",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-wreath-04",
+      "product_type_id": "TYP06",
+      "key": "flower_main",
+      "name": "Loại hoa chính",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-orchid_pot-01",
+      "product_type_id": "TYP07",
+      "key": "orchid_variety",
+      "name": "Giống lan",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-orchid_pot-02",
+      "product_type_id": "TYP07",
+      "key": "stem_count",
+      "name": "Số cành",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-orchid_pot-03",
+      "product_type_id": "TYP07",
+      "key": "pot_material",
+      "name": "Chất liệu chậu",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-orchid_pot-04",
+      "product_type_id": "TYP07",
+      "key": "pot_color",
+      "name": "Màu chậu",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-combo-01",
+      "product_type_id": "TYP08",
+      "key": "combo_theme",
+      "name": "Chủ đề combo",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-combo-02",
+      "product_type_id": "TYP08",
+      "key": "included_items",
+      "name": "Thành phần",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-combo-03",
+      "product_type_id": "TYP08",
+      "key": "packaging",
+      "name": "Đóng gói",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-single_flower-01",
+      "product_type_id": "TYP09",
+      "key": "flower_variety",
+      "name": "Giống hoa",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-single_flower-02",
+      "product_type_id": "TYP09",
+      "key": "stem_length_cm",
+      "name": "Chiều dài cành (cm)",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-single_flower-03",
+      "product_type_id": "TYP09",
+      "key": "stem_count",
+      "name": "Số cành",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-teddy_bear-01",
+      "product_type_id": "TYP10",
+      "key": "bear_height_cm",
+      "name": "Chiều cao (cm)",
+      "data_type": "number",
+      "options": []
+    },
+    {
+      "id": "ATT-teddy_bear-02",
+      "product_type_id": "TYP10",
+      "key": "bear_color",
+      "name": "Màu sắc",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-teddy_bear-03",
+      "product_type_id": "TYP10",
+      "key": "material",
+      "name": "Chất liệu",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-greeting_card-01",
+      "product_type_id": "TYP11",
+      "key": "card_size",
+      "name": "Kích thước",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-greeting_card-02",
+      "product_type_id": "TYP11",
+      "key": "card_material",
+      "name": "Chất liệu",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-greeting_card-03",
+      "product_type_id": "TYP11",
+      "key": "personalization",
+      "name": "Cho phép ghi lời nhắn",
+      "data_type": "boolean",
+      "options": []
+    },
+    {
+      "id": "ATT-accessory-01",
+      "product_type_id": "TYP12",
+      "key": "accessory_material",
+      "name": "Chất liệu",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-accessory-02",
+      "product_type_id": "TYP12",
+      "key": "accessory_color",
+      "name": "Màu sắc",
+      "data_type": "text",
+      "options": []
+    },
+    {
+      "id": "ATT-accessory-03",
+      "product_type_id": "TYP12",
+      "key": "accessory_usage",
+      "name": "Công dụng",
+      "data_type": "text",
+      "options": []
+    }
+  ],
+  "products": [
+    {
+      "id": "PRD001",
+      "sku": "BLM-0001",
+      "name": "Bloom Bó hoa 01",
+      "slug": "bloom-b-hoa-01-001",
+      "product_type_id": "TYP01",
+      "category_id": "CAT005",
+      "short_description": "Bloom Bó hoa 01 được thiết kế thủ công với đồng tiền, phù hợp để gửi trao yêu thương.",
+      "description": "Bloom Bó hoa 01 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 320000,
+      "compare_at_price": 358400,
+      "stock": 33,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1015,
+      "attributes": {
+        "flower_main": "Đồng tiền",
+        "flower_count": 20,
+        "wrap_color": "Kem",
+        "size": "L",
+        "occasion": "Chúc mừng"
+      }
+    },
+    {
+      "id": "PRD002",
+      "sku": "BLM-0002",
+      "name": "Whisper Bó hoa 02",
+      "slug": "whisper-b-hoa-02-002",
+      "product_type_id": "TYP01",
+      "category_id": "CAT011",
+      "short_description": "Whisper Bó hoa 02 được thiết kế thủ công với cẩm tú cầu, phù hợp để gửi trao yêu thương.",
+      "description": "Whisper Bó hoa 02 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 180000,
+      "compare_at_price": 201600,
+      "stock": 11,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 502,
+      "attributes": {
+        "flower_main": "Cẩm tú cầu",
+        "flower_count": 15,
+        "wrap_color": "Trắng",
+        "size": "L",
+        "occasion": "Kỷ niệm"
+      }
+    },
+    {
+      "id": "PRD003",
+      "sku": "BLM-0003",
+      "name": "Golden Bó hoa 03",
+      "slug": "golden-b-hoa-03-003",
+      "product_type_id": "TYP01",
+      "category_id": "CAT007",
+      "short_description": "Golden Bó hoa 03 được thiết kế thủ công với hồng pastel, phù hợp để gửi trao yêu thương.",
+      "description": "Golden Bó hoa 03 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1490000,
+      "compare_at_price": 1668800,
+      "stock": 24,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 352,
+      "attributes": {
+        "flower_main": "Hồng pastel",
+        "flower_count": 9,
+        "wrap_color": "Hồng phấn",
+        "size": "M",
+        "occasion": "Kỷ niệm"
+      }
+    },
+    {
+      "id": "PRD004",
+      "sku": "BLM-0004",
+      "name": "Velvet Bó hoa 04",
+      "slug": "velvet-b-hoa-04-004",
+      "product_type_id": "TYP01",
+      "category_id": "CAT012",
+      "short_description": "Velvet Bó hoa 04 được thiết kế thủ công với tulip hà lan, phù hợp để gửi trao yêu thương.",
+      "description": "Velvet Bó hoa 04 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 340000,
+      "compare_at_price": 380800,
+      "stock": 35,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 740,
+      "attributes": {
+        "flower_main": "Tulip Hà Lan",
+        "flower_count": 15,
+        "wrap_color": "Trắng",
+        "size": "S",
+        "occasion": "Kỷ niệm"
+      }
+    },
+    {
+      "id": "PRD005",
+      "sku": "BLM-0005",
+      "name": "Pure Bó hoa 05",
+      "slug": "pure-b-hoa-05-005",
+      "product_type_id": "TYP01",
+      "category_id": "CAT001",
+      "short_description": "Pure Bó hoa 05 được thiết kế thủ công với cẩm tú cầu, phù hợp để gửi trao yêu thương.",
+      "description": "Pure Bó hoa 05 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 510000,
+      "compare_at_price": 571200,
+      "stock": 24,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 2105,
+      "attributes": {
+        "flower_main": "Cẩm tú cầu",
+        "flower_count": 20,
+        "wrap_color": "Đỏ rượu",
+        "size": "L",
+        "occasion": "Kỷ niệm"
+      }
+    },
+    {
+      "id": "PRD006",
+      "sku": "BLM-0006",
+      "name": "Bloom Bó hoa 06",
+      "slug": "bloom-b-hoa-06-006",
+      "product_type_id": "TYP01",
+      "category_id": "CAT011",
+      "short_description": "Bloom Bó hoa 06 được thiết kế thủ công với cẩm tú cầu, phù hợp để gửi trao yêu thương.",
+      "description": "Bloom Bó hoa 06 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 280000,
+      "compare_at_price": 313600,
+      "stock": 16,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 409,
+      "attributes": {
+        "flower_main": "Cẩm tú cầu",
+        "flower_count": 50,
+        "wrap_color": "Hồng phấn",
+        "size": "M",
+        "occasion": "Chúc mừng"
+      }
+    },
+    {
+      "id": "PRD007",
+      "sku": "BLM-0007",
+      "name": "Whisper Bó hoa 07",
+      "slug": "whisper-b-hoa-07-007",
+      "product_type_id": "TYP01",
+      "category_id": "CAT011",
+      "short_description": "Whisper Bó hoa 07 được thiết kế thủ công với cát tường, phù hợp để gửi trao yêu thương.",
+      "description": "Whisper Bó hoa 07 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 560000,
+      "compare_at_price": 627200,
+      "stock": 26,
+      "status": "active",
+      "is_featured": false,
+      "is_new": true,
+      "weight_gram": 511,
+      "attributes": {
+        "flower_main": "Cát tường",
+        "flower_count": 30,
+        "wrap_color": "Hồng phấn",
+        "size": "S",
+        "occasion": "Sinh nhật"
+      }
+    },
+    {
+      "id": "PRD008",
+      "sku": "BLM-0008",
+      "name": "Eternal Giỏ hoa 08",
+      "slug": "eternal-gi-hoa-08-008",
+      "product_type_id": "TYP02",
+      "category_id": "CAT012",
+      "short_description": "Eternal Giỏ hoa 08 được thiết kế thủ công với cúc tana, phù hợp để gửi trao yêu thương.",
+      "description": "Eternal Giỏ hoa 08 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1200000,
+      "compare_at_price": 1344000,
+      "stock": 24,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1595,
+      "attributes": {
+        "basket_material": "Mây đan",
+        "flower_main": "Cúc tana",
+        "flower_count": 20,
+        "size": "S"
+      }
+    },
+    {
+      "id": "PRD009",
+      "sku": "BLM-0009",
+      "name": "Celeste Giỏ hoa 09",
+      "slug": "celeste-gi-hoa-09-009",
+      "product_type_id": "TYP02",
+      "category_id": "CAT001",
+      "short_description": "Celeste Giỏ hoa 09 được thiết kế thủ công với hướng dương, phù hợp để gửi trao yêu thương.",
+      "description": "Celeste Giỏ hoa 09 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 680000,
+      "compare_at_price": 761600,
+      "stock": 21,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 888,
+      "attributes": {
+        "basket_material": "Mây đan",
+        "flower_main": "Hướng dương",
+        "flower_count": 12,
+        "size": "S"
+      }
+    },
+    {
+      "id": "PRD010",
+      "sku": "BLM-0010",
+      "name": "Lovely Giỏ hoa 10",
+      "slug": "lovely-gi-hoa-10-010",
+      "product_type_id": "TYP02",
+      "category_id": "CAT003",
+      "short_description": "Lovely Giỏ hoa 10 được thiết kế thủ công với tulip hà lan, phù hợp để gửi trao yêu thương.",
+      "description": "Lovely Giỏ hoa 10 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1110000,
+      "compare_at_price": 1243200,
+      "stock": 16,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 342,
+      "attributes": {
+        "basket_material": "Gỗ",
+        "flower_main": "Tulip Hà Lan",
+        "flower_count": 20,
+        "size": "S"
+      }
+    },
+    {
+      "id": "PRD011",
+      "sku": "BLM-0011",
+      "name": "Golden Giỏ hoa 11",
+      "slug": "golden-gi-hoa-11-011",
+      "product_type_id": "TYP02",
+      "category_id": "CAT012",
+      "short_description": "Golden Giỏ hoa 11 được thiết kế thủ công với thạch thảo, phù hợp để gửi trao yêu thương.",
+      "description": "Golden Giỏ hoa 11 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 790000,
+      "compare_at_price": 884800,
+      "stock": 18,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1583,
+      "attributes": {
+        "basket_material": "Giấy mỹ thuật",
+        "flower_main": "Thạch thảo",
+        "flower_count": 50,
+        "size": "M"
+      }
+    },
+    {
+      "id": "PRD012",
+      "sku": "BLM-0012",
+      "name": "Celeste Giỏ hoa 12",
+      "slug": "celeste-gi-hoa-12-012",
+      "product_type_id": "TYP02",
+      "category_id": "CAT012",
+      "short_description": "Celeste Giỏ hoa 12 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Celeste Giỏ hoa 12 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1110000,
+      "compare_at_price": 1243200,
+      "stock": 17,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 467,
+      "attributes": {
+        "basket_material": "Gỗ",
+        "flower_main": "Lan hồ điệp",
+        "flower_count": 20,
+        "size": "L"
+      }
+    },
+    {
+      "id": "PRD013",
+      "sku": "BLM-0013",
+      "name": "Misty Giỏ hoa 13",
+      "slug": "misty-gi-hoa-13-013",
+      "product_type_id": "TYP02",
+      "category_id": "CAT012",
+      "short_description": "Misty Giỏ hoa 13 được thiết kế thủ công với thanh liễu, phù hợp để gửi trao yêu thương.",
+      "description": "Misty Giỏ hoa 13 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1250000,
+      "compare_at_price": 1400000,
+      "stock": 15,
+      "status": "draft",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 2135,
+      "attributes": {
+        "basket_material": "Gỗ",
+        "flower_main": "Thanh liễu",
+        "flower_count": 5,
+        "size": "M"
+      }
+    },
+    {
+      "id": "PRD014",
+      "sku": "BLM-0014",
+      "name": "Dream Giỏ hoa 14",
+      "slug": "dream-gi-hoa-14-014",
+      "product_type_id": "TYP02",
+      "category_id": "CAT006",
+      "short_description": "Dream Giỏ hoa 14 được thiết kế thủ công với cẩm tú cầu, phù hợp để gửi trao yêu thương.",
+      "description": "Dream Giỏ hoa 14 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1440000,
+      "compare_at_price": 1612800,
+      "stock": 7,
+      "status": "active",
+      "is_featured": false,
+      "is_new": true,
+      "weight_gram": 1278,
+      "attributes": {
+        "basket_material": "Gỗ",
+        "flower_main": "Cẩm tú cầu",
+        "flower_count": 12,
+        "size": "M"
+      }
+    },
+    {
+      "id": "PRD015",
+      "sku": "BLM-0015",
+      "name": "Velvet Hộp hoa 15",
+      "slug": "velvet-h-p-hoa-15-015",
+      "product_type_id": "TYP03",
+      "category_id": "CAT002",
+      "short_description": "Velvet Hộp hoa 15 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Velvet Hộp hoa 15 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1070000,
+      "compare_at_price": 1198400,
+      "stock": 6,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 935,
+      "attributes": {
+        "box_shape": "Vuông",
+        "box_color": "Đỏ",
+        "flower_main": "Lan hồ điệp",
+        "flower_count": 20
+      }
+    },
+    {
+      "id": "PRD016",
+      "sku": "BLM-0016",
+      "name": "Bloom Hộp hoa 16",
+      "slug": "bloom-h-p-hoa-16-016",
+      "product_type_id": "TYP03",
+      "category_id": "CAT002",
+      "short_description": "Bloom Hộp hoa 16 được thiết kế thủ công với cẩm tú cầu, phù hợp để gửi trao yêu thương.",
+      "description": "Bloom Hộp hoa 16 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 380000,
+      "compare_at_price": 425600,
+      "stock": 11,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1682,
+      "attributes": {
+        "box_shape": "Tròn",
+        "box_color": "Hồng pastel",
+        "flower_main": "Cẩm tú cầu",
+        "flower_count": 5
+      }
+    },
+    {
+      "id": "PRD017",
+      "sku": "BLM-0017",
+      "name": "Velvet Hộp hoa 17",
+      "slug": "velvet-h-p-hoa-17-017",
+      "product_type_id": "TYP03",
+      "category_id": "CAT007",
+      "short_description": "Velvet Hộp hoa 17 được thiết kế thủ công với hướng dương, phù hợp để gửi trao yêu thương.",
+      "description": "Velvet Hộp hoa 17 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 340000,
+      "compare_at_price": 380800,
+      "stock": 11,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 346,
+      "attributes": {
+        "box_shape": "Tròn",
+        "box_color": "Kem",
+        "flower_main": "Hướng dương",
+        "flower_count": 5
+      }
+    },
+    {
+      "id": "PRD018",
+      "sku": "BLM-0018",
+      "name": "Amour Hộp hoa 18",
+      "slug": "amour-h-p-hoa-18-018",
+      "product_type_id": "TYP03",
+      "category_id": "CAT007",
+      "short_description": "Amour Hộp hoa 18 được thiết kế thủ công với baby trắng, phù hợp để gửi trao yêu thương.",
+      "description": "Amour Hộp hoa 18 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1280000,
+      "compare_at_price": 1433600,
+      "stock": 23,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1148,
+      "attributes": {
+        "box_shape": "Trái tim",
+        "box_color": "Đỏ",
+        "flower_main": "Baby trắng",
+        "flower_count": 20
+      }
+    },
+    {
+      "id": "PRD019",
+      "sku": "BLM-0019",
+      "name": "Amour Hộp hoa 19",
+      "slug": "amour-h-p-hoa-19-019",
+      "product_type_id": "TYP03",
+      "category_id": "CAT002",
+      "short_description": "Amour Hộp hoa 19 được thiết kế thủ công với thanh liễu, phù hợp để gửi trao yêu thương.",
+      "description": "Amour Hộp hoa 19 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1240000,
+      "compare_at_price": 1388800,
+      "stock": 22,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1100,
+      "attributes": {
+        "box_shape": "Trái tim",
+        "box_color": "Kem",
+        "flower_main": "Thanh liễu",
+        "flower_count": 15
+      }
+    },
+    {
+      "id": "PRD020",
+      "sku": "BLM-0020",
+      "name": "Harmony Hộp hoa 20",
+      "slug": "harmony-h-p-hoa-20-020",
+      "product_type_id": "TYP03",
+      "category_id": "CAT005",
+      "short_description": "Harmony Hộp hoa 20 được thiết kế thủ công với hướng dương, phù hợp để gửi trao yêu thương.",
+      "description": "Harmony Hộp hoa 20 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1550000,
+      "compare_at_price": 1736000,
+      "stock": 22,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 2015,
+      "attributes": {
+        "box_shape": "Vuông",
+        "box_color": "Đỏ",
+        "flower_main": "Hướng dương",
+        "flower_count": 5
+      }
+    },
+    {
+      "id": "PRD021",
+      "sku": "BLM-0021",
+      "name": "Misty Hộp hoa 21",
+      "slug": "misty-h-p-hoa-21-021",
+      "product_type_id": "TYP03",
+      "category_id": "CAT007",
+      "short_description": "Misty Hộp hoa 21 được thiết kế thủ công với tulip hà lan, phù hợp để gửi trao yêu thương.",
+      "description": "Misty Hộp hoa 21 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 990000,
+      "compare_at_price": 1108800,
+      "stock": 31,
+      "status": "active",
+      "is_featured": false,
+      "is_new": true,
+      "weight_gram": 1883,
+      "attributes": {
+        "box_shape": "Vuông",
+        "box_color": "Kem",
+        "flower_main": "Tulip Hà Lan",
+        "flower_count": 20
+      }
+    },
+    {
+      "id": "PRD022",
+      "sku": "BLM-0022",
+      "name": "Whisper Bình hoa 22",
+      "slug": "whisper-b-nh-hoa-22-022",
+      "product_type_id": "TYP04",
+      "category_id": "CAT008",
+      "short_description": "Whisper Bình hoa 22 được thiết kế thủ công với cúc tana, phù hợp để gửi trao yêu thương.",
+      "description": "Whisper Bình hoa 22 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 600000,
+      "compare_at_price": 672000,
+      "stock": 21,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 2069,
+      "attributes": {
+        "vase_material": "Gốm",
+        "vase_height_cm": 24,
+        "flower_main": "Cúc tana",
+        "arrangement_style": "Hiện đại"
+      }
+    },
+    {
+      "id": "PRD023",
+      "sku": "BLM-0023",
+      "name": "Pure Bình hoa 23",
+      "slug": "pure-b-nh-hoa-23-023",
+      "product_type_id": "TYP04",
+      "category_id": "CAT007",
+      "short_description": "Pure Bình hoa 23 được thiết kế thủ công với hồng ecuador, phù hợp để gửi trao yêu thương.",
+      "description": "Pure Bình hoa 23 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1110000,
+      "compare_at_price": 1243200,
+      "stock": 8,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 390,
+      "attributes": {
+        "vase_material": "Thủy tinh",
+        "vase_height_cm": 30,
+        "flower_main": "Hồng Ecuador",
+        "arrangement_style": "Hiện đại"
+      }
+    },
+    {
+      "id": "PRD024",
+      "sku": "BLM-0024",
+      "name": "Dream Bình hoa 24",
+      "slug": "dream-b-nh-hoa-24-024",
+      "product_type_id": "TYP04",
+      "category_id": "CAT007",
+      "short_description": "Dream Bình hoa 24 được thiết kế thủ công với đồng tiền, phù hợp để gửi trao yêu thương.",
+      "description": "Dream Bình hoa 24 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1470000,
+      "compare_at_price": 1646400,
+      "stock": 13,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 2059,
+      "attributes": {
+        "vase_material": "Sứ",
+        "vase_height_cm": 18,
+        "flower_main": "Đồng tiền",
+        "arrangement_style": "Tối giản"
+      }
+    },
+    {
+      "id": "PRD025",
+      "sku": "BLM-0025",
+      "name": "Harmony Bình hoa 25",
+      "slug": "harmony-b-nh-hoa-25-025",
+      "product_type_id": "TYP04",
+      "category_id": "CAT008",
+      "short_description": "Harmony Bình hoa 25 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Harmony Bình hoa 25 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 400000,
+      "compare_at_price": 448000,
+      "stock": 9,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 1007,
+      "attributes": {
+        "vase_material": "Gốm",
+        "vase_height_cm": 40,
+        "flower_main": "Lan hồ điệp",
+        "arrangement_style": "Tối giản"
+      }
+    },
+    {
+      "id": "PRD026",
+      "sku": "BLM-0026",
+      "name": "Golden Bình hoa 26",
+      "slug": "golden-b-nh-hoa-26-026",
+      "product_type_id": "TYP04",
+      "category_id": "CAT008",
+      "short_description": "Golden Bình hoa 26 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Golden Bình hoa 26 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1480000,
+      "compare_at_price": 1657600,
+      "stock": 25,
+      "status": "draft",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1624,
+      "attributes": {
+        "vase_material": "Gốm",
+        "vase_height_cm": 27,
+        "flower_main": "Lan hồ điệp",
+        "arrangement_style": "Tự nhiên"
+      }
+    },
+    {
+      "id": "PRD027",
+      "sku": "BLM-0027",
+      "name": "Golden Bình hoa 27",
+      "slug": "golden-b-nh-hoa-27-027",
+      "product_type_id": "TYP04",
+      "category_id": "CAT007",
+      "short_description": "Golden Bình hoa 27 được thiết kế thủ công với thanh liễu, phù hợp để gửi trao yêu thương.",
+      "description": "Golden Bình hoa 27 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 340000,
+      "compare_at_price": 380800,
+      "stock": 26,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 690,
+      "attributes": {
+        "vase_material": "Gốm",
+        "vase_height_cm": 26,
+        "flower_main": "Thanh liễu",
+        "arrangement_style": "Hiện đại"
+      }
+    },
+    {
+      "id": "PRD028",
+      "sku": "BLM-0028",
+      "name": "Velvet Bình hoa 28",
+      "slug": "velvet-b-nh-hoa-28-028",
+      "product_type_id": "TYP04",
+      "category_id": "CAT008",
+      "short_description": "Velvet Bình hoa 28 được thiết kế thủ công với baby trắng, phù hợp để gửi trao yêu thương.",
+      "description": "Velvet Bình hoa 28 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1380000,
+      "compare_at_price": 1545600,
+      "stock": 10,
+      "status": "active",
+      "is_featured": false,
+      "is_new": true,
+      "weight_gram": 573,
+      "attributes": {
+        "vase_material": "Gốm",
+        "vase_height_cm": 19,
+        "flower_main": "Baby trắng",
+        "arrangement_style": "Tự nhiên"
+      }
+    },
+    {
+      "id": "PRD029",
+      "sku": "BLM-0029",
+      "name": "Celeste Kệ hoa 29",
+      "slug": "celeste-k-hoa-29-029",
+      "product_type_id": "TYP05",
+      "category_id": "CAT012",
+      "short_description": "Celeste Kệ hoa 29 được thiết kế thủ công với ly kép, phù hợp để gửi trao yêu thương.",
+      "description": "Celeste Kệ hoa 29 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1360000,
+      "compare_at_price": 1523200,
+      "stock": 27,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1949,
+      "attributes": {
+        "tiers": 1,
+        "stand_height_cm": 190,
+        "banner_text": "Chúc mừng khai trương",
+        "flower_main": "Ly kép"
+      }
+    },
+    {
+      "id": "PRD030",
+      "sku": "BLM-0030",
+      "name": "Eternal Kệ hoa 30",
+      "slug": "eternal-k-hoa-30-030",
+      "product_type_id": "TYP05",
+      "category_id": "CAT003",
+      "short_description": "Eternal Kệ hoa 30 được thiết kế thủ công với thạch thảo, phù hợp để gửi trao yêu thương.",
+      "description": "Eternal Kệ hoa 30 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1350000,
+      "compare_at_price": 1512000,
+      "stock": 15,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 2129,
+      "attributes": {
+        "tiers": 1,
+        "stand_height_cm": 190,
+        "banner_text": "Chúc mừng khai trương",
+        "flower_main": "Thạch thảo"
+      }
+    },
+    {
+      "id": "PRD031",
+      "sku": "BLM-0031",
+      "name": "Golden Kệ hoa 31",
+      "slug": "golden-k-hoa-31-031",
+      "product_type_id": "TYP05",
+      "category_id": "CAT012",
+      "short_description": "Golden Kệ hoa 31 được thiết kế thủ công với hồng ecuador, phù hợp để gửi trao yêu thương.",
+      "description": "Golden Kệ hoa 31 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 900000,
+      "compare_at_price": 1008000,
+      "stock": 9,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 759,
+      "attributes": {
+        "tiers": 1,
+        "stand_height_cm": 170,
+        "banner_text": "Chúc mừng khai trương",
+        "flower_main": "Hồng Ecuador"
+      }
+    },
+    {
+      "id": "PRD032",
+      "sku": "BLM-0032",
+      "name": "Harmony Kệ hoa 32",
+      "slug": "harmony-k-hoa-32-032",
+      "product_type_id": "TYP05",
+      "category_id": "CAT012",
+      "short_description": "Harmony Kệ hoa 32 được thiết kế thủ công với mẫu đơn, phù hợp để gửi trao yêu thương.",
+      "description": "Harmony Kệ hoa 32 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1530000,
+      "compare_at_price": 1713600,
+      "stock": 15,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1571,
+      "attributes": {
+        "tiers": 3,
+        "stand_height_cm": 150,
+        "banner_text": "Chúc mừng khai trương",
+        "flower_main": "Mẫu đơn"
+      }
+    },
+    {
+      "id": "PRD033",
+      "sku": "BLM-0033",
+      "name": "Serenity Kệ hoa 33",
+      "slug": "serenity-k-hoa-33-033",
+      "product_type_id": "TYP05",
+      "category_id": "CAT003",
+      "short_description": "Serenity Kệ hoa 33 được thiết kế thủ công với ly kép, phù hợp để gửi trao yêu thương.",
+      "description": "Serenity Kệ hoa 33 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 290000,
+      "compare_at_price": 324800,
+      "stock": 12,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 335,
+      "attributes": {
+        "tiers": 2,
+        "stand_height_cm": 190,
+        "banner_text": "Chúc mừng khai trương",
+        "flower_main": "Ly kép"
+      }
+    },
+    {
+      "id": "PRD034",
+      "sku": "BLM-0034",
+      "name": "Whisper Kệ hoa 34",
+      "slug": "whisper-k-hoa-34-034",
+      "product_type_id": "TYP05",
+      "category_id": "CAT003",
+      "short_description": "Whisper Kệ hoa 34 được thiết kế thủ công với hồng ecuador, phù hợp để gửi trao yêu thương.",
+      "description": "Whisper Kệ hoa 34 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 970000,
+      "compare_at_price": 1086400,
+      "stock": 5,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1068,
+      "attributes": {
+        "tiers": 1,
+        "stand_height_cm": 150,
+        "banner_text": "Chúc mừng khai trương",
+        "flower_main": "Hồng Ecuador"
+      }
+    },
+    {
+      "id": "PRD035",
+      "sku": "BLM-0035",
+      "name": "Bloom Kệ hoa 35",
+      "slug": "bloom-k-hoa-35-035",
+      "product_type_id": "TYP05",
+      "category_id": "CAT012",
+      "short_description": "Bloom Kệ hoa 35 được thiết kế thủ công với cẩm tú cầu, phù hợp để gửi trao yêu thương.",
+      "description": "Bloom Kệ hoa 35 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 240000,
+      "compare_at_price": 268800,
+      "stock": 22,
+      "status": "active",
+      "is_featured": true,
+      "is_new": true,
+      "weight_gram": 941,
+      "attributes": {
+        "tiers": 3,
+        "stand_height_cm": 150,
+        "banner_text": "Chúc mừng khai trương",
+        "flower_main": "Cẩm tú cầu"
+      }
+    },
+    {
+      "id": "PRD036",
+      "sku": "BLM-0036",
+      "name": "Eternal Vòng hoa 36",
+      "slug": "eternal-v-ng-hoa-36-036",
+      "product_type_id": "TYP06",
+      "category_id": "CAT004",
+      "short_description": "Eternal Vòng hoa 36 được thiết kế thủ công với tulip hà lan, phù hợp để gửi trao yêu thương.",
+      "description": "Eternal Vòng hoa 36 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1480000,
+      "compare_at_price": 1657600,
+      "stock": 5,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 918,
+      "attributes": {
+        "diameter_cm": 70,
+        "frame_material": "Khung mây",
+        "ribbon_text": "Thành kính phân ưu",
+        "flower_main": "Tulip Hà Lan"
+      }
+    },
+    {
+      "id": "PRD037",
+      "sku": "BLM-0037",
+      "name": "Amour Vòng hoa 37",
+      "slug": "amour-v-ng-hoa-37-037",
+      "product_type_id": "TYP06",
+      "category_id": "CAT004",
+      "short_description": "Amour Vòng hoa 37 được thiết kế thủ công với mẫu đơn, phù hợp để gửi trao yêu thương.",
+      "description": "Amour Vòng hoa 37 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 610000,
+      "compare_at_price": 683200,
+      "stock": 30,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1408,
+      "attributes": {
+        "diameter_cm": 70,
+        "frame_material": "Khung mây",
+        "ribbon_text": "Thành kính phân ưu",
+        "flower_main": "Mẫu đơn"
+      }
+    },
+    {
+      "id": "PRD038",
+      "sku": "BLM-0038",
+      "name": "Serenity Vòng hoa 38",
+      "slug": "serenity-v-ng-hoa-38-038",
+      "product_type_id": "TYP06",
+      "category_id": "CAT004",
+      "short_description": "Serenity Vòng hoa 38 được thiết kế thủ công với hướng dương, phù hợp để gửi trao yêu thương.",
+      "description": "Serenity Vòng hoa 38 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 360000,
+      "compare_at_price": 403200,
+      "stock": 31,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 430,
+      "attributes": {
+        "diameter_cm": 50,
+        "frame_material": "Khung mây",
+        "ribbon_text": "Thành kính phân ưu",
+        "flower_main": "Hướng dương"
+      }
+    },
+    {
+      "id": "PRD039",
+      "sku": "BLM-0039",
+      "name": "Harmony Vòng hoa 39",
+      "slug": "harmony-v-ng-hoa-39-039",
+      "product_type_id": "TYP06",
+      "category_id": "CAT004",
+      "short_description": "Harmony Vòng hoa 39 được thiết kế thủ công với hồng ecuador, phù hợp để gửi trao yêu thương.",
+      "description": "Harmony Vòng hoa 39 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 980000,
+      "compare_at_price": 1097600,
+      "stock": 28,
+      "status": "draft",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 907,
+      "attributes": {
+        "diameter_cm": 70,
+        "frame_material": "Khung mây",
+        "ribbon_text": "Thành kính phân ưu",
+        "flower_main": "Hồng Ecuador"
+      }
+    },
+    {
+      "id": "PRD040",
+      "sku": "BLM-0040",
+      "name": "Serenity Vòng hoa 40",
+      "slug": "serenity-v-ng-hoa-40-040",
+      "product_type_id": "TYP06",
+      "category_id": "CAT004",
+      "short_description": "Serenity Vòng hoa 40 được thiết kế thủ công với baby trắng, phù hợp để gửi trao yêu thương.",
+      "description": "Serenity Vòng hoa 40 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1030000,
+      "compare_at_price": 1153600,
+      "stock": 15,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 1783,
+      "attributes": {
+        "diameter_cm": 60,
+        "frame_material": "Khung mây",
+        "ribbon_text": "Thành kính phân ưu",
+        "flower_main": "Baby trắng"
+      }
+    },
+    {
+      "id": "PRD041",
+      "sku": "BLM-0041",
+      "name": "Misty Vòng hoa 41",
+      "slug": "misty-v-ng-hoa-41-041",
+      "product_type_id": "TYP06",
+      "category_id": "CAT004",
+      "short_description": "Misty Vòng hoa 41 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Misty Vòng hoa 41 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1090000,
+      "compare_at_price": 1220800,
+      "stock": 18,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1827,
+      "attributes": {
+        "diameter_cm": 50,
+        "frame_material": "Khung mây",
+        "ribbon_text": "Thành kính phân ưu",
+        "flower_main": "Lan hồ điệp"
+      }
+    },
+    {
+      "id": "PRD042",
+      "sku": "BLM-0042",
+      "name": "Aurora Vòng hoa 42",
+      "slug": "aurora-v-ng-hoa-42-042",
+      "product_type_id": "TYP06",
+      "category_id": "CAT004",
+      "short_description": "Aurora Vòng hoa 42 được thiết kế thủ công với thanh liễu, phù hợp để gửi trao yêu thương.",
+      "description": "Aurora Vòng hoa 42 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 340000,
+      "compare_at_price": 380800,
+      "stock": 19,
+      "status": "active",
+      "is_featured": false,
+      "is_new": true,
+      "weight_gram": 791,
+      "attributes": {
+        "diameter_cm": 60,
+        "frame_material": "Khung mây",
+        "ribbon_text": "Thành kính phân ưu",
+        "flower_main": "Thanh liễu"
+      }
+    },
+    {
+      "id": "PRD043",
+      "sku": "BLM-0043",
+      "name": "Blush Chậu lan 43",
+      "slug": "blush-ch-u-lan-43-043",
+      "product_type_id": "TYP07",
+      "category_id": "CAT008",
+      "short_description": "Blush Chậu lan 43 được thiết kế thủ công với tulip hà lan, phù hợp để gửi trao yêu thương.",
+      "description": "Blush Chậu lan 43 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 260000,
+      "compare_at_price": 291200,
+      "stock": 5,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1643,
+      "attributes": {
+        "orchid_variety": "Hồ điệp tím",
+        "stem_count": 20,
+        "pot_material": "Gốm",
+        "pot_color": "Trắng"
+      }
+    },
+    {
+      "id": "PRD044",
+      "sku": "BLM-0044",
+      "name": "Velvet Chậu lan 44",
+      "slug": "velvet-ch-u-lan-44-044",
+      "product_type_id": "TYP07",
+      "category_id": "CAT012",
+      "short_description": "Velvet Chậu lan 44 được thiết kế thủ công với hồng ecuador, phù hợp để gửi trao yêu thương.",
+      "description": "Velvet Chậu lan 44 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 950000,
+      "compare_at_price": 1064000,
+      "stock": 29,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 557,
+      "attributes": {
+        "orchid_variety": "Hồ điệp vàng",
+        "stem_count": 20,
+        "pot_material": "Gốm",
+        "pot_color": "Kem"
+      }
+    },
+    {
+      "id": "PRD045",
+      "sku": "BLM-0045",
+      "name": "Velvet Chậu lan 45",
+      "slug": "velvet-ch-u-lan-45-045",
+      "product_type_id": "TYP07",
+      "category_id": "CAT012",
+      "short_description": "Velvet Chậu lan 45 được thiết kế thủ công với đồng tiền, phù hợp để gửi trao yêu thương.",
+      "description": "Velvet Chậu lan 45 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1560000,
+      "compare_at_price": 1747200,
+      "stock": 20,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 505,
+      "attributes": {
+        "orchid_variety": "Hồ điệp tím",
+        "stem_count": 50,
+        "pot_material": "Gốm",
+        "pot_color": "Xanh ngọc"
+      }
+    },
+    {
+      "id": "PRD046",
+      "sku": "BLM-0046",
+      "name": "Harmony Chậu lan 46",
+      "slug": "harmony-ch-u-lan-46-046",
+      "product_type_id": "TYP07",
+      "category_id": "CAT008",
+      "short_description": "Harmony Chậu lan 46 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Harmony Chậu lan 46 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 840000,
+      "compare_at_price": 940800,
+      "stock": 21,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1498,
+      "attributes": {
+        "orchid_variety": "Hồ điệp vàng",
+        "stem_count": 5,
+        "pot_material": "Sứ",
+        "pot_color": "Kem"
+      }
+    },
+    {
+      "id": "PRD047",
+      "sku": "BLM-0047",
+      "name": "Amour Chậu lan 47",
+      "slug": "amour-ch-u-lan-47-047",
+      "product_type_id": "TYP07",
+      "category_id": "CAT012",
+      "short_description": "Amour Chậu lan 47 được thiết kế thủ công với cát tường, phù hợp để gửi trao yêu thương.",
+      "description": "Amour Chậu lan 47 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 970000,
+      "compare_at_price": 1086400,
+      "stock": 7,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 418,
+      "attributes": {
+        "orchid_variety": "Hồ điệp vàng",
+        "stem_count": 50,
+        "pot_material": "Sứ",
+        "pot_color": "Kem"
+      }
+    },
+    {
+      "id": "PRD048",
+      "sku": "BLM-0048",
+      "name": "Celeste Chậu lan 48",
+      "slug": "celeste-ch-u-lan-48-048",
+      "product_type_id": "TYP07",
+      "category_id": "CAT012",
+      "short_description": "Celeste Chậu lan 48 được thiết kế thủ công với baby trắng, phù hợp để gửi trao yêu thương.",
+      "description": "Celeste Chậu lan 48 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 910000,
+      "compare_at_price": 1019200,
+      "stock": 12,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 978,
+      "attributes": {
+        "orchid_variety": "Hồ điệp trắng",
+        "stem_count": 5,
+        "pot_material": "Gốm",
+        "pot_color": "Trắng"
+      }
+    },
+    {
+      "id": "PRD049",
+      "sku": "BLM-0049",
+      "name": "Aurora Chậu lan 49",
+      "slug": "aurora-ch-u-lan-49-049",
+      "product_type_id": "TYP07",
+      "category_id": "CAT008",
+      "short_description": "Aurora Chậu lan 49 được thiết kế thủ công với baby trắng, phù hợp để gửi trao yêu thương.",
+      "description": "Aurora Chậu lan 49 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 820000,
+      "compare_at_price": 918400,
+      "stock": 32,
+      "status": "active",
+      "is_featured": false,
+      "is_new": true,
+      "weight_gram": 2021,
+      "attributes": {
+        "orchid_variety": "Hồ điệp trắng",
+        "stem_count": 12,
+        "pot_material": "Gốm",
+        "pot_color": "Kem"
+      }
+    },
+    {
+      "id": "PRD050",
+      "sku": "BLM-0050",
+      "name": "Velvet Combo 50",
+      "slug": "velvet-combo-50-050",
+      "product_type_id": "TYP08",
+      "category_id": "CAT009",
+      "short_description": "Velvet Combo 50 được thiết kế thủ công với cát tường, phù hợp để gửi trao yêu thương.",
+      "description": "Velvet Combo 50 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 830000,
+      "compare_at_price": 929600,
+      "stock": 8,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 1515,
+      "attributes": {
+        "combo_theme": "Kỷ niệm",
+        "included_items": "Hoa tươi + thiệp + quà tặng",
+        "packaging": "Hộp quà Bloomora"
+      }
+    },
+    {
+      "id": "PRD051",
+      "sku": "BLM-0051",
+      "name": "Aurora Combo 51",
+      "slug": "aurora-combo-51-051",
+      "product_type_id": "TYP08",
+      "category_id": "CAT009",
+      "short_description": "Aurora Combo 51 được thiết kế thủ công với baby trắng, phù hợp để gửi trao yêu thương.",
+      "description": "Aurora Combo 51 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 930000,
+      "compare_at_price": 1041600,
+      "stock": 13,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1918,
+      "attributes": {
+        "combo_theme": "Kỷ niệm",
+        "included_items": "Hoa tươi + thiệp + quà tặng",
+        "packaging": "Hộp quà Bloomora"
+      }
+    },
+    {
+      "id": "PRD052",
+      "sku": "BLM-0052",
+      "name": "Serenity Combo 52",
+      "slug": "serenity-combo-52-052",
+      "product_type_id": "TYP08",
+      "category_id": "CAT009",
+      "short_description": "Serenity Combo 52 được thiết kế thủ công với đồng tiền, phù hợp để gửi trao yêu thương.",
+      "description": "Serenity Combo 52 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 800000,
+      "compare_at_price": 896000,
+      "stock": 27,
+      "status": "draft",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 839,
+      "attributes": {
+        "combo_theme": "Sinh nhật",
+        "included_items": "Hoa tươi + thiệp + quà tặng",
+        "packaging": "Hộp quà Bloomora"
+      }
+    },
+    {
+      "id": "PRD053",
+      "sku": "BLM-0053",
+      "name": "Pure Combo 53",
+      "slug": "pure-combo-53-053",
+      "product_type_id": "TYP08",
+      "category_id": "CAT009",
+      "short_description": "Pure Combo 53 được thiết kế thủ công với mẫu đơn, phù hợp để gửi trao yêu thương.",
+      "description": "Pure Combo 53 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 880000,
+      "compare_at_price": 985600,
+      "stock": 16,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 710,
+      "attributes": {
+        "combo_theme": "Cảm ơn",
+        "included_items": "Hoa tươi + thiệp + quà tặng",
+        "packaging": "Hộp quà Bloomora"
+      }
+    },
+    {
+      "id": "PRD054",
+      "sku": "BLM-0054",
+      "name": "Velvet Combo 54",
+      "slug": "velvet-combo-54-054",
+      "product_type_id": "TYP08",
+      "category_id": "CAT009",
+      "short_description": "Velvet Combo 54 được thiết kế thủ công với đồng tiền, phù hợp để gửi trao yêu thương.",
+      "description": "Velvet Combo 54 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1120000,
+      "compare_at_price": 1254400,
+      "stock": 20,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 2060,
+      "attributes": {
+        "combo_theme": "Cảm ơn",
+        "included_items": "Hoa tươi + thiệp + quà tặng",
+        "packaging": "Hộp quà Bloomora"
+      }
+    },
+    {
+      "id": "PRD055",
+      "sku": "BLM-0055",
+      "name": "Golden Combo 55",
+      "slug": "golden-combo-55-055",
+      "product_type_id": "TYP08",
+      "category_id": "CAT009",
+      "short_description": "Golden Combo 55 được thiết kế thủ công với baby trắng, phù hợp để gửi trao yêu thương.",
+      "description": "Golden Combo 55 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 250000,
+      "compare_at_price": 280000,
+      "stock": 27,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 881,
+      "attributes": {
+        "combo_theme": "Sinh nhật",
+        "included_items": "Hoa tươi + thiệp + quà tặng",
+        "packaging": "Hộp quà Bloomora"
+      }
+    },
+    {
+      "id": "PRD056",
+      "sku": "BLM-0056",
+      "name": "Bloom Combo 56",
+      "slug": "bloom-combo-56-056",
+      "product_type_id": "TYP08",
+      "category_id": "CAT009",
+      "short_description": "Bloom Combo 56 được thiết kế thủ công với cẩm tú cầu, phù hợp để gửi trao yêu thương.",
+      "description": "Bloom Combo 56 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1420000,
+      "compare_at_price": 1590400,
+      "stock": 7,
+      "status": "active",
+      "is_featured": false,
+      "is_new": true,
+      "weight_gram": 928,
+      "attributes": {
+        "combo_theme": "Sinh nhật",
+        "included_items": "Hoa tươi + thiệp + quà tặng",
+        "packaging": "Hộp quà Bloomora"
+      }
+    },
+    {
+      "id": "PRD057",
+      "sku": "BLM-0057",
+      "name": "Golden Hoa 57",
+      "slug": "golden-hoa-57-057",
+      "product_type_id": "TYP09",
+      "category_id": "CAT010",
+      "short_description": "Golden Hoa 57 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Golden Hoa 57 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1230000,
+      "compare_at_price": 1377600,
+      "stock": 26,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 326,
+      "attributes": {
+        "flower_variety": "Lan hồ điệp",
+        "stem_length_cm": 40,
+        "stem_count": 50
+      }
+    },
+    {
+      "id": "PRD058",
+      "sku": "BLM-0058",
+      "name": "Misty Hoa 58",
+      "slug": "misty-hoa-58-058",
+      "product_type_id": "TYP09",
+      "category_id": "CAT002",
+      "short_description": "Misty Hoa 58 được thiết kế thủ công với tulip hà lan, phù hợp để gửi trao yêu thương.",
+      "description": "Misty Hoa 58 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 630000,
+      "compare_at_price": 705600,
+      "stock": 17,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 841,
+      "attributes": {
+        "flower_variety": "Tulip Hà Lan",
+        "stem_length_cm": 50,
+        "stem_count": 20
+      }
+    },
+    {
+      "id": "PRD059",
+      "sku": "BLM-0059",
+      "name": "Pure Hoa 59",
+      "slug": "pure-hoa-59-059",
+      "product_type_id": "TYP09",
+      "category_id": "CAT002",
+      "short_description": "Pure Hoa 59 được thiết kế thủ công với thanh liễu, phù hợp để gửi trao yêu thương.",
+      "description": "Pure Hoa 59 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1300000,
+      "compare_at_price": 1456000,
+      "stock": 31,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 672,
+      "attributes": {
+        "flower_variety": "Thanh liễu",
+        "stem_length_cm": 50,
+        "stem_count": 25
+      }
+    },
+    {
+      "id": "PRD060",
+      "sku": "BLM-0060",
+      "name": "Celeste Hoa 60",
+      "slug": "celeste-hoa-60-060",
+      "product_type_id": "TYP09",
+      "category_id": "CAT010",
+      "short_description": "Celeste Hoa 60 được thiết kế thủ công với tulip hà lan, phù hợp để gửi trao yêu thương.",
+      "description": "Celeste Hoa 60 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1210000,
+      "compare_at_price": 1355200,
+      "stock": 34,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 1741,
+      "attributes": {
+        "flower_variety": "Tulip Hà Lan",
+        "stem_length_cm": 60,
+        "stem_count": 20
+      }
+    },
+    {
+      "id": "PRD061",
+      "sku": "BLM-0061",
+      "name": "Misty Hoa 61",
+      "slug": "misty-hoa-61-061",
+      "product_type_id": "TYP09",
+      "category_id": "CAT010",
+      "short_description": "Misty Hoa 61 được thiết kế thủ công với baby trắng, phù hợp để gửi trao yêu thương.",
+      "description": "Misty Hoa 61 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 500000,
+      "compare_at_price": 560000,
+      "stock": 18,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1114,
+      "attributes": {
+        "flower_variety": "Baby trắng",
+        "stem_length_cm": 60,
+        "stem_count": 5
+      }
+    },
+    {
+      "id": "PRD062",
+      "sku": "BLM-0062",
+      "name": "Harmony Hoa 62",
+      "slug": "harmony-hoa-62-062",
+      "product_type_id": "TYP09",
+      "category_id": "CAT010",
+      "short_description": "Harmony Hoa 62 được thiết kế thủ công với cát tường, phù hợp để gửi trao yêu thương.",
+      "description": "Harmony Hoa 62 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 640000,
+      "compare_at_price": 716800,
+      "stock": 14,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1118,
+      "attributes": {
+        "flower_variety": "Cát tường",
+        "stem_length_cm": 60,
+        "stem_count": 5
+      }
+    },
+    {
+      "id": "PRD063",
+      "sku": "BLM-0063",
+      "name": "Blush Hoa 63",
+      "slug": "blush-hoa-63-063",
+      "product_type_id": "TYP09",
+      "category_id": "CAT002",
+      "short_description": "Blush Hoa 63 được thiết kế thủ công với tulip hà lan, phù hợp để gửi trao yêu thương.",
+      "description": "Blush Hoa 63 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 520000,
+      "compare_at_price": 582400,
+      "stock": 12,
+      "status": "active",
+      "is_featured": false,
+      "is_new": true,
+      "weight_gram": 1718,
+      "attributes": {
+        "flower_variety": "Tulip Hà Lan",
+        "stem_length_cm": 50,
+        "stem_count": 9
+      }
+    },
+    {
+      "id": "PRD064",
+      "sku": "BLM-0064",
+      "name": "Serenity Gấu bông 64",
+      "slug": "serenity-g-u-b-ng-64-064",
+      "product_type_id": "TYP10",
+      "category_id": "CAT009",
+      "short_description": "Serenity Gấu bông 64 được thiết kế thủ công với hướng dương, phù hợp để gửi trao yêu thương.",
+      "description": "Serenity Gấu bông 64 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 460000,
+      "compare_at_price": 515200,
+      "stock": 32,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 870,
+      "attributes": {
+        "bear_height_cm": 25,
+        "bear_color": "Kem",
+        "material": "Vải nhung mềm"
+      }
+    },
+    {
+      "id": "PRD065",
+      "sku": "BLM-0065",
+      "name": "Misty Gấu bông 65",
+      "slug": "misty-g-u-b-ng-65-065",
+      "product_type_id": "TYP10",
+      "category_id": "CAT009",
+      "short_description": "Misty Gấu bông 65 được thiết kế thủ công với cúc tana, phù hợp để gửi trao yêu thương.",
+      "description": "Misty Gấu bông 65 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1130000,
+      "compare_at_price": 1265600,
+      "stock": 16,
+      "status": "draft",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 1696,
+      "attributes": {
+        "bear_height_cm": 35,
+        "bear_color": "Kem",
+        "material": "Vải nhung mềm"
+      }
+    },
+    {
+      "id": "PRD066",
+      "sku": "BLM-0066",
+      "name": "Dream Gấu bông 66",
+      "slug": "dream-g-u-b-ng-66-066",
+      "product_type_id": "TYP10",
+      "category_id": "CAT010",
+      "short_description": "Dream Gấu bông 66 được thiết kế thủ công với cát tường, phù hợp để gửi trao yêu thương.",
+      "description": "Dream Gấu bông 66 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 360000,
+      "compare_at_price": 403200,
+      "stock": 16,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 499,
+      "attributes": {
+        "bear_height_cm": 35,
+        "bear_color": "Kem",
+        "material": "Vải nhung mềm"
+      }
+    },
+    {
+      "id": "PRD067",
+      "sku": "BLM-0067",
+      "name": "Aurora Gấu bông 67",
+      "slug": "aurora-g-u-b-ng-67-067",
+      "product_type_id": "TYP10",
+      "category_id": "CAT009",
+      "short_description": "Aurora Gấu bông 67 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Aurora Gấu bông 67 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1220000,
+      "compare_at_price": 1366400,
+      "stock": 7,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 629,
+      "attributes": {
+        "bear_height_cm": 35,
+        "bear_color": "Hồng",
+        "material": "Vải nhung mềm"
+      }
+    },
+    {
+      "id": "PRD068",
+      "sku": "BLM-0068",
+      "name": "Pure Gấu bông 68",
+      "slug": "pure-g-u-b-ng-68-068",
+      "product_type_id": "TYP10",
+      "category_id": "CAT009",
+      "short_description": "Pure Gấu bông 68 được thiết kế thủ công với hồng pastel, phù hợp để gửi trao yêu thương.",
+      "description": "Pure Gấu bông 68 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 790000,
+      "compare_at_price": 884800,
+      "stock": 29,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 800,
+      "attributes": {
+        "bear_height_cm": 35,
+        "bear_color": "Kem",
+        "material": "Vải nhung mềm"
+      }
+    },
+    {
+      "id": "PRD069",
+      "sku": "BLM-0069",
+      "name": "Aurora Gấu bông 69",
+      "slug": "aurora-g-u-b-ng-69-069",
+      "product_type_id": "TYP10",
+      "category_id": "CAT010",
+      "short_description": "Aurora Gấu bông 69 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Aurora Gấu bông 69 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 670000,
+      "compare_at_price": 750400,
+      "stock": 6,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 852,
+      "attributes": {
+        "bear_height_cm": 25,
+        "bear_color": "Hồng",
+        "material": "Vải nhung mềm"
+      }
+    },
+    {
+      "id": "PRD070",
+      "sku": "BLM-0070",
+      "name": "Blush Gấu bông 70",
+      "slug": "blush-g-u-b-ng-70-070",
+      "product_type_id": "TYP10",
+      "category_id": "CAT009",
+      "short_description": "Blush Gấu bông 70 được thiết kế thủ công với cẩm tú cầu, phù hợp để gửi trao yêu thương.",
+      "description": "Blush Gấu bông 70 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 270000,
+      "compare_at_price": 302400,
+      "stock": 8,
+      "status": "active",
+      "is_featured": true,
+      "is_new": true,
+      "weight_gram": 945,
+      "attributes": {
+        "bear_height_cm": 25,
+        "bear_color": "Kem",
+        "material": "Vải nhung mềm"
+      }
+    },
+    {
+      "id": "PRD071",
+      "sku": "BLM-0071",
+      "name": "Grace Thiệp 71",
+      "slug": "grace-thi-p-71-071",
+      "product_type_id": "TYP11",
+      "category_id": "CAT010",
+      "short_description": "Grace Thiệp 71 được thiết kế thủ công với mẫu đơn, phù hợp để gửi trao yêu thương.",
+      "description": "Grace Thiệp 71 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1060000,
+      "compare_at_price": 1187200,
+      "stock": 22,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1134,
+      "attributes": {
+        "card_size": "A6",
+        "card_material": "Giấy mỹ thuật",
+        "personalization": true
+      }
+    },
+    {
+      "id": "PRD072",
+      "sku": "BLM-0072",
+      "name": "Eternal Thiệp 72",
+      "slug": "eternal-thi-p-72-072",
+      "product_type_id": "TYP11",
+      "category_id": "CAT009",
+      "short_description": "Eternal Thiệp 72 được thiết kế thủ công với đồng tiền, phù hợp để gửi trao yêu thương.",
+      "description": "Eternal Thiệp 72 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1050000,
+      "compare_at_price": 1176000,
+      "stock": 35,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 2091,
+      "attributes": {
+        "card_size": "A6",
+        "card_material": "Giấy mỹ thuật",
+        "personalization": true
+      }
+    },
+    {
+      "id": "PRD073",
+      "sku": "BLM-0073",
+      "name": "Velvet Thiệp 73",
+      "slug": "velvet-thi-p-73-073",
+      "product_type_id": "TYP11",
+      "category_id": "CAT009",
+      "short_description": "Velvet Thiệp 73 được thiết kế thủ công với mẫu đơn, phù hợp để gửi trao yêu thương.",
+      "description": "Velvet Thiệp 73 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 280000,
+      "compare_at_price": 313600,
+      "stock": 20,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1728,
+      "attributes": {
+        "card_size": "A6",
+        "card_material": "Giấy mỹ thuật",
+        "personalization": true
+      }
+    },
+    {
+      "id": "PRD074",
+      "sku": "BLM-0074",
+      "name": "Pure Thiệp 74",
+      "slug": "pure-thi-p-74-074",
+      "product_type_id": "TYP11",
+      "category_id": "CAT010",
+      "short_description": "Pure Thiệp 74 được thiết kế thủ công với thạch thảo, phù hợp để gửi trao yêu thương.",
+      "description": "Pure Thiệp 74 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 420000,
+      "compare_at_price": 470400,
+      "stock": 20,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 710,
+      "attributes": {
+        "card_size": "A6",
+        "card_material": "Giấy mỹ thuật",
+        "personalization": true
+      }
+    },
+    {
+      "id": "PRD075",
+      "sku": "BLM-0075",
+      "name": "Amour Thiệp 75",
+      "slug": "amour-thi-p-75-075",
+      "product_type_id": "TYP11",
+      "category_id": "CAT009",
+      "short_description": "Amour Thiệp 75 được thiết kế thủ công với lan hồ điệp, phù hợp để gửi trao yêu thương.",
+      "description": "Amour Thiệp 75 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 860000,
+      "compare_at_price": 963200,
+      "stock": 8,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 392,
+      "attributes": {
+        "card_size": "A6",
+        "card_material": "Giấy mỹ thuật",
+        "personalization": true
+      }
+    },
+    {
+      "id": "PRD076",
+      "sku": "BLM-0076",
+      "name": "Golden Thiệp 76",
+      "slug": "golden-thi-p-76-076",
+      "product_type_id": "TYP11",
+      "category_id": "CAT010",
+      "short_description": "Golden Thiệp 76 được thiết kế thủ công với thanh liễu, phù hợp để gửi trao yêu thương.",
+      "description": "Golden Thiệp 76 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 960000,
+      "compare_at_price": 1075200,
+      "stock": 11,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 1530,
+      "attributes": {
+        "card_size": "A6",
+        "card_material": "Giấy mỹ thuật",
+        "personalization": true
+      }
+    },
+    {
+      "id": "PRD077",
+      "sku": "BLM-0077",
+      "name": "Blush Thiệp 77",
+      "slug": "blush-thi-p-77-077",
+      "product_type_id": "TYP11",
+      "category_id": "CAT010",
+      "short_description": "Blush Thiệp 77 được thiết kế thủ công với đồng tiền, phù hợp để gửi trao yêu thương.",
+      "description": "Blush Thiệp 77 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1500000,
+      "compare_at_price": 1680000,
+      "stock": 30,
+      "status": "active",
+      "is_featured": false,
+      "is_new": true,
+      "weight_gram": 530,
+      "attributes": {
+        "card_size": "A6",
+        "card_material": "Giấy mỹ thuật",
+        "personalization": true
+      }
+    },
+    {
+      "id": "PRD078",
+      "sku": "BLM-0078",
+      "name": "Eternal Phụ kiện 78",
+      "slug": "eternal-ph-ki-n-78-078",
+      "product_type_id": "TYP12",
+      "category_id": "CAT010",
+      "short_description": "Eternal Phụ kiện 78 được thiết kế thủ công với hướng dương, phù hợp để gửi trao yêu thương.",
+      "description": "Eternal Phụ kiện 78 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1540000,
+      "compare_at_price": 1724800,
+      "stock": 16,
+      "status": "draft",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 793,
+      "attributes": {
+        "accessory_material": "Vải",
+        "accessory_color": "Hồng",
+        "accessory_usage": "Trang trí và gói quà"
+      }
+    },
+    {
+      "id": "PRD079",
+      "sku": "BLM-0079",
+      "name": "Pure Phụ kiện 79",
+      "slug": "pure-ph-ki-n-79-079",
+      "product_type_id": "TYP12",
+      "category_id": "CAT010",
+      "short_description": "Pure Phụ kiện 79 được thiết kế thủ công với tulip hà lan, phù hợp để gửi trao yêu thương.",
+      "description": "Pure Phụ kiện 79 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 1480000,
+      "compare_at_price": 1657600,
+      "stock": 26,
+      "status": "active",
+      "is_featured": false,
+      "is_new": false,
+      "weight_gram": 2075,
+      "attributes": {
+        "accessory_material": "Ruy băng",
+        "accessory_color": "Kem",
+        "accessory_usage": "Trang trí và gói quà"
+      }
+    },
+    {
+      "id": "PRD080",
+      "sku": "BLM-0080",
+      "name": "Bloom Phụ kiện 80",
+      "slug": "bloom-ph-ki-n-80-080",
+      "product_type_id": "TYP12",
+      "category_id": "CAT010",
+      "short_description": "Bloom Phụ kiện 80 được thiết kế thủ công với mẫu đơn, phù hợp để gửi trao yêu thương.",
+      "description": "Bloom Phụ kiện 80 là thiết kế hoa tươi của Bloomora. Thành phần và sắc độ có thể thay đổi nhẹ theo mùa nhưng luôn được kiểm tra trước khi giao.",
+      "price": 300000,
+      "compare_at_price": 336000,
+      "stock": 24,
+      "status": "active",
+      "is_featured": true,
+      "is_new": false,
+      "weight_gram": 1326,
+      "attributes": {
+        "accessory_material": "Vải",
+        "accessory_color": "Kem",
+        "accessory_usage": "Trang trí và gói quà"
+      }
+    }
+  ],
+  "customers": [
+    {
+      "id": "CUS001",
+      "full_name": "Khách hàng Demo 01",
+      "email": "demo.customer01@example.com",
+      "phone": "0902392125",
+      "status": "active",
+      "created_at": "2026-06-01 10:00:00"
+    },
+    {
+      "id": "CUS002",
+      "full_name": "Khách hàng Demo 02",
+      "email": "demo.customer02@example.com",
+      "phone": "0907560291",
+      "status": "active",
+      "created_at": "2026-04-03 10:00:00"
+    },
+    {
+      "id": "CUS003",
+      "full_name": "Khách hàng Demo 03",
+      "email": "demo.customer03@example.com",
+      "phone": "0902115024",
+      "status": "active",
+      "created_at": "2026-08-02 10:00:00"
+    },
+    {
+      "id": "CUS004",
+      "full_name": "Khách hàng Demo 04",
+      "email": "demo.customer04@example.com",
+      "phone": "0901767499",
+      "status": "active",
+      "created_at": "2026-02-05 10:00:00"
+    },
+    {
+      "id": "CUS005",
+      "full_name": "Khách hàng Demo 05",
+      "email": "demo.customer05@example.com",
+      "phone": "0904423969",
+      "status": "active",
+      "created_at": "2026-02-17 10:00:00"
+    },
+    {
+      "id": "CUS006",
+      "full_name": "Khách hàng Demo 06",
+      "email": "demo.customer06@example.com",
+      "phone": "0902674010",
+      "status": "active",
+      "created_at": "2026-10-02 10:00:00"
+    },
+    {
+      "id": "CUS007",
+      "full_name": "Khách hàng Demo 07",
+      "email": "demo.customer07@example.com",
+      "phone": "0907173195",
+      "status": "active",
+      "created_at": "2026-08-09 10:00:00"
+    },
+    {
+      "id": "CUS008",
+      "full_name": "Khách hàng Demo 08",
+      "email": "demo.customer08@example.com",
+      "phone": "0908062934",
+      "status": "active",
+      "created_at": "2026-06-06 10:00:00"
+    },
+    {
+      "id": "CUS009",
+      "full_name": "Khách hàng Demo 09",
+      "email": "demo.customer09@example.com",
+      "phone": "0905783512",
+      "status": "active",
+      "created_at": "2026-10-07 10:00:00"
+    },
+    {
+      "id": "CUS010",
+      "full_name": "Khách hàng Demo 10",
+      "email": "demo.customer10@example.com",
+      "phone": "0901840014",
+      "status": "active",
+      "created_at": "2026-01-19 10:00:00"
+    },
+    {
+      "id": "CUS011",
+      "full_name": "Khách hàng Demo 11",
+      "email": "demo.customer11@example.com",
+      "phone": "0905055323",
+      "status": "active",
+      "created_at": "2026-08-03 10:00:00"
+    },
+    {
+      "id": "CUS012",
+      "full_name": "Khách hàng Demo 12",
+      "email": "demo.customer12@example.com",
+      "phone": "0905929059",
+      "status": "active",
+      "created_at": "2026-10-03 10:00:00"
+    },
+    {
+      "id": "CUS013",
+      "full_name": "Khách hàng Demo 13",
+      "email": "demo.customer13@example.com",
+      "phone": "0904120073",
+      "status": "active",
+      "created_at": "2026-09-23 10:00:00"
+    },
+    {
+      "id": "CUS014",
+      "full_name": "Khách hàng Demo 14",
+      "email": "demo.customer14@example.com",
+      "phone": "0902498829",
+      "status": "active",
+      "created_at": "2026-01-13 10:00:00"
+    },
+    {
+      "id": "CUS015",
+      "full_name": "Khách hàng Demo 15",
+      "email": "demo.customer15@example.com",
+      "phone": "0906497443",
+      "status": "active",
+      "created_at": "2026-07-07 10:00:00"
+    },
+    {
+      "id": "CUS016",
+      "full_name": "Khách hàng Demo 16",
+      "email": "demo.customer16@example.com",
+      "phone": "0907345659",
+      "status": "active",
+      "created_at": "2026-10-19 10:00:00"
+    },
+    {
+      "id": "CUS017",
+      "full_name": "Khách hàng Demo 17",
+      "email": "demo.customer17@example.com",
+      "phone": "0905839078",
+      "status": "active",
+      "created_at": "2026-05-04 10:00:00"
+    },
+    {
+      "id": "CUS018",
+      "full_name": "Khách hàng Demo 18",
+      "email": "demo.customer18@example.com",
+      "phone": "0901237624",
+      "status": "active",
+      "created_at": "2026-02-08 10:00:00"
+    },
+    {
+      "id": "CUS019",
+      "full_name": "Khách hàng Demo 19",
+      "email": "demo.customer19@example.com",
+      "phone": "0906172885",
+      "status": "active",
+      "created_at": "2026-08-10 10:00:00"
+    },
+    {
+      "id": "CUS020",
+      "full_name": "Khách hàng Demo 20",
+      "email": "demo.customer20@example.com",
+      "phone": "0903113223",
+      "status": "active",
+      "created_at": "2026-06-19 10:00:00"
+    },
+    {
+      "id": "CUS021",
+      "full_name": "Khách hàng Demo 21",
+      "email": "demo.customer21@example.com",
+      "phone": "0909280495",
+      "status": "active",
+      "created_at": "2026-02-18 10:00:00"
+    },
+    {
+      "id": "CUS022",
+      "full_name": "Khách hàng Demo 22",
+      "email": "demo.customer22@example.com",
+      "phone": "0904300803",
+      "status": "active",
+      "created_at": "2026-05-07 10:00:00"
+    },
+    {
+      "id": "CUS023",
+      "full_name": "Khách hàng Demo 23",
+      "email": "demo.customer23@example.com",
+      "phone": "0907814160",
+      "status": "active",
+      "created_at": "2026-08-14 10:00:00"
+    },
+    {
+      "id": "CUS024",
+      "full_name": "Khách hàng Demo 24",
+      "email": "demo.customer24@example.com",
+      "phone": "0908322285",
+      "status": "active",
+      "created_at": "2026-05-08 10:00:00"
+    },
+    {
+      "id": "CUS025",
+      "full_name": "Khách hàng Demo 25",
+      "email": "demo.customer25@example.com",
+      "phone": "0901829759",
+      "status": "active",
+      "created_at": "2026-07-07 10:00:00"
+    },
+    {
+      "id": "CUS026",
+      "full_name": "Khách hàng Demo 26",
+      "email": "demo.customer26@example.com",
+      "phone": "0905533253",
+      "status": "active",
+      "created_at": "2026-09-05 10:00:00"
+    },
+    {
+      "id": "CUS027",
+      "full_name": "Khách hàng Demo 27",
+      "email": "demo.customer27@example.com",
+      "phone": "0904084541",
+      "status": "active",
+      "created_at": "2026-05-04 10:00:00"
+    },
+    {
+      "id": "CUS028",
+      "full_name": "Khách hàng Demo 28",
+      "email": "demo.customer28@example.com",
+      "phone": "0907362176",
+      "status": "active",
+      "created_at": "2026-03-02 10:00:00"
+    },
+    {
+      "id": "CUS029",
+      "full_name": "Khách hàng Demo 29",
+      "email": "demo.customer29@example.com",
+      "phone": "0906942779",
+      "status": "active",
+      "created_at": "2026-11-07 10:00:00"
+    },
+    {
+      "id": "CUS030",
+      "full_name": "Khách hàng Demo 30",
+      "email": "demo.customer30@example.com",
+      "phone": "0907125955",
+      "status": "active",
+      "created_at": "2026-08-06 10:00:00"
+    },
+    {
+      "id": "CUS031",
+      "full_name": "Khách hàng Demo 31",
+      "email": "demo.customer31@example.com",
+      "phone": "0907148968",
+      "status": "active",
+      "created_at": "2026-08-14 10:00:00"
+    },
+    {
+      "id": "CUS032",
+      "full_name": "Khách hàng Demo 32",
+      "email": "demo.customer32@example.com",
+      "phone": "0908941264",
+      "status": "active",
+      "created_at": "2026-05-20 10:00:00"
+    },
+    {
+      "id": "CUS033",
+      "full_name": "Khách hàng Demo 33",
+      "email": "demo.customer33@example.com",
+      "phone": "0904026755",
+      "status": "active",
+      "created_at": "2026-01-05 10:00:00"
+    },
+    {
+      "id": "CUS034",
+      "full_name": "Khách hàng Demo 34",
+      "email": "demo.customer34@example.com",
+      "phone": "0901263270",
+      "status": "active",
+      "created_at": "2026-05-01 10:00:00"
+    },
+    {
+      "id": "CUS035",
+      "full_name": "Khách hàng Demo 35",
+      "email": "demo.customer35@example.com",
+      "phone": "0901237114",
+      "status": "active",
+      "created_at": "2026-03-21 10:00:00"
+    },
+    {
+      "id": "CUS036",
+      "full_name": "Khách hàng Demo 36",
+      "email": "demo.customer36@example.com",
+      "phone": "0902206599",
+      "status": "active",
+      "created_at": "2026-01-25 10:00:00"
+    },
+    {
+      "id": "CUS037",
+      "full_name": "Khách hàng Demo 37",
+      "email": "demo.customer37@example.com",
+      "phone": "0904481462",
+      "status": "active",
+      "created_at": "2026-11-18 10:00:00"
+    },
+    {
+      "id": "CUS038",
+      "full_name": "Khách hàng Demo 38",
+      "email": "demo.customer38@example.com",
+      "phone": "0901743233",
+      "status": "active",
+      "created_at": "2026-01-14 10:00:00"
+    },
+    {
+      "id": "CUS039",
+      "full_name": "Khách hàng Demo 39",
+      "email": "demo.customer39@example.com",
+      "phone": "0905895968",
+      "status": "active",
+      "created_at": "2026-03-24 10:00:00"
+    },
+    {
+      "id": "CUS040",
+      "full_name": "Khách hàng Demo 40",
+      "email": "demo.customer40@example.com",
+      "phone": "0904895505",
+      "status": "active",
+      "created_at": "2026-03-07 10:00:00"
+    }
+  ],
+  "customer_addresses": [
+    {
+      "id": "ADR001",
+      "customer_id": "CUS001",
+      "recipient_name": "Khách hàng Demo 01",
+      "phone": "0902392125",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "1 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR002",
+      "customer_id": "CUS002",
+      "recipient_name": "Khách hàng Demo 02",
+      "phone": "0907560291",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "2 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR003",
+      "customer_id": "CUS003",
+      "recipient_name": "Khách hàng Demo 03",
+      "phone": "0902115024",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "3 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR004",
+      "customer_id": "CUS004",
+      "recipient_name": "Khách hàng Demo 04",
+      "phone": "0901767499",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "4 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR005",
+      "customer_id": "CUS005",
+      "recipient_name": "Khách hàng Demo 05",
+      "phone": "0904423969",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "5 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR006",
+      "customer_id": "CUS006",
+      "recipient_name": "Khách hàng Demo 06",
+      "phone": "0902674010",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "6 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR007",
+      "customer_id": "CUS007",
+      "recipient_name": "Khách hàng Demo 07",
+      "phone": "0907173195",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "7 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR008",
+      "customer_id": "CUS008",
+      "recipient_name": "Khách hàng Demo 08",
+      "phone": "0908062934",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "8 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR009",
+      "customer_id": "CUS009",
+      "recipient_name": "Khách hàng Demo 09",
+      "phone": "0905783512",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "9 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR010",
+      "customer_id": "CUS010",
+      "recipient_name": "Khách hàng Demo 10",
+      "phone": "0901840014",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "10 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR011",
+      "customer_id": "CUS011",
+      "recipient_name": "Khách hàng Demo 11",
+      "phone": "0905055323",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "11 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR012",
+      "customer_id": "CUS012",
+      "recipient_name": "Khách hàng Demo 12",
+      "phone": "0905929059",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "12 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR013",
+      "customer_id": "CUS013",
+      "recipient_name": "Khách hàng Demo 13",
+      "phone": "0904120073",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "13 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR014",
+      "customer_id": "CUS014",
+      "recipient_name": "Khách hàng Demo 14",
+      "phone": "0902498829",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "14 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR015",
+      "customer_id": "CUS015",
+      "recipient_name": "Khách hàng Demo 15",
+      "phone": "0906497443",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "15 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR016",
+      "customer_id": "CUS016",
+      "recipient_name": "Khách hàng Demo 16",
+      "phone": "0907345659",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "16 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR017",
+      "customer_id": "CUS017",
+      "recipient_name": "Khách hàng Demo 17",
+      "phone": "0905839078",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "17 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR018",
+      "customer_id": "CUS018",
+      "recipient_name": "Khách hàng Demo 18",
+      "phone": "0901237624",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "18 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR019",
+      "customer_id": "CUS019",
+      "recipient_name": "Khách hàng Demo 19",
+      "phone": "0906172885",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "19 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR020",
+      "customer_id": "CUS020",
+      "recipient_name": "Khách hàng Demo 20",
+      "phone": "0903113223",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "20 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR021",
+      "customer_id": "CUS021",
+      "recipient_name": "Khách hàng Demo 21",
+      "phone": "0909280495",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "21 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR022",
+      "customer_id": "CUS022",
+      "recipient_name": "Khách hàng Demo 22",
+      "phone": "0904300803",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "22 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR023",
+      "customer_id": "CUS023",
+      "recipient_name": "Khách hàng Demo 23",
+      "phone": "0907814160",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "23 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR024",
+      "customer_id": "CUS024",
+      "recipient_name": "Khách hàng Demo 24",
+      "phone": "0908322285",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "24 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR025",
+      "customer_id": "CUS025",
+      "recipient_name": "Khách hàng Demo 25",
+      "phone": "0901829759",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "25 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR026",
+      "customer_id": "CUS026",
+      "recipient_name": "Khách hàng Demo 26",
+      "phone": "0905533253",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "26 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR027",
+      "customer_id": "CUS027",
+      "recipient_name": "Khách hàng Demo 27",
+      "phone": "0904084541",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "27 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR028",
+      "customer_id": "CUS028",
+      "recipient_name": "Khách hàng Demo 28",
+      "phone": "0907362176",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "28 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR029",
+      "customer_id": "CUS029",
+      "recipient_name": "Khách hàng Demo 29",
+      "phone": "0906942779",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "29 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR030",
+      "customer_id": "CUS030",
+      "recipient_name": "Khách hàng Demo 30",
+      "phone": "0907125955",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "30 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR031",
+      "customer_id": "CUS031",
+      "recipient_name": "Khách hàng Demo 31",
+      "phone": "0907148968",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "31 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR032",
+      "customer_id": "CUS032",
+      "recipient_name": "Khách hàng Demo 32",
+      "phone": "0908941264",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "32 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR033",
+      "customer_id": "CUS033",
+      "recipient_name": "Khách hàng Demo 33",
+      "phone": "0904026755",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "33 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR034",
+      "customer_id": "CUS034",
+      "recipient_name": "Khách hàng Demo 34",
+      "phone": "0901263270",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "34 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR035",
+      "customer_id": "CUS035",
+      "recipient_name": "Khách hàng Demo 35",
+      "phone": "0901237114",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "35 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR036",
+      "customer_id": "CUS036",
+      "recipient_name": "Khách hàng Demo 36",
+      "phone": "0902206599",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "36 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR037",
+      "customer_id": "CUS037",
+      "recipient_name": "Khách hàng Demo 37",
+      "phone": "0904481462",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "37 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR038",
+      "customer_id": "CUS038",
+      "recipient_name": "Khách hàng Demo 38",
+      "phone": "0901743233",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "38 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR039",
+      "customer_id": "CUS039",
+      "recipient_name": "Khách hàng Demo 39",
+      "phone": "0905895968",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "39 Đường Demo",
+      "is_default": true
+    },
+    {
+      "id": "ADR040",
+      "customer_id": "CUS040",
+      "recipient_name": "Khách hàng Demo 40",
+      "phone": "0904895505",
+      "province": "Đắk Lắk",
+      "district": "Buôn Ma Thuột",
+      "ward": "Thắng Lợi",
+      "address_line": "40 Đường Demo",
+      "is_default": true
+    }
+  ],
+  "staff": [
+    {
+      "id": "STF001",
+      "full_name": "Admin Demo",
+      "email": "admin.demo@example.com",
+      "role": "admin"
+    },
+    {
+      "id": "STF002",
+      "full_name": "Nhân viên Demo",
+      "email": "staff.demo@example.com",
+      "role": "staff"
+    }
+  ],
+  "promotions": [
+    {
+      "id": "PRO001",
+      "code": "BLOOM01",
+      "name": "Ưu đãi Bloomora 01",
+      "discount_type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "max_discount_amount": 150000,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "active"
+    },
+    {
+      "id": "PRO002",
+      "code": "BLOOM02",
+      "name": "Ưu đãi Bloomora 02",
+      "discount_type": "fixed",
+      "discount_value": 50000,
+      "min_order_amount": 300000,
+      "max_discount_amount": null,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "active"
+    },
+    {
+      "id": "PRO003",
+      "code": "BLOOM03",
+      "name": "Ưu đãi Bloomora 03",
+      "discount_type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "max_discount_amount": 150000,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "active"
+    },
+    {
+      "id": "PRO004",
+      "code": "BLOOM04",
+      "name": "Ưu đãi Bloomora 04",
+      "discount_type": "fixed",
+      "discount_value": 50000,
+      "min_order_amount": 300000,
+      "max_discount_amount": null,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "active"
+    },
+    {
+      "id": "PRO005",
+      "code": "BLOOM05",
+      "name": "Ưu đãi Bloomora 05",
+      "discount_type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "max_discount_amount": 150000,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "active"
+    },
+    {
+      "id": "PRO006",
+      "code": "BLOOM06",
+      "name": "Ưu đãi Bloomora 06",
+      "discount_type": "fixed",
+      "discount_value": 50000,
+      "min_order_amount": 300000,
+      "max_discount_amount": null,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "active"
+    },
+    {
+      "id": "PRO007",
+      "code": "BLOOM07",
+      "name": "Ưu đãi Bloomora 07",
+      "discount_type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "max_discount_amount": 150000,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "active"
+    },
+    {
+      "id": "PRO008",
+      "code": "BLOOM08",
+      "name": "Ưu đãi Bloomora 08",
+      "discount_type": "fixed",
+      "discount_value": 50000,
+      "min_order_amount": 300000,
+      "max_discount_amount": null,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "active"
+    },
+    {
+      "id": "PRO009",
+      "code": "BLOOM09",
+      "name": "Ưu đãi Bloomora 09",
+      "discount_type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "max_discount_amount": 150000,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "scheduled"
+    },
+    {
+      "id": "PRO010",
+      "code": "BLOOM10",
+      "name": "Ưu đãi Bloomora 10",
+      "discount_type": "fixed",
+      "discount_value": 50000,
+      "min_order_amount": 300000,
+      "max_discount_amount": null,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "scheduled"
+    },
+    {
+      "id": "PRO011",
+      "code": "BLOOM11",
+      "name": "Ưu đãi Bloomora 11",
+      "discount_type": "percent",
+      "discount_value": 10,
+      "min_order_amount": 300000,
+      "max_discount_amount": 150000,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "scheduled"
+    },
+    {
+      "id": "PRO012",
+      "code": "BLOOM12",
+      "name": "Ưu đãi Bloomora 12",
+      "discount_type": "fixed",
+      "discount_value": 50000,
+      "min_order_amount": 300000,
+      "max_discount_amount": null,
+      "usage_limit": 100,
+      "per_user_limit": 1,
+      "starts_at": "2026-11-01 00:00:00",
+      "ends_at": "2027-01-31 23:59:59",
+      "status": "scheduled"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD0001",
+      "order_code": "BLM202600001",
+      "customer_id": "CUS001",
+      "recipient_name": "Khách hàng Demo 01",
+      "recipient_phone": "0902392125",
+      "delivery_address": "1 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 820000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 850000,
+      "order_status": "shipping",
+      "payment_status": "paid",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-16 20:00:00"
+    },
+    {
+      "id": "ORD0002",
+      "order_code": "BLM202600002",
+      "customer_id": "CUS002",
+      "recipient_name": "Khách hàng Demo 02",
+      "recipient_phone": "0907560291",
+      "delivery_address": "2 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1500000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1530000,
+      "order_status": "shipping",
+      "payment_status": "paid",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-23 15:00:00"
+    },
+    {
+      "id": "ORD0003",
+      "order_code": "BLM202600003",
+      "customer_id": "CUS003",
+      "recipient_name": "Khách hàng Demo 03",
+      "recipient_phone": "0902115024",
+      "delivery_address": "3 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 540000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 570000,
+      "order_status": "preparing",
+      "payment_status": "unpaid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-26 11:00:00"
+    },
+    {
+      "id": "ORD0004",
+      "order_code": "BLM202600004",
+      "customer_id": "CUS004",
+      "recipient_name": "Khách hàng Demo 04",
+      "recipient_phone": "0901767499",
+      "delivery_address": "4 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1380000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1410000,
+      "order_status": "received",
+      "payment_status": "unpaid",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-08 10:00:00"
+    },
+    {
+      "id": "ORD0005",
+      "order_code": "BLM202600005",
+      "customer_id": "CUS005",
+      "recipient_name": "Khách hàng Demo 05",
+      "recipient_phone": "0904423969",
+      "delivery_address": "5 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 900000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 930000,
+      "order_status": "shipping",
+      "payment_status": "paid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-06 12:00:00"
+    },
+    {
+      "id": "ORD0006",
+      "order_code": "BLM202600006",
+      "customer_id": "CUS006",
+      "recipient_name": "Khách hàng Demo 06",
+      "recipient_phone": "0902674010",
+      "delivery_address": "6 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1030000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1060000,
+      "order_status": "received",
+      "payment_status": "unpaid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-01 13:00:00"
+    },
+    {
+      "id": "ORD0007",
+      "order_code": "BLM202600007",
+      "customer_id": "CUS007",
+      "recipient_name": "Khách hàng Demo 07",
+      "recipient_phone": "0907173195",
+      "delivery_address": "7 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1920000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1950000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-04 18:00:00"
+    },
+    {
+      "id": "ORD0008",
+      "order_code": "BLM202600008",
+      "customer_id": "CUS008",
+      "recipient_name": "Khách hàng Demo 08",
+      "recipient_phone": "0908062934",
+      "delivery_address": "8 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 250000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 280000,
+      "order_status": "shipping",
+      "payment_status": "paid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-03 10:00:00"
+    },
+    {
+      "id": "ORD0009",
+      "order_code": "BLM202600009",
+      "customer_id": "CUS009",
+      "recipient_name": "Khách hàng Demo 09",
+      "recipient_phone": "0905783512",
+      "delivery_address": "9 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 260000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 290000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "momo",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-16 20:00:00"
+    },
+    {
+      "id": "ORD0010",
+      "order_code": "BLM202600010",
+      "customer_id": "CUS010",
+      "recipient_name": "Khách hàng Demo 10",
+      "recipient_phone": "0901840014",
+      "delivery_address": "10 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 2700000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 2730000,
+      "order_status": "cancelled",
+      "payment_status": "failed",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-25 10:00:00"
+    },
+    {
+      "id": "ORD0011",
+      "order_code": "BLM202600011",
+      "customer_id": "CUS011",
+      "recipient_name": "Khách hàng Demo 11",
+      "recipient_phone": "0905055323",
+      "delivery_address": "11 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 790000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 820000,
+      "order_status": "cancelled",
+      "payment_status": "failed",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-11 16:00:00"
+    },
+    {
+      "id": "ORD0012",
+      "order_code": "BLM202600012",
+      "customer_id": "CUS012",
+      "recipient_name": "Khách hàng Demo 12",
+      "recipient_phone": "0905929059",
+      "delivery_address": "12 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 2220000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 2250000,
+      "order_status": "cancelled",
+      "payment_status": "failed",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-28 10:00:00"
+    },
+    {
+      "id": "ORD0013",
+      "order_code": "BLM202600013",
+      "customer_id": "CUS013",
+      "recipient_name": "Khách hàng Demo 13",
+      "recipient_phone": "0904120073",
+      "delivery_address": "13 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1060000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1090000,
+      "order_status": "cancelled",
+      "payment_status": "failed",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-16 16:00:00"
+    },
+    {
+      "id": "ORD0014",
+      "order_code": "BLM202600014",
+      "customer_id": "CUS014",
+      "recipient_name": "Khách hàng Demo 14",
+      "recipient_phone": "0902498829",
+      "delivery_address": "14 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1110000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1140000,
+      "order_status": "shipping",
+      "payment_status": "paid",
+      "payment_method": "momo",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-11 19:00:00"
+    },
+    {
+      "id": "ORD0015",
+      "order_code": "BLM202600015",
+      "customer_id": "CUS015",
+      "recipient_name": "Khách hàng Demo 15",
+      "recipient_phone": "0906497443",
+      "delivery_address": "15 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 2400000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 2430000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-28 15:00:00"
+    },
+    {
+      "id": "ORD0016",
+      "order_code": "BLM202600016",
+      "customer_id": "CUS016",
+      "recipient_name": "Khách hàng Demo 16",
+      "recipient_phone": "0907345659",
+      "delivery_address": "16 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 3060000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 3090000,
+      "order_status": "preparing",
+      "payment_status": "unpaid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-02 17:00:00"
+    },
+    {
+      "id": "ORD0017",
+      "order_code": "BLM202600017",
+      "customer_id": "CUS017",
+      "recipient_name": "Khách hàng Demo 17",
+      "recipient_phone": "0905839078",
+      "delivery_address": "17 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 910000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 940000,
+      "order_status": "cancelled",
+      "payment_status": "failed",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-15 14:00:00"
+    },
+    {
+      "id": "ORD0018",
+      "order_code": "BLM202600018",
+      "customer_id": "CUS018",
+      "recipient_name": "Khách hàng Demo 18",
+      "recipient_phone": "0901237624",
+      "delivery_address": "18 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 250000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 280000,
+      "order_status": "preparing",
+      "payment_status": "unpaid",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-21 14:00:00"
+    },
+    {
+      "id": "ORD0019",
+      "order_code": "BLM202600019",
+      "customer_id": "CUS019",
+      "recipient_name": "Khách hàng Demo 19",
+      "recipient_phone": "0906172885",
+      "delivery_address": "19 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1280000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1310000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "momo",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-13 16:00:00"
+    },
+    {
+      "id": "ORD0020",
+      "order_code": "BLM202600020",
+      "customer_id": "CUS020",
+      "recipient_name": "Khách hàng Demo 20",
+      "recipient_phone": "0903113223",
+      "delivery_address": "20 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 290000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 320000,
+      "order_status": "received",
+      "payment_status": "unpaid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-11 11:00:00"
+    },
+    {
+      "id": "ORD0021",
+      "order_code": "BLM202600021",
+      "customer_id": "CUS021",
+      "recipient_name": "Khách hàng Demo 21",
+      "recipient_phone": "0909280495",
+      "delivery_address": "21 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1350000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1380000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "momo",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-03 19:00:00"
+    },
+    {
+      "id": "ORD0022",
+      "order_code": "BLM202600022",
+      "customer_id": "CUS022",
+      "recipient_name": "Khách hàng Demo 22",
+      "recipient_phone": "0904300803",
+      "delivery_address": "22 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 600000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 630000,
+      "order_status": "completed",
+      "payment_status": "paid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-21 16:00:00"
+    },
+    {
+      "id": "ORD0023",
+      "order_code": "BLM202600023",
+      "customer_id": "CUS023",
+      "recipient_name": "Khách hàng Demo 23",
+      "recipient_phone": "0907814160",
+      "delivery_address": "23 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 180000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 210000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-04 09:00:00"
+    },
+    {
+      "id": "ORD0024",
+      "order_code": "BLM202600024",
+      "customer_id": "CUS024",
+      "recipient_name": "Khách hàng Demo 24",
+      "recipient_phone": "0908322285",
+      "delivery_address": "24 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1240000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1270000,
+      "order_status": "cancelled",
+      "payment_status": "failed",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-28 19:00:00"
+    },
+    {
+      "id": "ORD0025",
+      "order_code": "BLM202600025",
+      "customer_id": "CUS025",
+      "recipient_name": "Khách hàng Demo 25",
+      "recipient_phone": "0901829759",
+      "delivery_address": "25 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1300000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1330000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "momo",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-22 16:00:00"
+    },
+    {
+      "id": "ORD0026",
+      "order_code": "BLM202600026",
+      "customer_id": "CUS026",
+      "recipient_name": "Khách hàng Demo 26",
+      "recipient_phone": "0905533253",
+      "delivery_address": "26 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 2140000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 2170000,
+      "order_status": "cancelled",
+      "payment_status": "failed",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-14 12:00:00"
+    },
+    {
+      "id": "ORD0027",
+      "order_code": "BLM202600027",
+      "customer_id": "CUS027",
+      "recipient_name": "Khách hàng Demo 27",
+      "recipient_phone": "0904084541",
+      "delivery_address": "27 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 260000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 290000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "momo",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-04 12:00:00"
+    },
+    {
+      "id": "ORD0028",
+      "order_code": "BLM202600028",
+      "customer_id": "CUS028",
+      "recipient_name": "Khách hàng Demo 28",
+      "recipient_phone": "0907362176",
+      "delivery_address": "28 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 930000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 960000,
+      "order_status": "completed",
+      "payment_status": "paid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-11 19:00:00"
+    },
+    {
+      "id": "ORD0029",
+      "order_code": "BLM202600029",
+      "customer_id": "CUS029",
+      "recipient_name": "Khách hàng Demo 29",
+      "recipient_phone": "0906942779",
+      "delivery_address": "29 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 670000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 700000,
+      "order_status": "received",
+      "payment_status": "unpaid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-16 15:00:00"
+    },
+    {
+      "id": "ORD0030",
+      "order_code": "BLM202600030",
+      "customer_id": "CUS030",
+      "recipient_name": "Khách hàng Demo 30",
+      "recipient_phone": "0907125955",
+      "delivery_address": "30 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1110000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1140000,
+      "order_status": "shipping",
+      "payment_status": "paid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-25 12:00:00"
+    },
+    {
+      "id": "ORD0031",
+      "order_code": "BLM202600031",
+      "customer_id": "CUS031",
+      "recipient_name": "Khách hàng Demo 31",
+      "recipient_phone": "0907148968",
+      "delivery_address": "31 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1120000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1150000,
+      "order_status": "cancelled",
+      "payment_status": "failed",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-17 11:00:00"
+    },
+    {
+      "id": "ORD0032",
+      "order_code": "BLM202600032",
+      "customer_id": "CUS032",
+      "recipient_name": "Khách hàng Demo 32",
+      "recipient_phone": "0908941264",
+      "delivery_address": "32 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 680000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 710000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "momo",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-28 12:00:00"
+    },
+    {
+      "id": "ORD0033",
+      "order_code": "BLM202600033",
+      "customer_id": "CUS033",
+      "recipient_name": "Khách hàng Demo 33",
+      "recipient_phone": "0904026755",
+      "delivery_address": "33 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 240000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 270000,
+      "order_status": "preparing",
+      "payment_status": "unpaid",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-01 13:00:00"
+    },
+    {
+      "id": "ORD0034",
+      "order_code": "BLM202600034",
+      "customer_id": "CUS034",
+      "recipient_name": "Khách hàng Demo 34",
+      "recipient_phone": "0901263270",
+      "delivery_address": "34 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 250000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 280000,
+      "order_status": "completed",
+      "payment_status": "paid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-12 18:00:00"
+    },
+    {
+      "id": "ORD0035",
+      "order_code": "BLM202600035",
+      "customer_id": "CUS035",
+      "recipient_name": "Khách hàng Demo 35",
+      "recipient_phone": "0901237114",
+      "delivery_address": "35 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 680000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 710000,
+      "order_status": "shipping",
+      "payment_status": "paid",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-11 17:00:00"
+    },
+    {
+      "id": "ORD0036",
+      "order_code": "BLM202600036",
+      "customer_id": "CUS036",
+      "recipient_name": "Khách hàng Demo 36",
+      "recipient_phone": "0902206599",
+      "delivery_address": "36 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 180000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 210000,
+      "order_status": "received",
+      "payment_status": "unpaid",
+      "payment_method": "momo",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-10 17:00:00"
+    },
+    {
+      "id": "ORD0037",
+      "order_code": "BLM202600037",
+      "customer_id": "CUS037",
+      "recipient_name": "Khách hàng Demo 37",
+      "recipient_phone": "0904481462",
+      "delivery_address": "37 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 2960000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 2990000,
+      "order_status": "completed",
+      "payment_status": "paid",
+      "payment_method": "momo",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-23 14:00:00"
+    },
+    {
+      "id": "ORD0038",
+      "order_code": "BLM202600038",
+      "customer_id": "CUS038",
+      "recipient_name": "Khách hàng Demo 38",
+      "recipient_phone": "0901743233",
+      "delivery_address": "38 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 900000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 930000,
+      "order_status": "shipping",
+      "payment_status": "paid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-19 17:00:00"
+    },
+    {
+      "id": "ORD0039",
+      "order_code": "BLM202600039",
+      "customer_id": "CUS039",
+      "recipient_name": "Khách hàng Demo 39",
+      "recipient_phone": "0905895968",
+      "delivery_address": "39 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 1350000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 1380000,
+      "order_status": "confirmed",
+      "payment_status": "unpaid",
+      "payment_method": "vietqr",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-13 14:00:00"
+    },
+    {
+      "id": "ORD0040",
+      "order_code": "BLM202600040",
+      "customer_id": "CUS040",
+      "recipient_name": "Khách hàng Demo 40",
+      "recipient_phone": "0904895505",
+      "delivery_address": "40 Đường Demo, Buôn Ma Thuột, Đắk Lắk",
+      "subtotal": 2720000,
+      "discount_amount": 0,
+      "shipping_fee": 30000,
+      "total_amount": 2750000,
+      "order_status": "preparing",
+      "payment_status": "unpaid",
+      "payment_method": "cod",
+      "customer_note": "Dữ liệu đơn hàng demo",
+      "created_at": "2026-11-12 17:00:00"
+    }
+  ],
+  "order_items": [
+    {
+      "id": "OIT0001",
+      "order_id": "ORD0001",
+      "product_id": "PRD049",
+      "variant_id": null,
+      "product_name_snapshot": "Aurora Chậu lan 49",
+      "sku_snapshot": "BLM-0049",
+      "unit_price": 820000,
+      "quantity": 1,
+      "line_total": 820000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0002",
+      "order_id": "ORD0002",
+      "product_id": "PRD077",
+      "variant_id": null,
+      "product_name_snapshot": "Blush Thiệp 77",
+      "sku_snapshot": "BLM-0077",
+      "unit_price": 1500000,
+      "quantity": 1,
+      "line_total": 1500000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0003",
+      "order_id": "ORD0003",
+      "product_id": "PRD070",
+      "variant_id": null,
+      "product_name_snapshot": "Blush Gấu bông 70",
+      "sku_snapshot": "BLM-0070",
+      "unit_price": 270000,
+      "quantity": 2,
+      "line_total": 540000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0004",
+      "order_id": "ORD0004",
+      "product_id": "PRD028",
+      "variant_id": null,
+      "product_name_snapshot": "Velvet Bình hoa 28",
+      "sku_snapshot": "BLM-0028",
+      "unit_price": 1380000,
+      "quantity": 1,
+      "line_total": 1380000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0005",
+      "order_id": "ORD0005",
+      "product_id": "PRD031",
+      "variant_id": null,
+      "product_name_snapshot": "Golden Kệ hoa 31",
+      "sku_snapshot": "BLM-0031",
+      "unit_price": 900000,
+      "quantity": 1,
+      "line_total": 900000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0006",
+      "order_id": "ORD0006",
+      "product_id": "PRD040",
+      "variant_id": null,
+      "product_name_snapshot": "Serenity Vòng hoa 40",
+      "sku_snapshot": "BLM-0040",
+      "unit_price": 1030000,
+      "quantity": 1,
+      "line_total": 1030000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0007",
+      "order_id": "ORD0007",
+      "product_id": "PRD076",
+      "variant_id": null,
+      "product_name_snapshot": "Golden Thiệp 76",
+      "sku_snapshot": "BLM-0076",
+      "unit_price": 960000,
+      "quantity": 2,
+      "line_total": 1920000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0008",
+      "order_id": "ORD0008",
+      "product_id": "PRD055",
+      "variant_id": null,
+      "product_name_snapshot": "Golden Combo 55",
+      "sku_snapshot": "BLM-0055",
+      "unit_price": 250000,
+      "quantity": 1,
+      "line_total": 250000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0009",
+      "order_id": "ORD0009",
+      "product_id": "PRD043",
+      "variant_id": null,
+      "product_name_snapshot": "Blush Chậu lan 43",
+      "sku_snapshot": "BLM-0043",
+      "unit_price": 260000,
+      "quantity": 1,
+      "line_total": 260000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0010",
+      "order_id": "ORD0010",
+      "product_id": "PRD030",
+      "variant_id": null,
+      "product_name_snapshot": "Eternal Kệ hoa 30",
+      "sku_snapshot": "BLM-0030",
+      "unit_price": 1350000,
+      "quantity": 2,
+      "line_total": 2700000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0011",
+      "order_id": "ORD0011",
+      "product_id": "PRD068",
+      "variant_id": null,
+      "product_name_snapshot": "Pure Gấu bông 68",
+      "sku_snapshot": "BLM-0068",
+      "unit_price": 790000,
+      "quantity": 1,
+      "line_total": 790000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0012",
+      "order_id": "ORD0012",
+      "product_id": "PRD010",
+      "variant_id": null,
+      "product_name_snapshot": "Lovely Giỏ hoa 10",
+      "sku_snapshot": "BLM-0010",
+      "unit_price": 1110000,
+      "quantity": 2,
+      "line_total": 2220000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0013",
+      "order_id": "ORD0013",
+      "product_id": "PRD071",
+      "variant_id": null,
+      "product_name_snapshot": "Grace Thiệp 71",
+      "sku_snapshot": "BLM-0071",
+      "unit_price": 1060000,
+      "quantity": 1,
+      "line_total": 1060000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0014",
+      "order_id": "ORD0014",
+      "product_id": "PRD010",
+      "variant_id": null,
+      "product_name_snapshot": "Lovely Giỏ hoa 10",
+      "sku_snapshot": "BLM-0010",
+      "unit_price": 1110000,
+      "quantity": 1,
+      "line_total": 1110000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0015",
+      "order_id": "ORD0015",
+      "product_id": "PRD008",
+      "variant_id": null,
+      "product_name_snapshot": "Eternal Giỏ hoa 08",
+      "sku_snapshot": "BLM-0008",
+      "unit_price": 1200000,
+      "quantity": 2,
+      "line_total": 2400000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0016",
+      "order_id": "ORD0016",
+      "product_id": "PRD032",
+      "variant_id": null,
+      "product_name_snapshot": "Harmony Kệ hoa 32",
+      "sku_snapshot": "BLM-0032",
+      "unit_price": 1530000,
+      "quantity": 2,
+      "line_total": 3060000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0017",
+      "order_id": "ORD0017",
+      "product_id": "PRD048",
+      "variant_id": null,
+      "product_name_snapshot": "Celeste Chậu lan 48",
+      "sku_snapshot": "BLM-0048",
+      "unit_price": 910000,
+      "quantity": 1,
+      "line_total": 910000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0018",
+      "order_id": "ORD0018",
+      "product_id": "PRD055",
+      "variant_id": null,
+      "product_name_snapshot": "Golden Combo 55",
+      "sku_snapshot": "BLM-0055",
+      "unit_price": 250000,
+      "quantity": 1,
+      "line_total": 250000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0019",
+      "order_id": "ORD0019",
+      "product_id": "PRD018",
+      "variant_id": null,
+      "product_name_snapshot": "Amour Hộp hoa 18",
+      "sku_snapshot": "BLM-0018",
+      "unit_price": 1280000,
+      "quantity": 1,
+      "line_total": 1280000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0020",
+      "order_id": "ORD0020",
+      "product_id": "PRD033",
+      "variant_id": null,
+      "product_name_snapshot": "Serenity Kệ hoa 33",
+      "sku_snapshot": "BLM-0033",
+      "unit_price": 290000,
+      "quantity": 1,
+      "line_total": 290000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0021",
+      "order_id": "ORD0021",
+      "product_id": "PRD030",
+      "variant_id": null,
+      "product_name_snapshot": "Eternal Kệ hoa 30",
+      "sku_snapshot": "BLM-0030",
+      "unit_price": 1350000,
+      "quantity": 1,
+      "line_total": 1350000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0022",
+      "order_id": "ORD0022",
+      "product_id": "PRD022",
+      "variant_id": null,
+      "product_name_snapshot": "Whisper Bình hoa 22",
+      "sku_snapshot": "BLM-0022",
+      "unit_price": 600000,
+      "quantity": 1,
+      "line_total": 600000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0023",
+      "order_id": "ORD0023",
+      "product_id": "PRD002",
+      "variant_id": null,
+      "product_name_snapshot": "Whisper Bó hoa 02",
+      "sku_snapshot": "BLM-0002",
+      "unit_price": 180000,
+      "quantity": 1,
+      "line_total": 180000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0024",
+      "order_id": "ORD0024",
+      "product_id": "PRD019",
+      "variant_id": null,
+      "product_name_snapshot": "Amour Hộp hoa 19",
+      "sku_snapshot": "BLM-0019",
+      "unit_price": 1240000,
+      "quantity": 1,
+      "line_total": 1240000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0025",
+      "order_id": "ORD0025",
+      "product_id": "PRD059",
+      "variant_id": null,
+      "product_name_snapshot": "Pure Hoa 59",
+      "sku_snapshot": "BLM-0059",
+      "unit_price": 1300000,
+      "quantity": 1,
+      "line_total": 1300000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0026",
+      "order_id": "ORD0026",
+      "product_id": "PRD015",
+      "variant_id": null,
+      "product_name_snapshot": "Velvet Hộp hoa 15",
+      "sku_snapshot": "BLM-0015",
+      "unit_price": 1070000,
+      "quantity": 2,
+      "line_total": 2140000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0027",
+      "order_id": "ORD0027",
+      "product_id": "PRD043",
+      "variant_id": null,
+      "product_name_snapshot": "Blush Chậu lan 43",
+      "sku_snapshot": "BLM-0043",
+      "unit_price": 260000,
+      "quantity": 1,
+      "line_total": 260000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0028",
+      "order_id": "ORD0028",
+      "product_id": "PRD051",
+      "variant_id": null,
+      "product_name_snapshot": "Aurora Combo 51",
+      "sku_snapshot": "BLM-0051",
+      "unit_price": 930000,
+      "quantity": 1,
+      "line_total": 930000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0029",
+      "order_id": "ORD0029",
+      "product_id": "PRD069",
+      "variant_id": null,
+      "product_name_snapshot": "Aurora Gấu bông 69",
+      "sku_snapshot": "BLM-0069",
+      "unit_price": 670000,
+      "quantity": 1,
+      "line_total": 670000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0030",
+      "order_id": "ORD0030",
+      "product_id": "PRD023",
+      "variant_id": null,
+      "product_name_snapshot": "Pure Bình hoa 23",
+      "sku_snapshot": "BLM-0023",
+      "unit_price": 1110000,
+      "quantity": 1,
+      "line_total": 1110000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0031",
+      "order_id": "ORD0031",
+      "product_id": "PRD054",
+      "variant_id": null,
+      "product_name_snapshot": "Velvet Combo 54",
+      "sku_snapshot": "BLM-0054",
+      "unit_price": 1120000,
+      "quantity": 1,
+      "line_total": 1120000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0032",
+      "order_id": "ORD0032",
+      "product_id": "PRD009",
+      "variant_id": null,
+      "product_name_snapshot": "Celeste Giỏ hoa 09",
+      "sku_snapshot": "BLM-0009",
+      "unit_price": 680000,
+      "quantity": 1,
+      "line_total": 680000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0033",
+      "order_id": "ORD0033",
+      "product_id": "PRD035",
+      "variant_id": null,
+      "product_name_snapshot": "Bloom Kệ hoa 35",
+      "sku_snapshot": "BLM-0035",
+      "unit_price": 240000,
+      "quantity": 1,
+      "line_total": 240000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0034",
+      "order_id": "ORD0034",
+      "product_id": "PRD055",
+      "variant_id": null,
+      "product_name_snapshot": "Golden Combo 55",
+      "sku_snapshot": "BLM-0055",
+      "unit_price": 250000,
+      "quantity": 1,
+      "line_total": 250000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0035",
+      "order_id": "ORD0035",
+      "product_id": "PRD009",
+      "variant_id": null,
+      "product_name_snapshot": "Celeste Giỏ hoa 09",
+      "sku_snapshot": "BLM-0009",
+      "unit_price": 680000,
+      "quantity": 1,
+      "line_total": 680000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0036",
+      "order_id": "ORD0036",
+      "product_id": "PRD002",
+      "variant_id": null,
+      "product_name_snapshot": "Whisper Bó hoa 02",
+      "sku_snapshot": "BLM-0002",
+      "unit_price": 180000,
+      "quantity": 1,
+      "line_total": 180000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0037",
+      "order_id": "ORD0037",
+      "product_id": "PRD026",
+      "variant_id": null,
+      "product_name_snapshot": "Golden Bình hoa 26",
+      "sku_snapshot": "BLM-0026",
+      "unit_price": 1480000,
+      "quantity": 2,
+      "line_total": 2960000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0038",
+      "order_id": "ORD0038",
+      "product_id": "PRD031",
+      "variant_id": null,
+      "product_name_snapshot": "Golden Kệ hoa 31",
+      "sku_snapshot": "BLM-0031",
+      "unit_price": 900000,
+      "quantity": 1,
+      "line_total": 900000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0039",
+      "order_id": "ORD0039",
+      "product_id": "PRD030",
+      "variant_id": null,
+      "product_name_snapshot": "Eternal Kệ hoa 30",
+      "sku_snapshot": "BLM-0030",
+      "unit_price": 1350000,
+      "quantity": 1,
+      "line_total": 1350000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    },
+    {
+      "id": "OIT0040",
+      "order_id": "ORD0040",
+      "product_id": "PRD029",
+      "variant_id": null,
+      "product_name_snapshot": "Celeste Kệ hoa 29",
+      "sku_snapshot": "BLM-0029",
+      "unit_price": 1360000,
+      "quantity": 2,
+      "line_total": 2720000,
+      "customization_json": {
+        "card_message": "Chúc bạn luôn vui vẻ!",
+        "ribbon_text": null
+      }
+    }
+  ],
+  "payments": [
+    {
+      "id": "PAY0001",
+      "order_id": "ORD0001",
+      "method": "vietqr",
+      "amount": 850000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00001"
+    },
+    {
+      "id": "PAY0002",
+      "order_id": "ORD0002",
+      "method": "vietqr",
+      "amount": 1530000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00002"
+    },
+    {
+      "id": "PAY0003",
+      "order_id": "ORD0003",
+      "method": "cod",
+      "amount": 570000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00003"
+    },
+    {
+      "id": "PAY0004",
+      "order_id": "ORD0004",
+      "method": "vietqr",
+      "amount": 1410000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00004"
+    },
+    {
+      "id": "PAY0005",
+      "order_id": "ORD0005",
+      "method": "cod",
+      "amount": 930000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00005"
+    },
+    {
+      "id": "PAY0006",
+      "order_id": "ORD0006",
+      "method": "cod",
+      "amount": 1060000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00006"
+    },
+    {
+      "id": "PAY0007",
+      "order_id": "ORD0007",
+      "method": "vietqr",
+      "amount": 1950000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00007"
+    },
+    {
+      "id": "PAY0008",
+      "order_id": "ORD0008",
+      "method": "cod",
+      "amount": 280000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00008"
+    },
+    {
+      "id": "PAY0009",
+      "order_id": "ORD0009",
+      "method": "momo",
+      "amount": 290000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00009"
+    },
+    {
+      "id": "PAY0010",
+      "order_id": "ORD0010",
+      "method": "cod",
+      "amount": 2730000,
+      "status": "failed",
+      "transaction_ref": "DEMO-TXN-00010"
+    },
+    {
+      "id": "PAY0011",
+      "order_id": "ORD0011",
+      "method": "cod",
+      "amount": 820000,
+      "status": "failed",
+      "transaction_ref": "DEMO-TXN-00011"
+    },
+    {
+      "id": "PAY0012",
+      "order_id": "ORD0012",
+      "method": "cod",
+      "amount": 2250000,
+      "status": "failed",
+      "transaction_ref": "DEMO-TXN-00012"
+    },
+    {
+      "id": "PAY0013",
+      "order_id": "ORD0013",
+      "method": "cod",
+      "amount": 1090000,
+      "status": "failed",
+      "transaction_ref": "DEMO-TXN-00013"
+    },
+    {
+      "id": "PAY0014",
+      "order_id": "ORD0014",
+      "method": "momo",
+      "amount": 1140000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00014"
+    },
+    {
+      "id": "PAY0015",
+      "order_id": "ORD0015",
+      "method": "cod",
+      "amount": 2430000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00015"
+    },
+    {
+      "id": "PAY0016",
+      "order_id": "ORD0016",
+      "method": "cod",
+      "amount": 3090000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00016"
+    },
+    {
+      "id": "PAY0017",
+      "order_id": "ORD0017",
+      "method": "cod",
+      "amount": 940000,
+      "status": "failed",
+      "transaction_ref": "DEMO-TXN-00017"
+    },
+    {
+      "id": "PAY0018",
+      "order_id": "ORD0018",
+      "method": "vietqr",
+      "amount": 280000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00018"
+    },
+    {
+      "id": "PAY0019",
+      "order_id": "ORD0019",
+      "method": "momo",
+      "amount": 1310000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00019"
+    },
+    {
+      "id": "PAY0020",
+      "order_id": "ORD0020",
+      "method": "cod",
+      "amount": 320000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00020"
+    },
+    {
+      "id": "PAY0021",
+      "order_id": "ORD0021",
+      "method": "momo",
+      "amount": 1380000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00021"
+    },
+    {
+      "id": "PAY0022",
+      "order_id": "ORD0022",
+      "method": "cod",
+      "amount": 630000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00022"
+    },
+    {
+      "id": "PAY0023",
+      "order_id": "ORD0023",
+      "method": "vietqr",
+      "amount": 210000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00023"
+    },
+    {
+      "id": "PAY0024",
+      "order_id": "ORD0024",
+      "method": "vietqr",
+      "amount": 1270000,
+      "status": "failed",
+      "transaction_ref": "DEMO-TXN-00024"
+    },
+    {
+      "id": "PAY0025",
+      "order_id": "ORD0025",
+      "method": "momo",
+      "amount": 1330000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00025"
+    },
+    {
+      "id": "PAY0026",
+      "order_id": "ORD0026",
+      "method": "vietqr",
+      "amount": 2170000,
+      "status": "failed",
+      "transaction_ref": "DEMO-TXN-00026"
+    },
+    {
+      "id": "PAY0027",
+      "order_id": "ORD0027",
+      "method": "momo",
+      "amount": 290000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00027"
+    },
+    {
+      "id": "PAY0028",
+      "order_id": "ORD0028",
+      "method": "cod",
+      "amount": 960000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00028"
+    },
+    {
+      "id": "PAY0029",
+      "order_id": "ORD0029",
+      "method": "cod",
+      "amount": 700000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00029"
+    },
+    {
+      "id": "PAY0030",
+      "order_id": "ORD0030",
+      "method": "cod",
+      "amount": 1140000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00030"
+    },
+    {
+      "id": "PAY0031",
+      "order_id": "ORD0031",
+      "method": "cod",
+      "amount": 1150000,
+      "status": "failed",
+      "transaction_ref": "DEMO-TXN-00031"
+    },
+    {
+      "id": "PAY0032",
+      "order_id": "ORD0032",
+      "method": "momo",
+      "amount": 710000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00032"
+    },
+    {
+      "id": "PAY0033",
+      "order_id": "ORD0033",
+      "method": "vietqr",
+      "amount": 270000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00033"
+    },
+    {
+      "id": "PAY0034",
+      "order_id": "ORD0034",
+      "method": "cod",
+      "amount": 280000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00034"
+    },
+    {
+      "id": "PAY0035",
+      "order_id": "ORD0035",
+      "method": "vietqr",
+      "amount": 710000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00035"
+    },
+    {
+      "id": "PAY0036",
+      "order_id": "ORD0036",
+      "method": "momo",
+      "amount": 210000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00036"
+    },
+    {
+      "id": "PAY0037",
+      "order_id": "ORD0037",
+      "method": "momo",
+      "amount": 2990000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00037"
+    },
+    {
+      "id": "PAY0038",
+      "order_id": "ORD0038",
+      "method": "cod",
+      "amount": 930000,
+      "status": "paid",
+      "transaction_ref": "DEMO-TXN-00038"
+    },
+    {
+      "id": "PAY0039",
+      "order_id": "ORD0039",
+      "method": "vietqr",
+      "amount": 1380000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00039"
+    },
+    {
+      "id": "PAY0040",
+      "order_id": "ORD0040",
+      "method": "cod",
+      "amount": 2750000,
+      "status": "unpaid",
+      "transaction_ref": "DEMO-TXN-00040"
+    }
+  ],
+  "order_status_history": [
+    {
+      "id": "HIS0001",
+      "order_id": "ORD0001",
+      "status": "shipping",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-16 20:00:00"
+    },
+    {
+      "id": "HIS0002",
+      "order_id": "ORD0002",
+      "status": "shipping",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-23 15:00:00"
+    },
+    {
+      "id": "HIS0003",
+      "order_id": "ORD0003",
+      "status": "preparing",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-26 11:00:00"
+    },
+    {
+      "id": "HIS0004",
+      "order_id": "ORD0004",
+      "status": "received",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-08 10:00:00"
+    },
+    {
+      "id": "HIS0005",
+      "order_id": "ORD0005",
+      "status": "shipping",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-06 12:00:00"
+    },
+    {
+      "id": "HIS0006",
+      "order_id": "ORD0006",
+      "status": "received",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-01 13:00:00"
+    },
+    {
+      "id": "HIS0007",
+      "order_id": "ORD0007",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-04 18:00:00"
+    },
+    {
+      "id": "HIS0008",
+      "order_id": "ORD0008",
+      "status": "shipping",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-03 10:00:00"
+    },
+    {
+      "id": "HIS0009",
+      "order_id": "ORD0009",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-16 20:00:00"
+    },
+    {
+      "id": "HIS0010",
+      "order_id": "ORD0010",
+      "status": "cancelled",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-25 10:00:00"
+    },
+    {
+      "id": "HIS0011",
+      "order_id": "ORD0011",
+      "status": "cancelled",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-11 16:00:00"
+    },
+    {
+      "id": "HIS0012",
+      "order_id": "ORD0012",
+      "status": "cancelled",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-28 10:00:00"
+    },
+    {
+      "id": "HIS0013",
+      "order_id": "ORD0013",
+      "status": "cancelled",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-16 16:00:00"
+    },
+    {
+      "id": "HIS0014",
+      "order_id": "ORD0014",
+      "status": "shipping",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-11 19:00:00"
+    },
+    {
+      "id": "HIS0015",
+      "order_id": "ORD0015",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-28 15:00:00"
+    },
+    {
+      "id": "HIS0016",
+      "order_id": "ORD0016",
+      "status": "preparing",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-02 17:00:00"
+    },
+    {
+      "id": "HIS0017",
+      "order_id": "ORD0017",
+      "status": "cancelled",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-15 14:00:00"
+    },
+    {
+      "id": "HIS0018",
+      "order_id": "ORD0018",
+      "status": "preparing",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-21 14:00:00"
+    },
+    {
+      "id": "HIS0019",
+      "order_id": "ORD0019",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-13 16:00:00"
+    },
+    {
+      "id": "HIS0020",
+      "order_id": "ORD0020",
+      "status": "received",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-11 11:00:00"
+    },
+    {
+      "id": "HIS0021",
+      "order_id": "ORD0021",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-03 19:00:00"
+    },
+    {
+      "id": "HIS0022",
+      "order_id": "ORD0022",
+      "status": "completed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-21 16:00:00"
+    },
+    {
+      "id": "HIS0023",
+      "order_id": "ORD0023",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-04 09:00:00"
+    },
+    {
+      "id": "HIS0024",
+      "order_id": "ORD0024",
+      "status": "cancelled",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-28 19:00:00"
+    },
+    {
+      "id": "HIS0025",
+      "order_id": "ORD0025",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-22 16:00:00"
+    },
+    {
+      "id": "HIS0026",
+      "order_id": "ORD0026",
+      "status": "cancelled",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-14 12:00:00"
+    },
+    {
+      "id": "HIS0027",
+      "order_id": "ORD0027",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-04 12:00:00"
+    },
+    {
+      "id": "HIS0028",
+      "order_id": "ORD0028",
+      "status": "completed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-11 19:00:00"
+    },
+    {
+      "id": "HIS0029",
+      "order_id": "ORD0029",
+      "status": "received",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-16 15:00:00"
+    },
+    {
+      "id": "HIS0030",
+      "order_id": "ORD0030",
+      "status": "shipping",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-25 12:00:00"
+    },
+    {
+      "id": "HIS0031",
+      "order_id": "ORD0031",
+      "status": "cancelled",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-17 11:00:00"
+    },
+    {
+      "id": "HIS0032",
+      "order_id": "ORD0032",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-28 12:00:00"
+    },
+    {
+      "id": "HIS0033",
+      "order_id": "ORD0033",
+      "status": "preparing",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-01 13:00:00"
+    },
+    {
+      "id": "HIS0034",
+      "order_id": "ORD0034",
+      "status": "completed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-12 18:00:00"
+    },
+    {
+      "id": "HIS0035",
+      "order_id": "ORD0035",
+      "status": "shipping",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-11 17:00:00"
+    },
+    {
+      "id": "HIS0036",
+      "order_id": "ORD0036",
+      "status": "received",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-10 17:00:00"
+    },
+    {
+      "id": "HIS0037",
+      "order_id": "ORD0037",
+      "status": "completed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-23 14:00:00"
+    },
+    {
+      "id": "HIS0038",
+      "order_id": "ORD0038",
+      "status": "shipping",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-19 17:00:00"
+    },
+    {
+      "id": "HIS0039",
+      "order_id": "ORD0039",
+      "status": "confirmed",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-13 14:00:00"
+    },
+    {
+      "id": "HIS0040",
+      "order_id": "ORD0040",
+      "status": "preparing",
+      "note": "Lịch sử trạng thái demo",
+      "created_at": "2026-11-12 17:00:00"
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "DLV0001",
+      "order_id": "ORD0001",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000001",
+      "status": "shipping"
+    },
+    {
+      "id": "DLV0002",
+      "order_id": "ORD0002",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000002",
+      "status": "shipping"
+    },
+    {
+      "id": "DLV0003",
+      "order_id": "ORD0003",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000003",
+      "status": "preparing"
+    },
+    {
+      "id": "DLV0004",
+      "order_id": "ORD0004",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000004",
+      "status": "received"
+    },
+    {
+      "id": "DLV0005",
+      "order_id": "ORD0005",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000005",
+      "status": "shipping"
+    },
+    {
+      "id": "DLV0006",
+      "order_id": "ORD0006",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000006",
+      "status": "received"
+    },
+    {
+      "id": "DLV0007",
+      "order_id": "ORD0007",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000007",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0008",
+      "order_id": "ORD0008",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000008",
+      "status": "shipping"
+    },
+    {
+      "id": "DLV0009",
+      "order_id": "ORD0009",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000009",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0010",
+      "order_id": "ORD0010",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000010",
+      "status": "cancelled"
+    },
+    {
+      "id": "DLV0011",
+      "order_id": "ORD0011",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000011",
+      "status": "cancelled"
+    },
+    {
+      "id": "DLV0012",
+      "order_id": "ORD0012",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000012",
+      "status": "cancelled"
+    },
+    {
+      "id": "DLV0013",
+      "order_id": "ORD0013",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000013",
+      "status": "cancelled"
+    },
+    {
+      "id": "DLV0014",
+      "order_id": "ORD0014",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000014",
+      "status": "shipping"
+    },
+    {
+      "id": "DLV0015",
+      "order_id": "ORD0015",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000015",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0016",
+      "order_id": "ORD0016",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000016",
+      "status": "preparing"
+    },
+    {
+      "id": "DLV0017",
+      "order_id": "ORD0017",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000017",
+      "status": "cancelled"
+    },
+    {
+      "id": "DLV0018",
+      "order_id": "ORD0018",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000018",
+      "status": "preparing"
+    },
+    {
+      "id": "DLV0019",
+      "order_id": "ORD0019",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000019",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0020",
+      "order_id": "ORD0020",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000020",
+      "status": "received"
+    },
+    {
+      "id": "DLV0021",
+      "order_id": "ORD0021",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000021",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0022",
+      "order_id": "ORD0022",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000022",
+      "status": "delivered"
+    },
+    {
+      "id": "DLV0023",
+      "order_id": "ORD0023",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000023",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0024",
+      "order_id": "ORD0024",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000024",
+      "status": "cancelled"
+    },
+    {
+      "id": "DLV0025",
+      "order_id": "ORD0025",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000025",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0026",
+      "order_id": "ORD0026",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000026",
+      "status": "cancelled"
+    },
+    {
+      "id": "DLV0027",
+      "order_id": "ORD0027",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000027",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0028",
+      "order_id": "ORD0028",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000028",
+      "status": "delivered"
+    },
+    {
+      "id": "DLV0029",
+      "order_id": "ORD0029",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000029",
+      "status": "received"
+    },
+    {
+      "id": "DLV0030",
+      "order_id": "ORD0030",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000030",
+      "status": "shipping"
+    },
+    {
+      "id": "DLV0031",
+      "order_id": "ORD0031",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000031",
+      "status": "cancelled"
+    },
+    {
+      "id": "DLV0032",
+      "order_id": "ORD0032",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000032",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0033",
+      "order_id": "ORD0033",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000033",
+      "status": "preparing"
+    },
+    {
+      "id": "DLV0034",
+      "order_id": "ORD0034",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000034",
+      "status": "delivered"
+    },
+    {
+      "id": "DLV0035",
+      "order_id": "ORD0035",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000035",
+      "status": "shipping"
+    },
+    {
+      "id": "DLV0036",
+      "order_id": "ORD0036",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000036",
+      "status": "received"
+    },
+    {
+      "id": "DLV0037",
+      "order_id": "ORD0037",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000037",
+      "status": "delivered"
+    },
+    {
+      "id": "DLV0038",
+      "order_id": "ORD0038",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000038",
+      "status": "shipping"
+    },
+    {
+      "id": "DLV0039",
+      "order_id": "ORD0039",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000039",
+      "status": "confirmed"
+    },
+    {
+      "id": "DLV0040",
+      "order_id": "ORD0040",
+      "carrier": "Bloomora Demo Delivery",
+      "tracking_code": "DEMO000040",
+      "status": "preparing"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "REV0001",
+      "product_id": "PRD001",
+      "customer_id": "CUS001",
+      "order_id": "ORD0001",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-25 12:00:00"
+    },
+    {
+      "id": "REV0002",
+      "product_id": "PRD002",
+      "customer_id": "CUS002",
+      "order_id": "ORD0002",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-01 12:00:00"
+    },
+    {
+      "id": "REV0003",
+      "product_id": "PRD003",
+      "customer_id": "CUS003",
+      "order_id": "ORD0003",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-20 12:00:00"
+    },
+    {
+      "id": "REV0004",
+      "product_id": "PRD004",
+      "customer_id": "CUS004",
+      "order_id": "ORD0004",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-09 12:00:00"
+    },
+    {
+      "id": "REV0005",
+      "product_id": "PRD005",
+      "customer_id": "CUS005",
+      "order_id": "ORD0005",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-21 12:00:00"
+    },
+    {
+      "id": "REV0006",
+      "product_id": "PRD006",
+      "customer_id": "CUS006",
+      "order_id": "ORD0006",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-13 12:00:00"
+    },
+    {
+      "id": "REV0007",
+      "product_id": "PRD007",
+      "customer_id": "CUS007",
+      "order_id": "ORD0007",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-05 12:00:00"
+    },
+    {
+      "id": "REV0008",
+      "product_id": "PRD008",
+      "customer_id": "CUS008",
+      "order_id": "ORD0008",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-02 12:00:00"
+    },
+    {
+      "id": "REV0009",
+      "product_id": "PRD009",
+      "customer_id": "CUS009",
+      "order_id": "ORD0009",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-21 12:00:00"
+    },
+    {
+      "id": "REV0010",
+      "product_id": "PRD010",
+      "customer_id": "CUS010",
+      "order_id": "ORD0010",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-15 12:00:00"
+    },
+    {
+      "id": "REV0011",
+      "product_id": "PRD011",
+      "customer_id": "CUS011",
+      "order_id": "ORD0011",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-24 12:00:00"
+    },
+    {
+      "id": "REV0012",
+      "product_id": "PRD012",
+      "customer_id": "CUS012",
+      "order_id": "ORD0012",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-21 12:00:00"
+    },
+    {
+      "id": "REV0013",
+      "product_id": "PRD013",
+      "customer_id": "CUS013",
+      "order_id": "ORD0013",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-19 12:00:00"
+    },
+    {
+      "id": "REV0014",
+      "product_id": "PRD014",
+      "customer_id": "CUS014",
+      "order_id": "ORD0014",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-14 12:00:00"
+    },
+    {
+      "id": "REV0015",
+      "product_id": "PRD015",
+      "customer_id": "CUS015",
+      "order_id": "ORD0015",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-09 12:00:00"
+    },
+    {
+      "id": "REV0016",
+      "product_id": "PRD016",
+      "customer_id": "CUS016",
+      "order_id": "ORD0016",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-01 12:00:00"
+    },
+    {
+      "id": "REV0017",
+      "product_id": "PRD017",
+      "customer_id": "CUS017",
+      "order_id": "ORD0017",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-10 12:00:00"
+    },
+    {
+      "id": "REV0018",
+      "product_id": "PRD018",
+      "customer_id": "CUS018",
+      "order_id": "ORD0018",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-17 12:00:00"
+    },
+    {
+      "id": "REV0019",
+      "product_id": "PRD019",
+      "customer_id": "CUS019",
+      "order_id": "ORD0019",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-13 12:00:00"
+    },
+    {
+      "id": "REV0020",
+      "product_id": "PRD020",
+      "customer_id": "CUS020",
+      "order_id": "ORD0020",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-15 12:00:00"
+    },
+    {
+      "id": "REV0021",
+      "product_id": "PRD021",
+      "customer_id": "CUS021",
+      "order_id": "ORD0021",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-17 12:00:00"
+    },
+    {
+      "id": "REV0022",
+      "product_id": "PRD022",
+      "customer_id": "CUS022",
+      "order_id": "ORD0022",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-28 12:00:00"
+    },
+    {
+      "id": "REV0023",
+      "product_id": "PRD023",
+      "customer_id": "CUS023",
+      "order_id": "ORD0023",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-07 12:00:00"
+    },
+    {
+      "id": "REV0024",
+      "product_id": "PRD024",
+      "customer_id": "CUS024",
+      "order_id": "ORD0024",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-25 12:00:00"
+    },
+    {
+      "id": "REV0025",
+      "product_id": "PRD025",
+      "customer_id": "CUS025",
+      "order_id": "ORD0025",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-15 12:00:00"
+    },
+    {
+      "id": "REV0026",
+      "product_id": "PRD026",
+      "customer_id": "CUS026",
+      "order_id": "ORD0026",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-01 12:00:00"
+    },
+    {
+      "id": "REV0027",
+      "product_id": "PRD027",
+      "customer_id": "CUS027",
+      "order_id": "ORD0027",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-23 12:00:00"
+    },
+    {
+      "id": "REV0028",
+      "product_id": "PRD028",
+      "customer_id": "CUS028",
+      "order_id": "ORD0028",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-15 12:00:00"
+    },
+    {
+      "id": "REV0029",
+      "product_id": "PRD029",
+      "customer_id": "CUS029",
+      "order_id": "ORD0029",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-05 12:00:00"
+    },
+    {
+      "id": "REV0030",
+      "product_id": "PRD030",
+      "customer_id": "CUS030",
+      "order_id": "ORD0030",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-12 12:00:00"
+    },
+    {
+      "id": "REV0031",
+      "product_id": "PRD031",
+      "customer_id": "CUS031",
+      "order_id": "ORD0031",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-28 12:00:00"
+    },
+    {
+      "id": "REV0032",
+      "product_id": "PRD032",
+      "customer_id": "CUS032",
+      "order_id": "ORD0032",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-19 12:00:00"
+    },
+    {
+      "id": "REV0033",
+      "product_id": "PRD033",
+      "customer_id": "CUS033",
+      "order_id": "ORD0033",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-17 12:00:00"
+    },
+    {
+      "id": "REV0034",
+      "product_id": "PRD034",
+      "customer_id": "CUS034",
+      "order_id": "ORD0034",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-16 12:00:00"
+    },
+    {
+      "id": "REV0035",
+      "product_id": "PRD035",
+      "customer_id": "CUS035",
+      "order_id": "ORD0035",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-20 12:00:00"
+    },
+    {
+      "id": "REV0036",
+      "product_id": "PRD036",
+      "customer_id": "CUS036",
+      "order_id": "ORD0036",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-10 12:00:00"
+    },
+    {
+      "id": "REV0037",
+      "product_id": "PRD037",
+      "customer_id": "CUS037",
+      "order_id": "ORD0037",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-23 12:00:00"
+    },
+    {
+      "id": "REV0038",
+      "product_id": "PRD038",
+      "customer_id": "CUS038",
+      "order_id": "ORD0038",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-24 12:00:00"
+    },
+    {
+      "id": "REV0039",
+      "product_id": "PRD039",
+      "customer_id": "CUS039",
+      "order_id": "ORD0039",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-23 12:00:00"
+    },
+    {
+      "id": "REV0040",
+      "product_id": "PRD040",
+      "customer_id": "CUS040",
+      "order_id": "ORD0040",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-13 12:00:00"
+    },
+    {
+      "id": "REV0041",
+      "product_id": "PRD041",
+      "customer_id": "CUS001",
+      "order_id": "ORD0001",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-03 12:00:00"
+    },
+    {
+      "id": "REV0042",
+      "product_id": "PRD042",
+      "customer_id": "CUS002",
+      "order_id": "ORD0002",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-21 12:00:00"
+    },
+    {
+      "id": "REV0043",
+      "product_id": "PRD043",
+      "customer_id": "CUS003",
+      "order_id": "ORD0003",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-27 12:00:00"
+    },
+    {
+      "id": "REV0044",
+      "product_id": "PRD044",
+      "customer_id": "CUS004",
+      "order_id": "ORD0004",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-14 12:00:00"
+    },
+    {
+      "id": "REV0045",
+      "product_id": "PRD045",
+      "customer_id": "CUS005",
+      "order_id": "ORD0005",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-11 12:00:00"
+    },
+    {
+      "id": "REV0046",
+      "product_id": "PRD046",
+      "customer_id": "CUS006",
+      "order_id": "ORD0006",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-25 12:00:00"
+    },
+    {
+      "id": "REV0047",
+      "product_id": "PRD047",
+      "customer_id": "CUS007",
+      "order_id": "ORD0007",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-07 12:00:00"
+    },
+    {
+      "id": "REV0048",
+      "product_id": "PRD048",
+      "customer_id": "CUS008",
+      "order_id": "ORD0008",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-17 12:00:00"
+    },
+    {
+      "id": "REV0049",
+      "product_id": "PRD049",
+      "customer_id": "CUS009",
+      "order_id": "ORD0009",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-15 12:00:00"
+    },
+    {
+      "id": "REV0050",
+      "product_id": "PRD050",
+      "customer_id": "CUS010",
+      "order_id": "ORD0010",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-22 12:00:00"
+    },
+    {
+      "id": "REV0051",
+      "product_id": "PRD051",
+      "customer_id": "CUS011",
+      "order_id": "ORD0011",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-29 12:00:00"
+    },
+    {
+      "id": "REV0052",
+      "product_id": "PRD052",
+      "customer_id": "CUS012",
+      "order_id": "ORD0012",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-13 12:00:00"
+    },
+    {
+      "id": "REV0053",
+      "product_id": "PRD053",
+      "customer_id": "CUS013",
+      "order_id": "ORD0013",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-07 12:00:00"
+    },
+    {
+      "id": "REV0054",
+      "product_id": "PRD054",
+      "customer_id": "CUS014",
+      "order_id": "ORD0014",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-02 12:00:00"
+    },
+    {
+      "id": "REV0055",
+      "product_id": "PRD055",
+      "customer_id": "CUS015",
+      "order_id": "ORD0015",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-10 12:00:00"
+    },
+    {
+      "id": "REV0056",
+      "product_id": "PRD056",
+      "customer_id": "CUS016",
+      "order_id": "ORD0016",
+      "rating": 4,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-07 12:00:00"
+    },
+    {
+      "id": "REV0057",
+      "product_id": "PRD057",
+      "customer_id": "CUS017",
+      "order_id": "ORD0017",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-24 12:00:00"
+    },
+    {
+      "id": "REV0058",
+      "product_id": "PRD058",
+      "customer_id": "CUS018",
+      "order_id": "ORD0018",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-18 12:00:00"
+    },
+    {
+      "id": "REV0059",
+      "product_id": "PRD059",
+      "customer_id": "CUS019",
+      "order_id": "ORD0019",
+      "rating": 5,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "approved",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-26 12:00:00"
+    },
+    {
+      "id": "REV0060",
+      "product_id": "PRD060",
+      "customer_id": "CUS020",
+      "order_id": "ORD0020",
+      "rating": 3,
+      "title": "Trải nghiệm rất tốt",
+      "content": "Hoa được chuẩn bị chỉn chu, màu sắc đẹp và đóng gói cẩn thận. Đây là đánh giá minh họa.",
+      "status": "pending",
+      "is_verified_purchase": true,
+      "created_at": "2026-11-20 12:00:00"
+    }
+  ],
+  "inventory_items": [
+    {
+      "id": "INV001",
+      "sku": "MAT-ROSE-RED",
+      "name": "Hoa hồng đỏ",
+      "unit": "stem",
+      "stock_on_hand": 500,
+      "reorder_level": 100
+    },
+    {
+      "id": "INV002",
+      "sku": "MAT-BABY-WHT",
+      "name": "Hoa baby trắng",
+      "unit": "bunch",
+      "stock_on_hand": 80,
+      "reorder_level": 20
+    },
+    {
+      "id": "INV003",
+      "sku": "MAT-WRAP-IVORY",
+      "name": "Giấy gói màu kem",
+      "unit": "sheet",
+      "stock_on_hand": 300,
+      "reorder_level": 50
+    },
+    {
+      "id": "INV004",
+      "sku": "MAT-RIBBON-PINK",
+      "name": "Ruy băng hồng",
+      "unit": "meter",
+      "stock_on_hand": 250,
+      "reorder_level": 40
+    },
+    {
+      "id": "INV005",
+      "sku": "MAT-BOX-M",
+      "name": "Hộp hoa cỡ M",
+      "unit": "piece",
+      "stock_on_hand": 60,
+      "reorder_level": 15
+    }
+  ],
+  "inventory_movements": [
+    {
+      "id": "MOV001",
+      "inventory_item_id": "INV001",
+      "movement_type": "in",
+      "quantity": 20,
+      "reference": "DEMO-MOV-001",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV002",
+      "inventory_item_id": "INV002",
+      "movement_type": "out",
+      "quantity": 5,
+      "reference": "DEMO-MOV-002",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV003",
+      "inventory_item_id": "INV003",
+      "movement_type": "in",
+      "quantity": 20,
+      "reference": "DEMO-MOV-003",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV004",
+      "inventory_item_id": "INV004",
+      "movement_type": "out",
+      "quantity": 5,
+      "reference": "DEMO-MOV-004",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV005",
+      "inventory_item_id": "INV005",
+      "movement_type": "in",
+      "quantity": 20,
+      "reference": "DEMO-MOV-005",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV006",
+      "inventory_item_id": "INV001",
+      "movement_type": "out",
+      "quantity": 5,
+      "reference": "DEMO-MOV-006",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV007",
+      "inventory_item_id": "INV002",
+      "movement_type": "in",
+      "quantity": 20,
+      "reference": "DEMO-MOV-007",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV008",
+      "inventory_item_id": "INV003",
+      "movement_type": "out",
+      "quantity": 5,
+      "reference": "DEMO-MOV-008",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV009",
+      "inventory_item_id": "INV004",
+      "movement_type": "in",
+      "quantity": 20,
+      "reference": "DEMO-MOV-009",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV010",
+      "inventory_item_id": "INV005",
+      "movement_type": "out",
+      "quantity": 5,
+      "reference": "DEMO-MOV-010",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV011",
+      "inventory_item_id": "INV001",
+      "movement_type": "in",
+      "quantity": 20,
+      "reference": "DEMO-MOV-011",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV012",
+      "inventory_item_id": "INV002",
+      "movement_type": "out",
+      "quantity": 5,
+      "reference": "DEMO-MOV-012",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV013",
+      "inventory_item_id": "INV003",
+      "movement_type": "in",
+      "quantity": 20,
+      "reference": "DEMO-MOV-013",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV014",
+      "inventory_item_id": "INV004",
+      "movement_type": "out",
+      "quantity": 5,
+      "reference": "DEMO-MOV-014",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    },
+    {
+      "id": "MOV015",
+      "inventory_item_id": "INV005",
+      "movement_type": "in",
+      "quantity": 20,
+      "reference": "DEMO-MOV-015",
+      "note": "Giao dịch kho demo",
+      "created_at": "2026-11-20 09:00:00"
+    }
+  ],
+  "site_settings": [
+    {
+      "key": "site_name",
+      "value": "Bloomora"
+    },
+    {
+      "key": "currency",
+      "value": "VND"
+    },
+    {
+      "key": "timezone",
+      "value": "Asia/Ho_Chi_Minh"
+    },
+    {
+      "key": "demo_mode",
+      "value": "true"
+    }
+  ],
+  "admin_notifications": [
+    {
+      "id": "NOT001",
+      "title": "Chào mừng đến Bloomora Demo",
+      "message": "Đây là thông báo minh họa trong môi trường demo.",
+      "is_read": false
+    }
+  ]
+}

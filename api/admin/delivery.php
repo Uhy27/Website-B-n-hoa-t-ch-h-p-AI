@@ -17,8 +17,8 @@ try {
         $params = [];
 
         if ($filterStatus === 'florist') {
-            // Các đơn đang cần cắm hoặc đang cắm
-            $where[] = "o.order_status IN ('received', 'preparing')";
+            // Các đơn đã xác nhận/tiếp nhận cần cắm hoặc đang cắm
+            $where[] = "o.order_status IN ('confirmed', 'received', 'preparing')";
         } elseif ($filterStatus === 'qc') {
             // Các đơn cắm xong chờ duyệt ảnh QC
             $where[] = "o.order_status = 'photo_ready'";
@@ -29,7 +29,7 @@ try {
             $where[] = "o.order_status = 'completed'";
         } else {
             // Mặc định: các đơn đang trong chu kỳ hoạt động
-            $where[] = "o.order_status IN ('received', 'preparing', 'photo_ready', 'delivering')";
+            $where[] = "o.order_status IN ('confirmed', 'received', 'preparing', 'photo_ready', 'delivering')";
         }
 
         $whereSql = !empty($where) ? 'WHERE ' . implode(' AND ', $where) : '';
@@ -191,14 +191,19 @@ try {
         }
 
         if ($action === 'complete_delivery') {
-            // Hoàn thành đơn hàng
+            // Hoàn thành đơn hàng & đồng bộ thu tiền COD
             $pdo->beginTransaction();
             $upSql = "UPDATE orders SET order_status = 'completed'";
-            if ($order['payment_method'] === 'cod') {
-                $upSql .= ", payment_status = 'paid'";
+            $p = [':id' => $orderId];
+            if ($order['payment_method'] === 'cod' && ($order['payment_status'] ?? '') !== 'paid') {
+                $nowStr = bloomora_now();
+                $upSql .= ", payment_status = 'paid', paid_amount = total_amount, payment_confirmed_at = COALESCE(payment_confirmed_at, :pcat)";
+                $p[':pcat'] = $nowStr;
+                $pdo->prepare("UPDATE payments SET status = 'paid', paid_at = COALESCE(paid_at, :now) WHERE order_id = :oid AND status IN ('pending','processing')")
+                    ->execute([':now' => $nowStr, ':oid' => $orderId]);
             }
             $upSql .= " WHERE id = :id";
-            $pdo->prepare($upSql)->execute([':id' => $orderId]);
+            $pdo->prepare($upSql)->execute($p);
 
             $pdo->prepare("INSERT INTO order_status_history (order_id, status, note, created_by) VALUES (:oid, 'completed', 'Giao hoa thành công đến tay người nhận. Đơn hàng hoàn tất.', :uid)")
                 ->execute([':oid' => $orderId, ':uid' => $adminId]);

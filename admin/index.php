@@ -168,6 +168,14 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
               <i class="ph ph-flower-tulip text-lg text-rose-400"></i>
               <span>Sản Phẩm Hoa Tươi</span>
             </button>
+            <button onclick="switchView('product-types')" id="nav-product-types" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800/80 transition">
+              <i class="ph ph-sliders-horizontal text-lg text-amber-400"></i>
+              <span>Loại SP &amp; Thuộc Tính</span>
+            </button>
+            <button onclick="switchView('images')" id="nav-images" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800/80 transition">
+              <i class="ph ph-images text-lg text-sky-400"></i>
+              <span>Thư Viện Hình Ảnh</span>
+            </button>
             <button onclick="switchView('categories')" id="nav-categories" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800/80 transition">
               <i class="ph ph-tag text-lg text-purple-400"></i>
               <span>Danh Mục Hoa</span>
@@ -436,6 +444,8 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
               />
               <select id="orderStatusFilter" onchange="loadAdminOrders()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:ring-1 focus:ring-rose-500 focus:outline-none">
                 <option value="all">Tất cả trạng thái</option>
+                <option value="pending_payment">0. Chờ thanh toán</option>
+                <option value="confirmed">1. Đã xác nhận TT</option>
                 <option value="received">1. Đã tiếp nhận</option>
                 <option value="preparing">2. Đang cắm hoa</option>
                 <option value="photo_ready">3. Đã chụp ảnh QC</option>
@@ -447,6 +457,7 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
                 <option value="all">Tất cả thanh toán</option>
                 <option value="paid">Đã thanh toán</option>
                 <option value="unpaid">Chưa thanh toán</option>
+                <option value="partially_refunded">Hoàn một phần</option>
                 <option value="refunded">Đã hoàn tiền</option>
               </select>
               <button onclick="loadAdminOrders()" class="px-3.5 py-2 bg-stone-900 hover:bg-black text-white rounded-xl font-semibold transition flex items-center space-x-1">
@@ -482,54 +493,123 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
 
       <!-- ================= 3. VIEW: PAYMENTS ================= -->
       <section id="view-payments" class="hidden space-y-5">
-        <!-- Summary Cards -->
+        <!-- Trạng thái cấu hình cổng thanh toán -->
+        <div id="payGatewayHealthBanner" class="bg-white rounded-2xl border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex items-center space-x-2 text-stone-600">
+            <i class="ph ph-plugs-connected text-base text-rose-600"></i>
+            <span class="font-bold text-stone-800">Trạng thái kết nối cổng thanh toán:</span>
+          </div>
+          <div id="payGatewayBadges" class="flex flex-wrap items-center gap-2 text-[11px] text-stone-500">
+            Đang kiểm tra cấu hình...
+          </div>
+        </div>
+
+        <!-- Thẻ thống kê tổng quan -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-            <span class="text-xs text-stone-400 font-semibold block mb-1">Đã Thực Thu (Paid)</span>
+            <span class="text-xs text-stone-400 font-semibold block mb-1">Thực Thu Ròng (Net Paid)</span>
             <h3 id="payTotalCollected" class="text-2xl font-bold text-emerald-600 font-serif-title">-- ₫</h3>
-            <span class="text-[11px] text-stone-400">VietQR, MoMo & COD đã thu</span>
+            <span id="payCountPaid" class="text-[11px] text-emerald-700 font-medium">-- giao dịch thành công</span>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-            <span class="text-xs text-stone-400 font-semibold block mb-1">COD Chờ Thu Khi Giao</span>
+            <span class="text-xs text-stone-400 font-semibold block mb-1">COD Chờ Thu & Đang Chờ TT</span>
             <h3 id="payPendingCod" class="text-2xl font-bold text-amber-600 font-serif-title">-- ₫</h3>
-            <span class="text-[11px] text-amber-600">Shipper đang thu hộ</span>
+            <span id="payPendingMeta" class="text-[11px] text-amber-700">-- giao dịch đang chờ</span>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-            <span class="text-xs text-stone-400 font-semibold block mb-1">Đã Hoàn Trả (Refunded)</span>
-            <h3 id="payTotalRefunded" class="text-2xl font-bold text-rose-600 font-serif-title">-- ₫</h3>
-            <span class="text-[11px] text-rose-400">Các giao dịch hủy & hoàn</span>
+            <span class="text-xs text-stone-400 font-semibold block mb-1">Tổng Tiền Đã Hoàn (Refund)</span>
+            <h3 id="payTotalRefunded" class="text-2xl font-bold text-purple-600 font-serif-title">-- ₫</h3>
+            <span class="text-[11px] text-stone-400">Bao gồm hoàn một phần & toàn phần</span>
           </div>
           <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
-            <span class="text-xs text-stone-400 font-semibold block mb-1">Tổng Số Giao Dịch Đã Khớp</span>
-            <h3 id="payCountPaid" class="text-2xl font-bold text-stone-900 font-serif-title">--</h3>
-            <span class="text-[11px] text-emerald-600">Đã đối soát sổ phụ ngân hàng</span>
+            <span class="text-xs text-stone-400 font-semibold block mb-1">Cần Đối Soát / Thất Bại</span>
+            <h3 id="payReconcileCount" class="text-2xl font-bold text-rose-600 font-serif-title">0</h3>
+            <span id="payFailedExpiredMeta" class="text-[11px] text-stone-500">Lỗi / hết hạn: --</span>
+          </div>
+        </div>
+
+        <!-- Tỷ trọng phương thức & doanh thu 14 ngày -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-stone-200 p-4">
+            <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+              <i class="ph ph-chart-pie-slice text-rose-600"></i>
+              <span>Doanh Thu Theo Cổng / Phương Thức</span>
+            </h3>
+            <div id="payByMethodContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <span class="text-stone-400">Đang tải...</span>
+            </div>
+          </div>
+          <div class="bg-white rounded-2xl border border-stone-200 p-4">
+            <h3 class="text-xs font-bold text-stone-700 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+              <i class="ph ph-trend-up text-emerald-600"></i>
+              <span>Dòng Tiền Thực Thu 14 Ngày Gần Nhất</span>
+            </h3>
+            <div id="payDailyRevenueContainer" class="flex items-end gap-1.5 h-20 overflow-x-auto pb-1 text-[10px] text-stone-500">
+              <span>Đang tải...</span>
+            </div>
           </div>
         </div>
 
         <div class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
-          <div class="p-5 sm:p-6 border-b border-stone-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <h2 class="text-lg font-bold text-stone-900 font-serif-title">Sổ Đối Soát Thanh Toán & Dòng Tiền</h2>
-              <p class="text-xs text-stone-400">Kiểm tra giao dịch VietQR, MoMo, COD và xác nhận đối soát thủ công</p>
+          <div class="p-5 sm:p-6 border-b border-stone-100 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-bold text-stone-900 font-serif-title">Sổ Giao Dịch, Webhook & Đối Soát Tài Chính</h2>
+                <p class="text-xs text-stone-400">Theo dõi VietQR, VNPay, MoMo, COD — kiểm tra log Webhook và xử lý đối soát/hoàn tiền</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <button type="button" onclick="exportPaymentsCsv()" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-xl font-semibold transition flex items-center space-x-1">
+                  <i class="ph ph-file-csv text-base"></i>
+                  <span>Xuất CSV</span>
+                </button>
+                <button type="button" onclick="loadPaymentsList(1)" class="px-3.5 py-2 bg-stone-900 hover:bg-black text-white rounded-xl font-semibold transition flex items-center space-x-1">
+                  <i class="ph ph-arrows-clockwise"></i>
+                  <span>Làm Mới / Đối Soát</span>
+                </button>
+              </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <select id="payMethodFilter" onchange="loadPaymentsList()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:outline-none">
+            <!-- Thanh lọc nâng cao -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 text-xs">
+              <input type="text" id="paySearchInput" placeholder="Tìm mã đơn, mã TT, SĐT..." onkeydown="if(event.key==='Enter') loadPaymentsList(1)" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none focus:ring-1 focus:ring-rose-500" />
+              <select id="payMethodFilter" onchange="loadPaymentsList(1)" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:outline-none">
                 <option value="all">Tất cả phương thức</option>
                 <option value="vietqr">VietQR (Ngân hàng)</option>
+                <option value="vnpay">VNPay</option>
                 <option value="momo">Ví MoMo</option>
                 <option value="cod">Tiền mặt (COD)</option>
-                <option value="bank_transfer">Chuyển khoản thường</option>
+                <option value="bank_transfer">Chuyển khoản khác</option>
               </select>
-              <select id="payStatusFilter" onchange="loadPaymentsList()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:outline-none">
+              <select id="payProviderFilter" onchange="loadPaymentsList(1)" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:outline-none">
+                <option value="all">Tất cả cổng</option>
+                <option value="bank_transfer">Bank / VietQR</option>
+                <option value="vnpay">VNPay Gateway</option>
+                <option value="momo">MoMo Wallet</option>
+                <option value="cod">COD Nội Bộ</option>
+              </select>
+              <select id="payStatusFilter" onchange="loadPaymentsList(1)" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:outline-none">
                 <option value="all">Tất cả trạng thái</option>
                 <option value="paid">Đã thanh toán (Paid)</option>
-                <option value="unpaid">Chưa thanh toán (Unpaid)</option>
-                <option value="refunded">Đã hoàn tiền (Refunded)</option>
+                <option value="pending">Đang chờ (Pending)</option>
+                <option value="processing">Đang xác minh</option>
+                <option value="unpaid">Chưa thanh toán (Nhóm)</option>
+                <option value="failed">Thất bại (Failed)</option>
+                <option value="expired">Hết hạn (Expired)</option>
+                <option value="cancelled">Đã hủy</option>
+                <option value="partially_refunded">Hoàn một phần</option>
+                <option value="refunded">Đã hoàn tiền</option>
               </select>
-              <button onclick="loadPaymentsList()" class="px-3 py-2 bg-stone-900 hover:bg-black text-white rounded-xl font-semibold transition">
-                Đối Soát
-              </button>
+              <input type="date" id="payDateFrom" onchange="loadPaymentsList(1)" title="Từ ngày" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none" />
+              <div class="flex items-center gap-2">
+                <input type="date" id="payDateTo" onchange="loadPaymentsList(1)" title="Đến ngày" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none" />
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs pt-1">
+              <label class="inline-flex items-center space-x-2 cursor-pointer text-rose-700 font-semibold">
+                <input type="checkbox" id="payReconcileOnly" onchange="loadPaymentsList(1)" class="rounded text-rose-600 focus:ring-rose-500" />
+                <span>Chỉ hiển thị giao dịch bất thường / cần đối soát (lệch tiền, thanh toán kép, quá hạn, hủy đơn đã trả)</span>
+              </label>
+              <span id="payTotalRecordsLabel" class="text-[11px] text-stone-400">-- bản ghi</span>
             </div>
           </div>
 
@@ -537,14 +617,14 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
             <table class="w-full text-left text-xs text-stone-600">
               <thead class="bg-stone-50 text-[11px] text-stone-400 uppercase border-b border-stone-200/80">
                 <tr>
-                  <th class="py-3 px-4 font-semibold">Mã Giao Dịch</th>
+                  <th class="py-3 px-4 font-semibold">Mã GD / Đơn Hàng</th>
                   <th class="py-3 px-4 font-semibold">Khách Hàng</th>
-                  <th class="py-3 px-4 font-semibold">Phương Thức</th>
-                  <th class="py-3 px-4 font-semibold">Số Tiền</th>
-                  <th class="py-3 px-4 font-semibold">Trạng Thái Tiền</th>
-                  <th class="py-3 px-4 font-semibold">Trạng Thái Đơn</th>
-                  <th class="py-3 px-4 font-semibold">Ngày Tạo</th>
-                  <th class="py-3 px-4 font-semibold text-right">Hành Động Đối Soát</th>
+                  <th class="py-3 px-4 font-semibold">Phương Thức & Cổng</th>
+                  <th class="py-3 px-4 font-semibold">Số Tiền / Đã Hoàn</th>
+                  <th class="py-3 px-4 font-semibold">Trạng Thái TT</th>
+                  <th class="py-3 px-4 font-semibold">Trạng Thái Đơn & Cảnh Báo</th>
+                  <th class="py-3 px-4 font-semibold">Thời Gian</th>
+                  <th class="py-3 px-4 font-semibold text-right">Thao Tác Đối Soát</th>
                 </tr>
               </thead>
               <tbody id="paymentsTableBody" class="divide-y divide-stone-100">
@@ -552,6 +632,7 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
               </tbody>
             </table>
           </div>
+          <div id="paymentsPagination" class="px-5 py-3 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500"></div>
         </div>
       </section>
 
@@ -613,6 +694,9 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
               />
               <select id="productCategoryFilter" onchange="loadAdminProducts()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:outline-none">
                 <option value="0">Tất cả danh mục</option>
+              </select>
+              <select id="productTypeFilter" onchange="loadAdminProducts()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:outline-none">
+                <option value="0">Tất cả loại SP</option>
               </select>
               <select id="productStatusFilter" onchange="loadAdminProducts()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 font-medium focus:outline-none">
                 <option value="">Tất cả trạng thái</option>
@@ -742,6 +826,170 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
             </table>
           </div>
           <div id="categoriesPagination" class="p-4 border-t border-stone-100 flex items-center justify-between text-xs text-stone-500"></div>
+        </div>
+      </section>
+
+      <!-- ================= 6B. VIEW: PRODUCT TYPES & DYNAMIC ATTRIBUTES ================= -->
+      <section id="view-product-types" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center space-x-2">
+            <button onclick="switchProductTypeSubTab('types')" id="btnSubTabTypes" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm flex items-center space-x-1.5">
+              <i class="ph ph-squares-four"></i>
+              <span>Quản Lý Loại Sản Phẩm</span>
+            </button>
+            <button onclick="switchProductTypeSubTab('attributes')" id="btnSubTabAttrs" class="px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 hover:text-stone-900 border border-stone-200 flex items-center space-x-1.5">
+              <i class="ph ph-sliders"></i>
+              <span>Quản Lý Thuộc Tính Động</span>
+            </button>
+          </div>
+          <div class="flex items-center space-x-2">
+            <button onclick="openProductTypeModal()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5">
+              <i class="ph ph-plus-circle text-base"></i>
+              <span>Thêm Loại Sản Phẩm</span>
+            </button>
+            <button onclick="openAttributeModal()" class="px-4 py-2 bg-stone-900 hover:bg-black text-white rounded-xl text-xs font-bold shadow-sm flex items-center space-x-1.5">
+              <i class="ph ph-plus-circle text-base"></i>
+              <span>Thêm Thuộc Tính</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Product Types -->
+        <div id="productTypesPanel" class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-stone-100">
+            <h3 class="text-base font-bold text-stone-900 font-serif-title">Danh Sách Loại Sản Phẩm &amp; Bộ Thuộc Tính Riêng</h3>
+            <p class="text-xs text-stone-400">Mỗi loại sản phẩm sở hữu bộ thuộc tính độc lập (Bó hoa, Giỏ hoa, Hộp hoa, Bình hoa, Kệ hoa, Vòng hoa, Chậu lan, Combo...)</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-stone-600">
+              <thead class="bg-stone-50 text-[11px] text-stone-400 uppercase border-b border-stone-200">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">Loại Sản Phẩm</th>
+                  <th class="py-3 px-4 font-semibold">Mã Code / Slug</th>
+                  <th class="py-3 px-4 font-semibold">Thuộc Tính Gắn Kết</th>
+                  <th class="py-3 px-4 font-semibold text-center">Số SP Dùng</th>
+                  <th class="py-3 px-4 font-semibold">Thứ Tự</th>
+                  <th class="py-3 px-4 font-semibold">Trạng Thái</th>
+                  <th class="py-3 px-4 font-semibold text-right">Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="productTypesTableBody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel 2: Attributes -->
+        <div id="attributesPanel" class="hidden bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-stone-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-stone-900 font-serif-title">Thư Viện Thuộc Tính Động</h3>
+              <p class="text-xs text-stone-400">Quản lý tên, mã, kiểu dữ liệu, đơn vị, lựa chọn (Options) và quyền lọc phía khách hàng</p>
+            </div>
+            <input type="text" id="attrSearchInput" oninput="renderAttributesTable()" placeholder="Tìm thuộc tính..." class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-xs text-stone-700 focus:outline-none w-56" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-stone-600">
+              <thead class="bg-stone-50 text-[11px] text-stone-400 uppercase border-b border-stone-200">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">Tên &amp; Mã Thuộc Tính</th>
+                  <th class="py-3 px-4 font-semibold">Kiểu Dữ Liệu</th>
+                  <th class="py-3 px-4 font-semibold">Đơn Vị / Lựa Chọn</th>
+                  <th class="py-3 px-4 font-semibold">Bộ Lọc Client</th>
+                  <th class="py-3 px-4 font-semibold">Loại SP Áp Dụng</th>
+                  <th class="py-3 px-4 font-semibold text-center">Dữ Liệu SP</th>
+                  <th class="py-3 px-4 font-semibold text-right">Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="attributesTableBody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 6C. VIEW: PRODUCT IMAGE LIBRARY & LICENSE MANAGEMENT ================= -->
+      <section id="view-images" class="hidden space-y-5">
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+            <span class="text-[11px] text-stone-400 font-semibold block">Tổng Sản Phẩm / Ảnh</span>
+            <h4 id="imgStatTotal" class="text-xl font-bold text-stone-900 font-serif-title mt-0.5">--</h4>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+            <span class="text-[11px] text-stone-400 font-semibold block">Đủ Ảnh Đại Diện</span>
+            <h4 id="imgStatMainOk" class="text-xl font-bold text-emerald-600 font-serif-title mt-0.5">--</h4>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+            <span class="text-[11px] text-stone-400 font-semibold block">Đủ 3+ Ảnh Chi Tiết</span>
+            <h4 id="imgStatDetailOk" class="text-xl font-bold text-sky-600 font-serif-title mt-0.5">--</h4>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+            <span class="text-[11px] text-stone-400 font-semibold block">Trùng Ảnh / Lỗi / Hotlink</span>
+            <h4 id="imgStatIssues" class="text-xl font-bold text-amber-600 font-serif-title mt-0.5">--</h4>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm col-span-2 lg:col-span-1">
+            <span class="text-[11px] text-stone-400 font-semibold block">Chưa Xác Minh Giấy Phép</span>
+            <h4 id="imgStatUnverified" class="text-xl font-bold text-rose-600 font-serif-title mt-0.5">--</h4>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-stone-200 shadow-sm p-5 space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-stone-900 font-serif-title">Quản Lý Thư Viện Hình Ảnh &amp; Bản Quyền</h3>
+              <p class="text-xs text-stone-400">Chuẩn hóa thư mục theo loại SP / PRDxxx, kiểm soát ảnh trùng lặp, ảnh lỗi và thông tin nguồn gốc</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <select id="imgFilterStatus" onchange="loadAdminImagesLibrary()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none">
+                <option value="all">Tất cả hình ảnh</option>
+                <option value="unverified">Chưa xác minh giấy phép</option>
+                <option value="duplicates">Ảnh bị trùng giữa nhiều SP</option>
+                <option value="broken">Ảnh lỗi / Hotlink chưa lưu cục bộ</option>
+              </select>
+              <select id="imgCategoryFilter" onchange="onImgCategoryFilterChange()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none max-w-[200px]">
+                <option value="0">Tất cả danh mục</option>
+              </select>
+              <select id="imgProductFilter" onchange="loadAdminImagesLibrary()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none max-w-[220px]">
+                <option value="0">Tất cả sản phẩm</option>
+              </select>
+              <input type="text" id="imgSearchInput" oninput="debounceLoadImages()" placeholder="Tìm theo tên, SKU, nguồn..." class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700 focus:outline-none w-48" />
+              <button type="button" onclick="syncImagesManifest()" class="px-3.5 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-xl font-bold transition flex items-center space-x-1">
+                <i class="ph ph-arrows-clockwise"></i>
+                <span>Đồng Bộ JSON</span>
+              </button>
+              <button type="button" onclick="openBulkImageUploadModal()" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow-sm transition flex items-center space-x-1.5">
+                <i class="ph ph-upload-simple text-base"></i>
+                <span>Tải Lên Nhiều Ảnh</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="imagesLibraryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <!-- Render động bởi admin_app.js -->
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-stone-100 flex items-center justify-between">
+            <div>
+              <h3 class="text-sm font-bold text-stone-900 font-serif-title">Danh Sách Sản Phẩm Cần Bổ Sung Ảnh (Thiếu ảnh chính hoặc chưa đủ 3 ảnh chi tiết)</h3>
+              <p class="text-xs text-stone-400">Bấm "+ Tải ảnh" để bổ sung ảnh trực tiếp vào thư mục PRDxxx của sản phẩm đó</p>
+            </div>
+            <span id="missingProductsBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-rose-50 text-rose-700">0 sản phẩm</span>
+          </div>
+          <div class="overflow-x-auto max-h-80">
+            <table class="w-full text-left text-xs text-stone-600">
+              <thead class="bg-stone-50 text-[11px] text-stone-400 uppercase border-b border-stone-200 sticky top-0">
+                <tr>
+                  <th class="py-2.5 px-4 font-semibold">Mã PRD / SKU</th>
+                  <th class="py-2.5 px-4 font-semibold">Tên Sản Phẩm</th>
+                  <th class="py-2.5 px-4 font-semibold">Loại SP</th>
+                  <th class="py-2.5 px-4 font-semibold text-center">Ảnh Chính</th>
+                  <th class="py-2.5 px-4 font-semibold text-center">Ảnh Chi Tiết</th>
+                  <th class="py-2.5 px-4 font-semibold text-right">Bổ Sung</th>
+                </tr>
+              </thead>
+              <tbody id="missingImagesProductsBody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -1323,12 +1571,14 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
         <div>
           <label class="block font-semibold text-stone-700 mb-1">Trạng Thái Đơn Hàng Mới:</label>
           <select id="modalOrderStatus" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 font-semibold focus:ring-1 focus:ring-rose-500 focus:outline-none">
+            <option value="pending_payment">0. Chờ thanh toán trực tuyến</option>
+            <option value="confirmed">1. Đã xác nhận thanh toán</option>
             <option value="received">1. Đã tiếp nhận đơn</option>
             <option value="preparing">2. Đang cắm hoa tươi</option>
             <option value="photo_ready">3. Đã chụp ảnh duyệt (Photo Proof Ready)</option>
             <option value="delivering">4. Shipper đang giao hỏa tốc</option>
             <option value="completed">5. Giao hoa thành công (Hoàn tất)</option>
-            <option value="cancelled">Hủy đơn hàng (Tự động hoàn kho & voucher)</option>
+            <option value="cancelled">Hủy đơn hàng (Hoàn kho; đơn đã trả không tự hoàn tiền)</option>
           </select>
         </div>
 
@@ -1429,142 +1679,356 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
     </div>
   </div>
 
-  <!-- MODAL: ADD / EDIT PRODUCT -->
+  <!-- MODAL: ADD / EDIT PRODUCT (DYNAMIC MULTI-TYPE, ATTRIBUTES, VARIANTS, IMAGES, COMBO) -->
   <div id="productModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="closeProductModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
-    <div class="relative bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl z-10 border border-stone-200 max-h-[90vh] overflow-y-auto">
+    <div class="relative bg-white rounded-3xl max-w-4xl w-full p-6 shadow-2xl z-10 border border-stone-200 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-stone-100 mb-4">
         <div>
-          <h3 id="productModalTitle" class="font-bold text-base text-stone-900 font-serif-title">Thêm Sản Phẩm Hoa Tươi Mới</h3>
-          <p class="text-xs text-stone-400">Đầy đủ thuộc tính phong cách, kích thước, giá vốn và tồn kho</p>
+          <h3 id="productModalTitle" class="font-bold text-base text-stone-900 font-serif-title">Thêm Sản Phẩm Mới</h3>
+          <p class="text-xs text-stone-400">Chọn danh mục &amp; loại sản phẩm để tải đúng bộ thuộc tính chuyên biệt, biến thể và ảnh</p>
         </div>
-        <button onclick="closeProductModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400">
+        <button type="button" onclick="closeProductModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400">
           <i class="ph ph-x"></i>
         </button>
       </div>
 
-      <form onsubmit="handleProductSubmit(event)" class="space-y-4 text-xs">
-        <input type="hidden" id="prodEditId" />
+      <div id="prodFormAlert" class="hidden"></div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Tên Sản Phẩm *</label>
-            <input type="text" id="prodName" required placeholder="Bó Hoa Hồng Ecuador Đỏ Thắm..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Mã SKU *</label>
-            <input type="text" id="prodSku" required placeholder="FLW-ROSE-01" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Danh Mục Hoa *</label>
-            <select id="prodCategoryId" required class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none">
-              <!-- Rendered via JS -->
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Dáng Cắm Sản Phẩm</label>
-            <select id="prodProductForm" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none">
-              <option value="bo">Bó hoa tươi (Round/Long Bouquet)</option>
-              <option value="gio">Giỏ hoa nghệ thuật (Basket)</option>
-              <option value="hop">Hộp hoa / Hộp mica cao cấp (Box)</option>
-              <option value="ke">Kệ hoa khai trương / chia buồn (Stand)</option>
-              <option value="lang">Lẵng hoa / Bình hoa để bàn</option>
-              <option value="chau">Chậu hoa (Lan hồ điệp / Cây cảnh)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Loài Hoa Chủ Đạo</label>
-            <input type="text" id="prodPrimaryFlower" placeholder="Hoa hồng đỏ Ecuador, Hướng dương..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Hoa & Lá Phụ</label>
-            <input type="text" id="prodSecondaryFlower" placeholder="Baby trắng, lá bạc nhập khẩu, cúc tana..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Số Lượng Cành (Nếu đếm)</label>
-            <input type="number" id="prodStemCount" min="0" placeholder="19 (để trống nếu kệ/giỏ tổng hợp)" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Tone Màu & Mã Màu</label>
-            <div class="grid grid-cols-2 gap-2">
-              <select id="prodColor" class="bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none">
-                <option value="do">Đỏ</option>
-                <option value="hong">Hồng</option>
-                <option value="vang">Vàng</option>
-                <option value="cam">Cam</option>
-                <option value="trang">Trắng</option>
-                <option value="tim">Tím</option>
-                <option value="xanh">Xanh</option>
-                <option value="pastel">Pastel</option>
-              </select>
-              <input type="text" id="prodColorName" placeholder="Tên màu: Đỏ nhung, Hồng pastel..." class="bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+      <form onsubmit="handleProductSubmit(event)" class="space-y-5 text-xs">
+        <input type="hidden" id="prodEditId" />
+        <input type="hidden" id="prodOriginalTypeId" />
+
+        <!-- Bước 1 & 2: Danh mục & Loại sản phẩm -->
+        <div class="bg-rose-50/60 border border-rose-200/80 rounded-2xl p-4 space-y-3">
+          <h4 class="font-bold text-rose-800 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+            <i class="ph ph-squares-four"></i>
+            <span>1. Phân Loại Sản Phẩm (Danh mục &amp; Loại cấu trúc)</span>
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Danh Mục Hiển Thị *</label>
+              <select id="prodCategoryId" required class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none"></select>
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Loại Sản Phẩm * <span class="text-stone-400 font-normal">(Quyết định bộ thuộc tính)</span></label>
+              <select id="prodProductTypeId" required onchange="handleAdminProductTypeChange(this.value)" class="w-full bg-white border border-rose-300 rounded-xl px-3 py-2 font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
             </div>
           </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Giá Bán Niêm Yết (VND) *</label>
-            <input type="number" id="prodPrice" required min="0" step="1000" placeholder="650000" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Giá Vốn Ước Tính (Cost VND) *</label>
-            <input type="number" id="prodCostPrice" required min="0" step="1000" placeholder="320000" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Giá Gốc Trước Giảm (Sale Price nếu có)</label>
-            <input type="number" id="prodSalePrice" min="0" step="1000" placeholder="590000" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Số Lượng Tồn Sẵn Bán *</label>
-            <input type="number" id="prodStockQty" required min="0" value="50" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Kích Thước Thiết Kế</label>
-            <input type="text" id="prodSize" placeholder="Cao 55cm x Rộng 40cm" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Quy Cách Đóng Gói / Giấy Gói</label>
-            <input type="text" id="prodWrappingPaper" placeholder="Giấy xi măng vintage, nơ ruy băng lụa cao cấp..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+
+          <!-- Cảnh báo khi đổi loại sản phẩm đã có dữ liệu thuộc tính -->
+          <div id="prodTypeChangeWarning" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-900 space-y-2">
+            <div class="font-bold flex items-center gap-1.5 text-amber-800">
+              <i class="ph-fill ph-warning text-base text-amber-600"></i>
+              <span>Cảnh báo chuyển đổi loại sản phẩm</span>
+            </div>
+            <div id="prodTypeChangePreviewDetails" class="text-[11px] leading-relaxed"></div>
+            <label class="flex items-center gap-2 font-semibold text-amber-900 cursor-pointer pt-1">
+              <input type="checkbox" id="prodConfirmTypeChange" class="w-4 h-4 rounded text-amber-600" />
+              <span>Tôi xác nhận chuyển loại sản phẩm và chấp nhận gỡ các thuộc tính không tương thích của loại cũ</span>
+            </label>
           </div>
         </div>
 
-        <div>
-          <label class="block font-semibold text-stone-700 mb-1">Đường Dẫn Ảnh Đại Diện (Thumbnail URL) *</label>
-          <input type="text" id="prodThumbnail" required placeholder="https://... hoặc img/products/..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-        </div>
-
-        <div>
-          <label class="block font-semibold text-stone-700 mb-1">Mô Tả Ngắn Tinh Tế (Short Description)</label>
-          <input type="text" id="prodShortDesc" placeholder="Mẫu hoa tinh tế dành tặng người thương dịp sinh nhật..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Ý Nghĩa & Thông Điệp Bó Hoa</label>
-            <textarea id="prodMeaning" rows="2" placeholder="Bày tỏ tình yêu nồng nàn và lòng chân thành..." class="w-full bg-stone-50 border border-stone-300 rounded-xl p-2.5 text-stone-800 focus:outline-none"></textarea>
+        <!-- Khối 2: Thông tin chung & Kinh doanh / Vận hành -->
+        <div class="bg-stone-50/70 border border-stone-200 rounded-2xl p-4 space-y-3">
+          <h4 class="font-bold text-stone-700 uppercase tracking-wider text-[11px]">2. Thông Tin Cơ Bản, Giá &amp; Tồn Kho</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block font-semibold text-stone-700 mb-1">Tên Sản Phẩm *</label>
+              <input type="text" id="prodName" required placeholder="Bó Hoa Hồng Ecuador Đỏ Thắm..." class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Mã SKU *</label>
+              <input type="text" id="prodSku" required placeholder="FLW-ROSE-01" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 font-mono uppercase text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Slug (URL)</label>
+              <input type="text" id="prodSlug" placeholder="Tự động tạo từ tên nếu để trống" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 font-mono text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Đơn Vị Tính</label>
+              <input type="text" id="prodUnit" placeholder="Bó / Giỏ / Hộp / Bình / Kệ / Chậu..." class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Tags Tìm Kiếm (phân cách dấu phẩy)</label>
+              <input type="text" id="prodTags" placeholder="Bán chạy, Giao 60 phút, Quà tặng VIP" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Giá Bán Niêm Yết (VNĐ) *</label>
+              <input type="number" id="prodPrice" required min="0" step="1000" placeholder="650000" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Giá Vốn (Cost VNĐ) *</label>
+              <input type="number" id="prodCostPrice" required min="0" step="1000" placeholder="320000" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Giá Gốc Trước Giảm (VNĐ)</label>
+              <input type="number" id="prodSalePrice" min="0" step="1000" placeholder="790000" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Số Lượng Tồn Kho *</label>
+              <input type="number" id="prodStockQty" required min="0" value="30" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Số Lượng Giữ Chỗ (Reserved)</label>
+              <input type="number" id="prodReservedQty" min="0" value="0" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Thời Gian Chuẩn Bị</label>
+              <input type="text" id="prodPrepTime" placeholder="60 - 90 phút" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
           </div>
-          <div>
-            <label class="block font-semibold text-stone-700 mb-1">Hướng Dẫn Chăm Sóc Hoa Tươi</label>
-            <textarea id="prodCareGuide" rows="2" placeholder="Cắt gốc vát 45 độ, thay nước sạch mỗi ngày, tránh gió máy lạnh trực tiếp..." class="w-full bg-stone-50 border border-stone-300 rounded-xl p-2.5 text-stone-800 focus:outline-none"></textarea>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Mô Tả Ngắn</label>
+              <input type="text" id="prodShortDesc" placeholder="Giới thiệu ngắn gọn về sản phẩm..." class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Điều Kiện Vận Chuyển</label>
+              <input type="text" id="prodDeliveryCond" placeholder="Giao lạnh / Xe chuyên dụng tránh dập cánh..." class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Ý Nghĩa &amp; Mô Tả Chi Tiết</label>
+              <textarea id="prodMeaning" rows="2" placeholder="Thông điệp và mô tả chi tiết..." class="w-full bg-white border border-stone-300 rounded-xl p-2.5 text-stone-800 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Hướng Dẫn Bảo Quản</label>
+              <textarea id="prodCareGuide" rows="2" placeholder="Hướng dẫn chăm sóc/bảo quản phù hợp với loại sản phẩm..." class="w-full bg-white border border-stone-300 rounded-xl p-2.5 text-stone-800 focus:outline-none"></textarea>
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Chính Sách Thay Thế Hoa Theo Mùa</label>
+              <input type="text" id="prodReplacePolicy" placeholder="Thông báo trước nếu hoa phụ hết mùa..." class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Ghi Chú Nội Bộ Nhân Viên <span class="text-rose-500 font-normal">(Ẩn khỏi Client)</span></label>
+              <input type="text" id="prodInternalNote" placeholder="Lưu ý cho Florist / Kho..." class="w-full bg-amber-50/70 border border-amber-200 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            </div>
           </div>
         </div>
 
-        <div class="flex items-center space-x-6 pt-2">
+        <!-- Khối 3: Thuộc Tính Riêng Theo Loại Sản Phẩm (Render động 100%) -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-2">
+            <div>
+              <h4 class="font-bold text-stone-800 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <i class="ph ph-sliders-horizontal text-rose-600"></i>
+                <span>3. Thuộc Tính Chuyên Biệt Theo Loại: <span id="prodDynamicTypeBadge" class="text-rose-600">--</span></span>
+              </h4>
+              <p class="text-[11px] text-stone-400">Chỉ hiển thị đúng các trường đặc trưng của loại sản phẩm đang chọn</p>
+            </div>
+          </div>
+          <div id="prodDynamicAttrsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+
+        <!-- Khối 4: Thành Phần Combo (Chỉ hiện khi loại là Combo) -->
+        <div id="prodComboSection" class="hidden bg-amber-50/60 border border-amber-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="font-bold text-amber-900 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <i class="ph ph-package text-amber-600"></i>
+                <span>4. Thành Phần Cấu Thành Combo (Quản lý có cấu trúc)</span>
+              </h4>
+              <p class="text-[11px] text-amber-700">Gắn trực tiếp sản phẩm thành phần hoặc định lượng rõ ràng trong bộ combo</p>
+            </div>
+            <button type="button" onclick="addProductComboRow()" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-bold text-[11px] flex items-center gap-1">
+              <i class="ph ph-plus"></i><span>Thêm Thành Phần</span>
+            </button>
+          </div>
+          <div id="prodComboRowsContainer" class="space-y-2"></div>
+        </div>
+
+        <!-- Khối 5: Thư Viện Nhiều Ảnh -->
+        <div class="bg-stone-50/70 border border-stone-200 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-stone-800 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <i class="ph ph-images text-rose-600"></i>
+                <span>5. Thư Viện Hình Ảnh Sản Phẩm</span>
+              </h4>
+              <p class="text-[11px] text-stone-400">Hỗ trợ nhiều ảnh, tải ảnh trực tiếp (JPG/PNG/WEBP ≤ 5MB), sắp xếp thứ tự &amp; chọn ảnh đại diện</p>
+            </div>
+            <label class="px-3 py-1.5 bg-stone-900 hover:bg-black text-white rounded-xl font-bold cursor-pointer flex items-center gap-1.5 text-[11px]">
+              <i class="ph ph-upload-simple"></i>
+              <span>Tải Ảnh Từ Máy</span>
+              <input type="file" id="prodImageFiles" multiple accept=".jpg,.jpeg,.png,.webp,.gif" onchange="handleAdminUploadImages(this)" class="hidden" />
+            </label>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="prodAddImageUrlInput" placeholder="Hoặc dán URL ảnh (https://... hoặc uploads/products/...)" class="flex-1 bg-white border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none" />
+            <button type="button" onclick="addProductImageUrlFromInput()" class="px-3 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-xl font-bold">+ Thêm Ảnh</button>
+          </div>
+          <div id="prodImagesGalleryList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Khối 6: Biến Thể Sản Phẩm -->
+        <div class="bg-white border border-stone-200 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="font-bold text-stone-800 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <i class="ph ph-git-branch text-purple-600"></i>
+                <span>6. Biến Thể Sản Phẩm (Size S / M / L — SKU, Giá &amp; Tồn Kho Riêng)</span>
+              </h4>
+              <p class="text-[11px] text-stone-400">Không bắt buộc nếu sản phẩm chỉ bán 1 phiên bản tiêu chuẩn</p>
+            </div>
+            <button type="button" onclick="addProductVariantRow()" class="px-3 py-1.5 bg-purple-600 hover:bg-purple-700 text-white rounded-xl font-bold text-[11px] flex items-center gap-1">
+              <i class="ph ph-plus"></i><span>Thêm Biến Thể</span>
+            </button>
+          </div>
+          <div id="prodVariantsContainer" class="space-y-2"></div>
+        </div>
+
+        <div class="flex items-center space-x-6 pt-1">
           <label class="flex items-center space-x-2 cursor-pointer">
             <input type="checkbox" id="prodIsActive" checked class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500" />
-            <span class="font-medium text-stone-700">Hiển thị bán trên website</span>
+            <span class="font-medium text-stone-700">Hiển thị mở bán trên website</span>
           </label>
           <label class="flex items-center space-x-2 cursor-pointer">
             <input type="checkbox" id="prodIsFeatured" checked class="w-4 h-4 rounded text-rose-600 focus:ring-rose-500" />
-            <span class="font-medium text-stone-700">Mẫu hoa nổi bật trang chủ</span>
+            <span class="font-medium text-stone-700">Đánh dấu nổi bật</span>
           </label>
         </div>
 
         <div class="pt-3 border-t border-stone-100 flex items-center justify-end space-x-2">
-          <button type="button" onclick="closeProductModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-600 rounded-xl font-medium transition">
-            Hủy
-          </button>
-          <button type="submit" id="prodSaveBtn" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow transition">
-            Lưu Sản Phẩm
-          </button>
+          <button type="button" onclick="closeProductModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-600 rounded-xl font-medium transition">Hủy</button>
+          <button type="submit" id="prodSaveBtn" class="px-6 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow transition">Lưu Sản Phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: PRODUCT ADMIN DETAIL VIEW -->
+  <div id="productDetailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeProductDetailModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-4xl w-full p-6 shadow-2xl z-10 border border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100 mb-4">
+        <h3 id="prodDetailTitle" class="font-bold text-base text-stone-900 font-serif-title">Chi Tiết Sản Phẩm</h3>
+        <button type="button" onclick="closeProductDetailModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div id="prodDetailContent" class="space-y-4 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT PRODUCT TYPE & ASSIGN ATTRIBUTES -->
+  <div id="productTypeModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeProductTypeModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl z-10 border border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100 mb-4">
+        <h3 id="ptModalTitle" class="font-bold text-base text-stone-900 font-serif-title">Quản Lý Loại Sản Phẩm</h3>
+        <button type="button" onclick="closeProductTypeModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400"><i class="ph ph-x"></i></button>
+      </div>
+      <div id="ptFormAlert" class="hidden"></div>
+      <form onsubmit="handleProductTypeSubmit(event)" class="space-y-4 text-xs">
+        <input type="hidden" id="ptEditId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Tên Loại Sản Phẩm *</label>
+            <input type="text" id="ptName" required placeholder="VD: Bó hoa, Bình hoa..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Mã Code (duy nhất)</label>
+            <input type="text" id="ptCode" placeholder="bouquet" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 font-mono" />
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Icon (Phosphor class)</label>
+            <input type="text" id="ptIcon" value="ph-flower-lotus" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 font-mono" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Thứ tự</label>
+              <input type="number" id="ptSortOrder" min="0" value="1" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2" />
+            </div>
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Trạng thái</label>
+              <select id="ptStatus" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2">
+                <option value="active">Hiển thị</option>
+                <option value="hidden">Đang ẩn</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Mô Tả</label>
+          <textarea id="ptDesc" rows="2" class="w-full bg-stone-50 border border-stone-300 rounded-xl p-2.5"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1.5">Bộ Thuộc Tính Áp Dụng Cho Loại Này (Tick chọn, thiết lập Bắt buộc / Lọc / Hiện Client / Thứ tự)</label>
+          <div id="ptAttributesAssignList" class="border border-stone-200 rounded-2xl max-h-60 overflow-y-auto divide-y divide-stone-100 bg-stone-50/50 p-2 space-y-1"></div>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex justify-end gap-2">
+          <button type="button" onclick="closeProductTypeModal()" class="px-4 py-2 bg-stone-100 text-stone-600 rounded-xl">Hủy</button>
+          <button type="submit" id="ptSaveBtn" class="px-5 py-2 bg-rose-600 text-white rounded-xl font-bold">Lưu Loại Sản Phẩm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE / EDIT DYNAMIC ATTRIBUTE -->
+  <div id="attributeModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeAttributeModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl z-10 border border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100 mb-4">
+        <h3 id="attrModalTitle" class="font-bold text-base text-stone-900 font-serif-title">Quản Lý Thuộc Tính Động</h3>
+        <button type="button" onclick="closeAttributeModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400"><i class="ph ph-x"></i></button>
+      </div>
+      <div id="attrFormAlert" class="hidden"></div>
+      <form onsubmit="handleAttributeSubmit(event)" class="space-y-4 text-xs">
+        <input type="hidden" id="attrEditId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Tên Thuộc Tính *</label>
+            <input type="text" id="attrName" required placeholder="VD: Số tầng, Chất liệu chậu..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2" />
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Mã Thuộc Tính</label>
+            <input type="text" id="attrCode" placeholder="Tự sinh nếu để trống" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 font-mono" />
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Kiểu Dữ Liệu *</label>
+            <select id="attrDataType" onchange="toggleAttrOptionsBlock()" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2">
+              <option value="text">Text (Chuỗi ngắn)</option>
+              <option value="number">Number (Số nguyên)</option>
+              <option value="decimal">Decimal (Số thập phân)</option>
+              <option value="boolean">Boolean (Có / Không)</option>
+              <option value="select">Select (Chọn 1)</option>
+              <option value="multi_select">Multi-select (Chọn nhiều)</option>
+              <option value="dimension">Dimension (Kích thước D×R×C)</option>
+              <option value="date">Date (Ngày tháng)</option>
+              <option value="textarea">Textarea (Đoạn văn dài)</option>
+              <option value="image">Image (Ảnh minh họa)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Đơn Vị Đo (nếu có)</label>
+            <input type="text" id="attrUnit" placeholder="cm, cành, tầng, gram..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Mô Tả Ngắn</label>
+          <input type="text" id="attrDesc" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2" />
+        </div>
+        <div id="attrOptionsBlock" class="hidden space-y-1.5">
+          <label class="block font-semibold text-stone-700">Danh Sách Lựa Chọn (Mỗi dòng 1 lựa chọn, định dạng: <code>Tên hiển thị</code> hoặc <code>ma_luu | Tên hiển thị</code>)</label>
+          <textarea id="attrOptionsText" rows="4" placeholder="giay-kraft | Giấy kraft&#10;giay-lua-han | Giấy lụa Hàn Quốc" class="w-full bg-stone-50 border border-stone-300 rounded-xl p-2.5 font-mono"></textarea>
+        </div>
+        <div class="flex items-center gap-5">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="attrIsFilterable" class="w-4 h-4 rounded text-rose-600" />
+            <span class="font-medium text-stone-700">Cho phép dùng làm bộ lọc Client</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="attrIsActive" checked class="w-4 h-4 rounded text-rose-600" />
+            <span class="font-medium text-stone-700">Đang hoạt động</span>
+          </label>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex justify-end gap-2">
+          <button type="button" onclick="closeAttributeModal()" class="px-4 py-2 bg-stone-100 text-stone-600 rounded-xl">Hủy</button>
+          <button type="submit" id="attrSaveBtn" class="px-5 py-2 bg-stone-900 text-white rounded-xl font-bold">Lưu Thuộc Tính</button>
         </div>
       </form>
     </div>
@@ -2178,6 +2642,217 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
     </div>
   </div>
 
+  <!-- MODAL: UPLOAD NHIỀU ẢNH VÀO THƯ MỤC SẢN PHẨM -->
+  <div id="bulkImageUploadModal" class="fixed inset-0 z-[65] hidden flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-100 p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100 mb-4">
+        <h3 class="font-serif-title text-lg font-bold text-stone-900">Tải Lên Nhiều Ảnh Sản Phẩm</h3>
+        <button type="button" onclick="closeBulkImageUploadModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <form onsubmit="handleBulkImageUploadSubmit(event)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Sản phẩm <span class="text-rose-600">*</span></label>
+            <select id="bulkImgProdSelect" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-800"></select>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Loại ảnh</label>
+            <select id="bulkImgTypeSelect" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-800">
+              <option value="detail">Ảnh chi tiết (4:5 WebP)</option>
+              <option value="main">Ảnh đại diện chính (1:1 WebP + Thumbnail)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Nguồn ảnh</label>
+            <select id="bulkImgPlatform" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-800">
+              <option value="local_upload">Chụp thực tế / Tải lên nội bộ</option>
+              <option value="unsplash">Unsplash</option>
+              <option value="pexels">Pexels</option>
+              <option value="pixabay">Pixabay</option>
+              <option value="ai_generated">AI Generated (ghi rõ nguồn AI)</option>
+              <option value="unknown">Khác</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Tác giả / Studio</label>
+            <input type="text" id="bulkImgAuthor" placeholder="VD: Bloomora Studio / Tên tác giả" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-800" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">URL nguồn (nếu lấy từ Pexels/Unsplash/Pixabay)</label>
+          <input type="url" id="bulkImgSourceUrl" placeholder="https://..." class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-800" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Thông tin giấy phép</label>
+            <input type="text" id="bulkImgLicenseInfo" placeholder="VD: Pexels Free Commercial License" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-800" />
+          </div>
+          <label class="flex items-center space-x-2 pt-4 cursor-pointer">
+            <input type="checkbox" id="bulkImgLicenseVerified" class="rounded text-rose-600 focus:ring-rose-500" />
+            <span class="font-semibold text-stone-700">Đã xác minh quyền sử dụng thương mại</span>
+          </label>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Chọn nhiều tệp ảnh (tối đa 10 ảnh/lần) <span class="text-rose-600">*</span></label>
+          <input type="file" id="bulkImgFilesInput" multiple accept="image/*" required onchange="previewBulkSelectedImages(this.files)" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 text-stone-700" />
+          <div id="bulkImgPreviewWrap" class="grid grid-cols-4 gap-2 mt-2"></div>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
+          <button type="button" onclick="closeBulkImageUploadModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Hủy</button>
+          <button type="submit" id="bulkImgSubmitBtn" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Tải Lên &amp; Chuẩn Hóa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CHỈNH SỬA NGUỒN, GIẤY PHÉP & THAY THẾ ẢNH -->
+  <div id="editImageMetaModal" class="fixed inset-0 z-[65] hidden flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-100 p-6">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100 mb-4">
+        <h3 class="font-serif-title text-lg font-bold text-stone-900">Chi Tiết &amp; Bản Quyền Hình Ảnh</h3>
+        <button type="button" onclick="closeEditImageMetaModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <form onsubmit="handleEditImageMetaSubmit(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editImgId" />
+        <div class="flex items-center gap-3 p-3 bg-stone-50 rounded-2xl border border-stone-200">
+          <img id="editImgPreview" src="" alt="" class="w-16 h-16 rounded-xl object-cover border border-stone-200 bg-white" />
+          <div class="min-w-0 flex-1">
+            <div id="editImgPathText" class="font-mono text-[11px] text-stone-700 truncate"></div>
+            <div id="editImgSpecsText" class="text-[11px] text-stone-400 mt-0.5"></div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Loại ảnh</label>
+            <select id="editImgType" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2">
+              <option value="main">Ảnh đại diện (main)</option>
+              <option value="detail">Ảnh chi tiết (detail)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Thứ tự hiển thị</label>
+            <input type="number" id="editImgSortOrder" min="1" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Mô tả Alt Text (SEO)</label>
+          <input type="text" id="editImgAlt" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Nền tảng nguồn</label>
+            <select id="editImgPlatform" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2">
+              <option value="local_upload">Nội bộ / Tự chụp</option>
+              <option value="unsplash">Unsplash</option>
+              <option value="pexels">Pexels</option>
+              <option value="pixabay">Pixabay</option>
+              <option value="ai_generated">AI Generated</option>
+              <option value="unknown">Khác</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Tác giả</label>
+            <input type="text" id="editImgAuthor" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">URL nguồn ảnh</label>
+          <input type="text" id="editImgSourceUrl" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Thông tin giấy phép</label>
+          <input type="text" id="editImgLicenseInfo" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2" />
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <label class="flex items-center space-x-2 cursor-pointer">
+            <input type="checkbox" id="editImgLicenseVerified" class="rounded text-rose-600 focus:ring-rose-500" />
+            <span class="font-semibold text-stone-700">Đã xác minh giấy phép</span>
+          </label>
+          <label class="flex items-center space-x-2 cursor-pointer">
+            <input type="checkbox" id="editImgIsPrimary" class="rounded text-rose-600 focus:ring-rose-500" />
+            <span class="font-semibold text-rose-700">Đặt làm ảnh đại diện</span>
+          </label>
+        </div>
+        <div class="p-3 bg-amber-50/70 rounded-xl border border-amber-200/60">
+          <label class="block font-semibold text-amber-900 mb-1">Thay thế bằng tệp ảnh mới (tùy chọn):</label>
+          <input type="file" id="editImgReplaceFile" accept="image/*" class="w-full text-[11px] text-stone-700" />
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
+          <button type="button" onclick="closeEditImageMetaModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Hủy</button>
+          <button type="submit" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Lưu Thay Đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CHI TIẾT GIAO DỊCH THANH TOÁN, WEBHOOK & HOÀN TIỀN -->
+  <div id="paymentDetailModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closePaymentDetailModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-3xl bg-white rounded-3xl p-6 shadow-2xl border border-stone-100 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">Hồ sơ giao dịch & đối soát</span>
+          <h3 id="payDetailTitle" class="text-lg font-bold text-stone-900 font-serif-title">Chi Tiết Thanh Toán</h3>
+        </div>
+        <button type="button" onclick="closePaymentDetailModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+      <div id="payDetailBody" class="space-y-4 text-xs text-stone-700">
+        Đang tải dữ liệu...
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: THAO TÁC ĐỐI SOÁT / XÁC NHẬN COD / HOÀN TIỀN -->
+  <div id="paymentActionModal" class="fixed inset-0 z-[55] hidden flex items-center justify-center p-4">
+    <div onclick="closePaymentActionModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-stone-100">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+        <div>
+          <h3 id="payActionTitle" class="text-base font-bold text-stone-900 font-serif-title">Thao Tác Giao Dịch</h3>
+          <p id="payActionSubtitle" class="text-[11px] text-stone-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closePaymentActionModal()" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-400">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+      <form onsubmit="submitPaymentActionModal(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="payActionType" />
+        <input type="hidden" id="payActionOrderId" />
+        <input type="hidden" id="payActionPaymentId" />
+
+        <div id="payActionBankRefGroup" class="hidden">
+          <label class="block font-semibold text-stone-700 mb-1">Mã GD / Mã Tham Chiếu Sao Kê Ngân Hàng (*):</label>
+          <input type="text" id="payActionBankRef" placeholder="VD: FT25113000123456" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 font-mono text-stone-800 focus:outline-none focus:ring-1 focus:ring-rose-500" />
+          <span class="text-[10px] text-amber-700 mt-1 block">Bắt buộc đối chiếu khớp sao kê thực tế mới được phép xác nhận thủ công.</span>
+        </div>
+
+        <div id="payActionAmountGroup" class="hidden">
+          <label class="block font-semibold text-stone-700 mb-1">Số Tiền Hoàn Trả (VNĐ):</label>
+          <input type="number" id="payActionAmount" min="1000" step="1000" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 font-mono font-bold text-rose-700 focus:outline-none focus:ring-1 focus:ring-rose-500" />
+          <span id="payActionMaxRefundHint" class="text-[10px] text-stone-500 mt-1 block"></span>
+        </div>
+
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Ghi Chú / Lý Do Nghiệp Vụ:</label>
+          <textarea id="payActionNote" rows="2" placeholder="Nhập lý do chi tiết phục vụ kiểm toán..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-stone-800 focus:outline-none focus:ring-1 focus:ring-rose-500"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
+          <button type="button" onclick="closePaymentActionModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Đóng</button>
+          <button type="submit" id="payActionSubmitBtn" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Xác Nhận</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: LIGHTBOX ZOOM PHOTO -->
   <div id="adminLightboxModal" class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="closeAdminLightbox()">
     <button type="button" onclick="closeAdminLightbox()" class="absolute top-4 right-4 text-white hover:text-rose-400 text-2xl p-2 transition">
@@ -2190,6 +2865,6 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
   <div id="adminToastContainer" class="fixed top-5 right-5 z-[90] flex flex-col items-end space-y-2 pointer-events-none"></div>
 
   <!-- JAVASCRIPT MASTER SPA CONTROLLER -->
-  <script src="js/admin_app.js?v=2.4"></script>
+  <script src="js/admin_app.js?v=2.8"></script>
 </body>
 </html>

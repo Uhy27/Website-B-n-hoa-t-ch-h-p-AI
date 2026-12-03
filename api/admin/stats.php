@@ -10,11 +10,11 @@ require_admin_auth();
 try {
     $pdo = getDBConnection();
 
-    // 1. Chỉ số tổng quan (KPIs)
-    $totalRevenue = (float)$pdo->query("SELECT COALESCE(SUM(total_amount), 0) FROM orders WHERE order_status != 'cancelled'")->fetchColumn();
-    $todayRevenue = (float)$pdo->query("SELECT COALESCE(SUM(total_amount), 0) FROM orders WHERE order_status != 'cancelled' AND DATE(created_at) = CURDATE()")->fetchColumn();
+    // 1. Chỉ số tổng quan (KPIs) - không tính đơn chưa thanh toán (pending_payment) hoặc đã hủy vào doanh thu
+    $totalRevenue = (float)$pdo->query("SELECT COALESCE(SUM(total_amount), 0) FROM orders WHERE order_status NOT IN ('cancelled', 'pending_payment')")->fetchColumn();
+    $todayRevenue = (float)$pdo->query("SELECT COALESCE(SUM(total_amount), 0) FROM orders WHERE order_status NOT IN ('cancelled', 'pending_payment') AND DATE(created_at) = CURDATE()")->fetchColumn();
     $totalOrders  = (int)$pdo->query("SELECT COUNT(*) FROM orders")->fetchColumn();
-    $pendingOrders = (int)$pdo->query("SELECT COUNT(*) FROM orders WHERE order_status IN ('received', 'preparing')")->fetchColumn();
+    $pendingOrders = (int)$pdo->query("SELECT COUNT(*) FROM orders WHERE order_status IN ('confirmed', 'received', 'preparing')")->fetchColumn();
     $photoReadyOrders = (int)$pdo->query("SELECT COUNT(*) FROM orders WHERE order_status = 'photo_ready'")->fetchColumn();
     $deliveringOrders = (int)$pdo->query("SELECT COUNT(*) FROM orders WHERE order_status = 'delivering'")->fetchColumn();
     $completedOrders  = (int)$pdo->query("SELECT COUNT(*) FROM orders WHERE order_status = 'completed'")->fetchColumn();
