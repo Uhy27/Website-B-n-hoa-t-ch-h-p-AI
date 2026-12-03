@@ -3925,6 +3925,7 @@ async function checkAuthSession() {
     AppState.currentUser = null;
   }
   updateAuthUI();
+  handleSocialCallbackParams();
 }
 
 // Cập nhật giao diện Header theo trạng thái đăng nhập
@@ -4160,7 +4161,230 @@ async function handleCustomerLogout() {
   updateAuthUI();
   toggleUserDropdown(false);
   closeMyOrdersModal();
+  closeSocialAccountsModal();
   showToast('Đã đăng xuất tài khoản thành công!', 'info');
+}
+
+// ==========================================
+// PHÂN HỆ: ĐĂNG NHẬP & LIÊN KẾT GOOGLE / FACEBOOK
+// ==========================================
+function startSocialLogin(provider, btnEl, intent = 'login') {
+  if (!['google', 'facebook'].includes(provider)) return;
+  if (btnEl) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = `<i class="ph ph-spinner animate-spin text-base text-rose-600"></i><span>Đang chuyển hướng...</span>`;
+  }
+  const suffix = intent === 'link' ? '?intent=link' : '';
+  window.location.href = `api/auth/${provider}.php${suffix}`;
+}
+
+function handleSocialCallbackParams() {
+  const params = new URLSearchParams(window.location.search);
+  const authError = params.get('auth_error');
+  const socialAction = params.get('social_action');
+  const provider = params.get('provider') || '';
+  const email = params.get('email') || '';
+
+  if (!authError && !socialAction) return;
+
+  const cleanUrl = window.location.pathname + window.location.hash;
+  window.history.replaceState({}, document.title, cleanUrl);
+
+  if (authError) {
+    openAuthModal('login');
+    showAuthAlert(authError);
+    return;
+  }
+
+  const label = provider === 'facebook' ? 'Facebook' : 'Google';
+  if (socialAction === 'login_success') {
+    showToast(`Đăng nhập bằng ${label} thành công!`, 'success');
+  } else if (socialAction === 'linked') {
+    showToast(`Đã liên kết tài khoản ${label} thành công!`, 'success');
+    openSocialAccountsModal();
+  } else if (socialAction === 'confirm_link') {
+    openSocialConfirmLinkModal(provider, email);
+  } else if (socialAction === 'complete_email') {
+    openSocialCompleteEmailModal(provider);
+  }
+}
+
+function closeSocialAccountsModal() {
+  const m = document.getElementById('socialAccountsModal');
+  if (m) m.classList.add('hidden');
+}
+
+function closeSocialActionModal() {
+  const m = document.getElementById('socialActionModal');
+  if (m) m.classList.add('hidden');
+}
+
+async function openSocialAccountsModal() {
+  const modal = document.getElementById('socialAccountsModal');
+  const body = document.getElementById('socialAccountsBody');
+  if (!modal || !body) return;
+  modal.classList.remove('hidden');
+  body.innerHTML = `<div class="py-8 text-center text-stone-400"><i class="ph ph-spinner animate-spin text-2xl text-rose-500"></i><p class="mt-2">Đang tải thông tin liên kết...</p></div>`;
+
+  try {
+    const res = await fetch('api/auth/social_accounts.php');
+    const json = await res.json();
+    if (!json.success || !json.isLoggedIn) {
+      body.innerHTML = `<p class="text-center text-rose-600 py-4">Vui lòng đăng nhập để quản lý liên kết tài khoản.</p>`;
+      return;
+    }
+    renderSocialAccountsModal(json.data);
+  } catch (e) {
+    body.innerHTML = `<p class="text-center text-rose-600 py-4">Không thể tải dữ liệu liên kết. Vui lòng thử lại.</p>`;
+  }
+}
+
+function renderSocialAccountsModal(data) {
+  const body = document.getElementById('socialAccountsBody');
+  if (!body) return;
+  const accounts = data.accounts || {};
+  const providers = [
+    { key: 'google', name: 'Google', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200' },
+    { key: 'facebook', name: 'Facebook', badgeClass: 'bg-blue-50 text-blue-700 border-blue-200' }
+  ];
+
+  body.innerHTML = providers.map(p => {
+    const info = accounts[p.key];
+    const isLinked = !!(info && info.linked);
+    const emailText = isLinked ? (info.email || 'Chưa có email từ nhà cung cấp') : 'Chưa liên kết với tài khoản Bloomora';
+    const actionBtn = isLinked
+      ? `<button type="button" onclick="unlinkSocialAccount('${p.key}')" class="px-3 py-1.5 rounded-xl border border-stone-200 hover:border-rose-300 hover:bg-rose-50 text-stone-700 hover:text-rose-700 font-semibold transition">Ngắt liên kết</button>`
+      : `<button type="button" onclick="startSocialLogin('${p.key}', this, 'link')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold transition shadow-sm">Liên kết</button>`;
+
+    return `
+      <div class="flex items-center justify-between p-3.5 rounded-2xl bg-white border border-stone-200/90 shadow-sm">
+        <div class="min-w-0 pr-3">
+          <div class="flex items-center space-x-2">
+            <span class="font-bold text-stone-900">${p.name}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${isLinked ? p.badgeClass : 'bg-stone-100 text-stone-500 border-stone-200'}">
+              ${isLinked ? 'Đã liên kết' : 'Chưa liên kết'}
+            </span>
+          </div>
+          <p class="text-[11px] text-stone-500 truncate mt-0.5">${escapeHtml(emailText)}</p>
+        </div>
+        <div class="shrink-0">${actionBtn}</div>
+      </div>
+    `;
+  }).join('') + `
+    <p class="text-[11px] text-stone-400 pt-1">
+      ${data.has_password ? 'Tài khoản của bạn đã có mật khẩu đăng nhập truyền thống.' : 'Tài khoản hiện đăng nhập qua mạng xã hội; bạn không thể ngắt phương thức đăng nhập cuối cùng.'}
+    </p>
+  `;
+}
+
+async function unlinkSocialAccount(provider) {
+  try {
+    const res = await fetch('api/auth/social_accounts.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'unlink', provider })
+    });
+    const json = await res.json();
+    if (json.success && json.data) {
+      showToast(json.message || 'Đã ngắt liên kết.', 'success');
+      renderSocialAccountsModal(json.data);
+    } else {
+      showToast(json.message || 'Không thể ngắt liên kết.', 'error');
+    }
+  } catch (e) {
+    showToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+function openSocialConfirmLinkModal(provider, email) {
+  const modal = document.getElementById('socialActionModal');
+  const box = document.getElementById('socialActionContent');
+  if (!modal || !box) return;
+  const label = provider === 'facebook' ? 'Facebook' : 'Google';
+  box.innerHTML = `
+    <h3 class="font-serif-title text-xl font-bold text-stone-900 mb-1">Xác Nhận Liên Kết ${label}</h3>
+    <p class="text-stone-500 mb-4">Email <strong class="text-stone-800">${escapeHtml(email)}</strong> đã có tài khoản Bloomora. Vui lòng nhập mật khẩu Bloomora hiện tại để xác nhận liên kết an toàn.</p>
+    <div id="socialActionAlert" class="hidden mb-3 p-2.5 rounded-xl bg-rose-50 text-rose-700 font-semibold"></div>
+    <form onsubmit="submitSocialConfirmLink(event)" class="space-y-3">
+      <input type="password" id="socialConfirmPassword" required placeholder="Nhập mật khẩu Bloomora..."
+        class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+      <button type="submit" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold transition">Xác Nhận Liên Kết & Đăng Nhập</button>
+    </form>
+  `;
+  modal.classList.remove('hidden');
+}
+
+async function submitSocialConfirmLink(e) {
+  e.preventDefault();
+  const pw = document.getElementById('socialConfirmPassword')?.value || '';
+  const alertEl = document.getElementById('socialActionAlert');
+  try {
+    const res = await fetch('api/auth/social_accounts.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'confirm_link', password: pw })
+    });
+    const json = await res.json();
+    if (json.success && json.data) {
+      AppState.currentUser = json.data;
+      updateAuthUI();
+      closeSocialActionModal();
+      showToast(json.message || 'Liên kết thành công!', 'success');
+    } else if (alertEl) {
+      alertEl.textContent = json.message || 'Xác nhận thất bại.';
+      alertEl.classList.remove('hidden');
+    }
+  } catch (err) {
+    if (alertEl) {
+      alertEl.textContent = 'Lỗi kết nối máy chủ.';
+      alertEl.classList.remove('hidden');
+    }
+  }
+}
+
+function openSocialCompleteEmailModal(provider) {
+  const modal = document.getElementById('socialActionModal');
+  const box = document.getElementById('socialActionContent');
+  if (!modal || !box) return;
+  box.innerHTML = `
+    <h3 class="font-serif-title text-xl font-bold text-stone-900 mb-1">Bổ Sung Email Xác Minh</h3>
+    <p class="text-stone-500 mb-4">Facebook chưa chia sẻ địa chỉ email của bạn. Vui lòng nhập email thật để hoàn tất tạo tài khoản Bloomora.</p>
+    <div id="socialActionAlert" class="hidden mb-3 p-2.5 rounded-xl bg-rose-50 text-rose-700 font-semibold"></div>
+    <form onsubmit="submitSocialCompleteEmail(event)" class="space-y-3">
+      <input type="email" id="socialMissingEmail" required placeholder="nhap-email-cua-ban@gmail.com"
+        class="w-full px-3.5 py-2.5 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-rose-500 focus:outline-none" />
+      <button type="submit" class="w-full py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold transition">Hoàn Tất Đăng Ký</button>
+    </form>
+  `;
+  modal.classList.remove('hidden');
+}
+
+async function submitSocialCompleteEmail(e) {
+  e.preventDefault();
+  const email = document.getElementById('socialMissingEmail')?.value.trim() || '';
+  const alertEl = document.getElementById('socialActionAlert');
+  try {
+    const res = await fetch('api/auth/social_accounts.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'complete_email', email })
+    });
+    const json = await res.json();
+    if (json.success && json.data) {
+      AppState.currentUser = json.data;
+      updateAuthUI();
+      closeSocialActionModal();
+      showToast(json.message || 'Đăng ký thành công!', 'success');
+    } else if (alertEl) {
+      alertEl.textContent = json.message || 'Không thể hoàn tất đăng ký.';
+      alertEl.classList.remove('hidden');
+    }
+  } catch (err) {
+    if (alertEl) {
+      alertEl.textContent = 'Lỗi kết nối máy chủ.';
+      alertEl.classList.remove('hidden');
+    }
+  }
 }
 
 // ==========================================

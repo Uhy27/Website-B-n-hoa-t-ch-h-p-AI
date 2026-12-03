@@ -7,6 +7,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/helpers.php';
 require_once __DIR__ . '/../config/payment.php';
+require_once __DIR__ . '/../config/oauth.php';
 
 spl_autoload_register(function (string $class): void {
     foreach ([__DIR__ . '/../app/Services/', __DIR__ . '/../app/Payments/'] as $base) {
