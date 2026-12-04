@@ -72,12 +72,19 @@ class BankTransferProvider implements PaymentGatewayInterface
 
         $txRef = (string)$payment['transaction_reference'];
         $amt = (int)round((float)$payment['amount']);
-        $qrImageUrl = 'https://img.vietqr.io/image/'
-            . rawurlencode($bank['bank_id']) . '-'
-            . rawurlencode($bank['account_no']) . '-compact2.png'
-            . '?amount=' . $amt
-            . '&addInfo=' . rawurlencode($txRef)
-            . '&accountName=' . rawurlencode($bank['account_name']);
+        $subProvider = strtolower((string)($this->cfg['provider'] ?? 'sepay'));
+        $qrImageUrl = ($subProvider === 'vietqr_legacy')
+            ? ('https://img.vietqr.io/image/'
+                . rawurlencode($bank['bank_id']) . '-'
+                . rawurlencode($bank['account_no']) . '-compact2.png'
+                . '?amount=' . $amt
+                . '&addInfo=' . rawurlencode($txRef)
+                . '&accountName=' . rawurlencode($bank['account_name']))
+            : ('https://qr.sepay.vn/img?acc=' . rawurlencode($bank['account_no'])
+                . '&bank=' . rawurlencode($bank['bank_id'])
+                . '&amount=' . $amt
+                . '&des=' . rawurlencode($txRef)
+                . '&template=compact');
 
         return [
             'success'            => true,
@@ -154,6 +161,9 @@ class BankTransferProvider implements PaymentGatewayInterface
         $content = (string)($item['content'] ?? ($item['description'] ?? ($item['addInfo'] ?? '')));
         $explicitCode = trim((string)($item['code'] ?? ($item['transaction_reference'] ?? '')));
         $providerTxId = trim((string)($item['referenceCode'] ?? ($item['id'] ?? ($item['provider_transaction_id'] ?? ''))));
+        $recvAccDigits = preg_replace('/\D+/', '', (string)($item['accountNumber'] ?? ''));
+        $bankInfo = $this->resolveBankAccountInfo();
+        $expectedAccDigits = preg_replace('/\D+/', '', (string)($bankInfo['account_no'] ?? ''));
 
         // Tách mã tham chiếu BM... hoặc mã đơn BL... từ nội dung chuyển khoản
         $txRef = $explicitCode;
@@ -162,11 +172,16 @@ class BankTransferProvider implements PaymentGatewayInterface
         }
 
         $status = 'failed';
+        $respMsg = $content ?: 'Bank transfer webhook';
         if ($sigValid) {
-            if ($transferType === 'in' && $amount > 0) {
+            if ($recvAccDigits !== '' && $expectedAccDigits !== '' && $recvAccDigits !== $expectedAccDigits) {
+                $status = 'ignored';
+                $respMsg = 'Số tài khoản nhận tiền không khớp cấu hình Bloomora.';
+            } elseif ($transferType === 'in' && $amount > 0) {
                 $status = 'paid';
             } else {
                 $status = 'ignored';
+                $respMsg = 'Giao dịch không phải tiền vào hoặc số tiền <= 0.';
             }
         }
 
@@ -180,7 +195,7 @@ class BankTransferProvider implements PaymentGatewayInterface
             'amount'                  => $amount,
             'status'                  => $status,
             'response_code'           => $sigValid ? '200' : '401',
-            'response_message'        => $sigValid ? ($content ?: 'Bank transfer webhook') : 'Xác thực Webhook ngân hàng thất bại.',
+            'response_message'        => $sigValid ? $respMsg : 'Xác thực Webhook ngân hàng thất bại.',
             'raw_sanitized'           => bloomora_mask_sensitive_payload($params),
         ];
     }

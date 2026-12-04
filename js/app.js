@@ -3341,6 +3341,22 @@ function showOrderSuccessModal(order) {
   updateFloatingActionsVisibility();
 }
 
+function bloomoraCopyPaymentField(value, label = 'thông tin') {
+  const txt = String(value || '');
+  if (!txt) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(`Đã sao chép ${label}: ${txt}`, 'success')).catch(() => {});
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(`Đã sao chép ${label}: ${txt}`, 'success');
+  }
+}
+
 function renderPaymentStatusView(payment, order = null, hintResult = null) {
   const container = document.getElementById('orderSuccessContent');
   if (!container) return;
@@ -3434,30 +3450,61 @@ function renderPaymentStatusView(payment, order = null, hintResult = null) {
     `;
 
     if (prov === 'bank_transfer') {
-      const bank = payment.bank_info || { bank_name: 'MBBank (Quân Đội)', account_no: '0988123456', account_name: 'CONG TY TNHH BLOOMORA FLORIST' };
+      const bank = payment.bank_info || { bank_name: 'MBBank (Quân Đội)', account_no: '', account_name: 'CONG TY TNHH BLOOMORA FLORIST' };
       const qrUrl = payment.qr_image_url || order?.vietqrUrl || '';
+      const rawAmt = Math.round(Number(payment.amount || 0));
       paymentBoxHtml = `
-        <div class="vietqr-box text-left mb-5">
-          <div class="flex items-center justify-between pb-2.5 border-b border-sky-400/40 mb-3">
-            <span class="font-bold text-sm tracking-wider">CHUYỂN KHOẢN QR THEO ĐƠN HÀNG</span>
-            <span class="text-[11px] bg-white text-sky-700 px-2.5 py-0.5 rounded-full font-bold">
+        <div class="vietqr-box text-left mb-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-[#FFFDF9] via-rose-50/40 to-amber-50/40 border border-amber-200/80 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-200/70 mb-3.5">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-700">BLOOMORA PAYMENT • SEPAY</span>
+              <span class="font-bold text-sm text-stone-900">Quét mã QR để thanh toán tự động</span>
+            </div>
+            <span class="text-[11px] bg-white text-rose-700 border border-rose-200 px-2.5 py-0.5 rounded-full font-bold shadow-sm">
               ${payment.webhook_configured ? 'Tự động xác nhận Webhook' : 'Chờ đối soát chuyển khoản'}
             </span>
           </div>
           ${!payment.webhook_configured ? `
             <div class="mb-3 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-              <i class="ph ph-info text-amber-600"></i> Lưu ý: Cửa hàng chưa kết nối Webhook ngân hàng tự động. Sau khi chuyển khoản đúng nội dung, đơn sẽ được xác minh khi kết nối Webhook hoặc qua bộ phận đối soát.
+              <i class="ph ph-info text-amber-600"></i> Lưu ý: Cửa hàng chưa kết nối SePay API Token/Webhook tự động. Sau khi chuyển khoản đúng nội dung, đơn sẽ được đối soát sau khi kết nối Webhook hoặc bởi Admin.
             </div>
           ` : ''}
-          <div class="flex flex-col sm:flex-row items-center gap-4 bg-white p-4 rounded-xl text-gray-800">
-            <img src="${escapeHtml(qrUrl)}" alt="Mã VietQR ${escapeHtml(orderCode)}" class="w-44 h-44 object-contain rounded-lg border border-gray-200 shadow-sm" />
-            <div class="space-y-1.5 text-xs flex-1">
-              <p>Ngân hàng: <strong class="text-sky-700">${escapeHtml(bank.bank_name)}</strong></p>
-              <p>Số tài khoản: <strong class="font-mono text-sm text-gray-900 font-bold">${escapeHtml(bank.account_no)}</strong></p>
-              <p>Chủ TK: <strong class="uppercase text-gray-900">${escapeHtml(bank.account_name)}</strong></p>
-              <p>Số tiền chính xác: <strong class="text-rose-600 font-bold text-sm font-mono">${formatCurrency(payment.amount)}</strong></p>
-              <p>Nội dung CK: <strong class="text-amber-700 font-mono bg-amber-50 px-2 py-0.5 rounded border border-amber-200 select-all">${escapeHtml(txRef)}</strong></p>
-              <p class="text-[11px] text-gray-500 pt-1 italic">* Giữ nguyên nội dung chuyển khoản <strong class="font-mono">${escapeHtml(txRef)}</strong> và đúng số tiền để hệ thống đối chiếu tự động.</p>
+          <div class="flex flex-col sm:flex-row items-center gap-4 bg-white p-4 rounded-2xl border border-stone-100 shadow-sm text-gray-800">
+            <img src="${escapeHtml(qrUrl)}" alt="Mã QR SePay ${escapeHtml(orderCode)}" class="w-44 h-44 object-contain rounded-xl border border-amber-200/80 bg-[#FFFDF9] p-1.5 shadow-sm shrink-0" />
+            <div class="space-y-2 text-xs flex-1 w-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-stone-500">Ngân hàng:</span>
+                <strong class="text-stone-900 text-right">${escapeHtml(bank.bank_name)}</strong>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-stone-500">Số tài khoản:</span>
+                <div class="flex items-center gap-1.5">
+                  <strong class="font-mono text-sm text-stone-900 font-bold">${escapeHtml(bank.account_no)}</strong>
+                  <button type="button" onclick="bloomoraCopyPaymentField('${escapeHtml(bank.account_no)}', 'số tài khoản')"
+                    class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-rose-50 text-stone-700 hover:text-rose-700 text-[10px] font-bold border border-stone-200 transition">Sao chép</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-stone-500">Chủ TK:</span>
+                <strong class="uppercase text-stone-900 text-right">${escapeHtml(bank.account_name)}</strong>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-stone-500">Số tiền chính xác:</span>
+                <div class="flex items-center gap-1.5">
+                  <strong class="text-rose-600 font-bold text-sm font-mono">${formatCurrency(payment.amount)}</strong>
+                  <button type="button" onclick="bloomoraCopyPaymentField('${rawAmt}', 'số tiền')"
+                    class="px-2 py-0.5 rounded-lg bg-stone-100 hover:bg-rose-50 text-stone-700 hover:text-rose-700 text-[10px] font-bold border border-stone-200 transition">Sao chép</button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-stone-500">Nội dung CK:</span>
+                <div class="flex items-center gap-1.5">
+                  <strong class="text-amber-800 font-mono bg-amber-50 px-2 py-0.5 rounded border border-amber-200 select-all">${escapeHtml(txRef)}</strong>
+                  <button type="button" onclick="bloomoraCopyPaymentField('${escapeHtml(txRef)}', 'nội dung chuyển khoản')"
+                    class="px-2 py-0.5 rounded-lg bg-amber-100/80 hover:bg-amber-200 text-amber-900 text-[10px] font-bold border border-amber-300 transition">Sao chép</button>
+                </div>
+              </div>
+              <p class="text-[11px] text-stone-500 pt-1 italic">* Giữ nguyên nội dung chuyển khoản <strong class="font-mono text-stone-800">${escapeHtml(txRef)}</strong> và đúng số tiền để SePay đối chiếu tự động.</p>
             </div>
           </div>
         </div>

@@ -1263,6 +1263,10 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
               <button onclick="loadAdminReviews(1)" class="p-2 bg-stone-100 hover:bg-stone-200 rounded-xl text-stone-600 transition" title="Làm mới">
                 <i class="ph ph-arrows-clockwise text-base"></i>
               </button>
+              <button onclick="openReviewCrudModal()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow transition flex items-center space-x-1">
+                <i class="ph ph-plus-bold"></i>
+                <span>Thêm Đánh Giá</span>
+              </button>
             </div>
           </div>
 
@@ -1305,6 +1309,10 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
               />
               <button onclick="loadAdminCustomers()" class="px-3.5 py-2 bg-stone-900 hover:bg-black text-white rounded-xl font-semibold transition">
                 Tìm Kiếm
+              </button>
+              <button onclick="openCustomerModal()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow transition flex items-center space-x-1">
+                <i class="ph ph-plus-bold"></i>
+                <span>Thêm Khách Hàng</span>
               </button>
             </div>
           </div>
@@ -2848,6 +2856,101 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
         <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
           <button type="button" onclick="closePaymentActionModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Đóng</button>
           <button type="submit" id="payActionSubmitBtn" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Xác Nhận</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM / SỬA KHÁCH HÀNG -->
+  <div id="customerCrudModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeCustomerModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full shadow-2xl z-10 border border-stone-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50">
+        <h3 id="customerModalTitle" class="text-base font-bold text-stone-900 font-serif-title">Thêm Khách Hàng Mới</h3>
+        <button type="button" onclick="closeCustomerModal()" class="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <form onsubmit="handleSaveCustomer(event)" class="p-6 space-y-3 text-xs">
+        <input type="hidden" id="custIdInput" value="">
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Họ Và Tên <span class="text-rose-500">*</span></label>
+          <input type="text" id="custNameInput" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-rose-500">
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Email <span class="text-rose-500">*</span></label>
+          <input type="email" id="custEmailInput" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-rose-500">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Số Điện Thoại</label>
+            <input type="text" id="custPhoneInput" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-rose-500">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Trạng Thái</label>
+            <select id="custStatusInput" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+              <option value="active">Hoạt động</option>
+              <option value="inactive">Tạm ngưng</option>
+              <option value="banned">Bị khóa</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Mật Khẩu <span class="text-stone-400 font-normal">(để trống nếu giữ nguyên / tạo ngẫu nhiên)</span></label>
+          <input type="password" id="custPasswordInput" placeholder="Ít nhất 6 ký tự nếu đặt mới..." class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-rose-500">
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
+          <button type="button" onclick="closeCustomerModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Đóng</button>
+          <button type="submit" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Lưu Khách Hàng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM / SỬA ĐÁNH GIÁ -->
+  <div id="reviewCrudModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeReviewCrudModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full shadow-2xl z-10 border border-stone-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50">
+        <h3 id="reviewCrudModalTitle" class="text-base font-bold text-stone-900 font-serif-title">Thêm Đánh Giá Mới</h3>
+        <button type="button" onclick="closeReviewCrudModal()" class="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <form onsubmit="handleSaveReviewCrud(event)" class="p-6 space-y-3 text-xs">
+        <input type="hidden" id="revCrudIdInput" value="">
+        <div id="revCrudProductRow">
+          <label class="block font-semibold text-stone-700 mb-1">ID Sản Phẩm <span class="text-rose-500">*</span></label>
+          <input type="number" id="revCrudProductIdInput" min="1" placeholder="Ví dụ: 1" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-rose-500">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Tên Khách Hàng <span class="text-rose-500">*</span></label>
+            <input type="text" id="revCrudNameInput" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-rose-500">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Số Sao (1 - 5)</label>
+            <select id="revCrudRatingInput" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+              <option value="5">5 Sao</option>
+              <option value="4">4 Sao</option>
+              <option value="3">3 Sao</option>
+              <option value="2">2 Sao</option>
+              <option value="1">1 Sao</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Nội Dung Nhận Xét <span class="text-rose-500">*</span></label>
+          <textarea id="revCrudCommentInput" rows="3" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-rose-500"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Trạng Thái Kiểm Duyệt</label>
+          <select id="revCrudStatusInput" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+            <option value="approved">Đã duyệt (Approved)</option>
+            <option value="pending">Chờ duyệt (Pending)</option>
+            <option value="hidden">Tạm ẩn (Hidden)</option>
+            <option value="rejected">Từ chối (Rejected)</option>
+          </select>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
+          <button type="button" onclick="closeReviewCrudModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Đóng</button>
+          <button type="submit" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Lưu Đánh Giá</button>
         </div>
       </form>
     </div>

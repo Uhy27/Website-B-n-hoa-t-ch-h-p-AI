@@ -18,20 +18,32 @@ function bloomora_payment_config(): array
         $baseUrl = 'http://127.0.0.1:8000';
     }
 
+    $envMode = strtolower((string)(bloomora_env('PAYMENT_ENV', '') ?: bloomora_env('PAYMENT_ENVIRONMENT', 'sandbox')));
+    if ($envMode === 'development') {
+        $envMode = 'sandbox';
+    }
+
+    $sepayOrBankProvider = strtolower((string)(bloomora_env('PAYMENT_PROVIDER', '') ?: bloomora_env('BANK_AUTO_PROVIDER', 'sepay')));
+    $bankCode    = trim((string)(bloomora_env('SEPAY_BANK_CODE', '') ?: bloomora_env('BANK_ID', '')));
+    $bankAcc     = trim((string)(bloomora_env('SEPAY_BANK_ACCOUNT', '') ?: bloomora_env('BANK_ACCOUNT_NO', '')));
+    $accountName = trim((string)(bloomora_env('SEPAY_ACCOUNT_NAME', '') ?: bloomora_env('BANK_ACCOUNT_NAME', '')));
+    $apiToken    = trim((string)(bloomora_env('SEPAY_API_TOKEN', '') ?: bloomora_env('BANK_WEBHOOK_API_KEY', '')));
+    $whSecret    = trim((string)(bloomora_env('SEPAY_WEBHOOK_SECRET', '') ?: bloomora_env('BANK_WEBHOOK_SECRET', '')));
+
     return [
-        'env'               => strtolower((string)bloomora_env('PAYMENT_ENV', 'sandbox')),
+        'env'               => $envMode,
         'base_url'          => $baseUrl,
         'expire_minutes'    => max(5, min(1440, (int)bloomora_env('PAYMENT_EXPIRE_MINUTES', '15'))),
         'sandbox_simulator' => in_array(strtolower((string)bloomora_env('PAYMENT_SANDBOX_SIMULATOR', '0')), ['1', 'true', 'yes'], true),
 
         'bank' => [
-            'provider'        => strtolower((string)bloomora_env('BANK_AUTO_PROVIDER', 'bank_qr')),
-            'bank_id'         => (string)bloomora_env('BANK_ID', ''),
+            'provider'        => $sepayOrBankProvider,
+            'bank_id'         => $bankCode,
             'bank_name'       => (string)bloomora_env('BANK_NAME', ''),
-            'account_no'      => (string)bloomora_env('BANK_ACCOUNT_NO', ''),
-            'account_name'    => (string)bloomora_env('BANK_ACCOUNT_NAME', ''),
-            'webhook_api_key' => (string)bloomora_env('BANK_WEBHOOK_API_KEY', ''),
-            'webhook_secret'  => (string)bloomora_env('BANK_WEBHOOK_SECRET', ''),
+            'account_no'      => $bankAcc,
+            'account_name'    => $accountName,
+            'webhook_api_key' => $apiToken,
+            'webhook_secret'  => $whSecret,
         ],
 
         'vnpay' => [

@@ -293,6 +293,36 @@ try {
         json_response(['success' => true, 'message' => 'Cập nhật trạng thái đơn hàng thành công.']);
     }
 
+    if ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
+        $orderId = (int)($_GET['id'] ?? 0);
+        $adminId = (int)$_SESSION['user_id'];
+        if ($orderId <= 0) {
+            json_response(['success' => false, 'message' => 'Thiếu ID đơn hàng cần xóa.'], 400);
+        }
+
+        $pdo->beginTransaction();
+        $st = $pdo->prepare("SELECT id, order_code, order_status, payment_status FROM orders WHERE id = :id FOR UPDATE");
+        $st->execute([':id' => $orderId]);
+        $order = $st->fetch(PDO::FETCH_ASSOC);
+        if (!$order) {
+            $pdo->rollBack();
+            json_response(['success' => false, 'message' => 'Không tìm thấy đơn hàng.'], 404);
+        }
+        if ($order['order_status'] !== 'cancelled') {
+            $pdo->rollBack();
+            json_response(['success' => false, 'message' => 'Chỉ được xóa vĩnh viễn đơn hàng đã ở trạng thái Đã hủy (Cancelled).'], 409);
+        }
+        if (in_array($order['payment_status'], ['paid', 'partially_refunded'], true)) {
+            $pdo->rollBack();
+            json_response(['success' => false, 'message' => 'Không thể xóa đơn hàng đã phát sinh thu tiền trực tuyến để bảo toàn sổ kế toán.'], 409);
+        }
+
+        $pdo->prepare("DELETE FROM orders WHERE id = :id")->execute([':id' => $orderId]);
+        log_activity($adminId, 'delete_order', 'orders', $orderId, "Xóa đơn hàng đã hủy #{$order['order_code']}");
+        $pdo->commit();
+        json_response(['success' => true, 'message' => 'Đã xóa đơn hàng #' . $order['order_code'] . ' thành công.']);
+    }
+
     json_response(['success' => false, 'message' => 'Phương thức HTTP không được hỗ trợ.'], 405);
 
 } catch (Throwable $e) {

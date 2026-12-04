@@ -616,6 +616,11 @@ function renderOrdersTable(orders) {
           <button onclick="openUpdateOrderModal(${o.id})" class="px-2.5 py-1.5 bg-stone-900 hover:bg-black text-white rounded-lg text-xs font-semibold shadow transition">
             Cập nhật
           </button>
+          ${o.order_status === 'cancelled' && o.payment_status !== 'paid' && o.payment_status !== 'partially_refunded' ? `
+            <button onclick="deleteAdminOrder(${o.id}, '${escapeHtml(o.order_code)}')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Xóa đơn đã hủy">
+              <i class="ph ph-trash text-sm"></i>
+            </button>
+          ` : ''}
         </td>
       </tr>
     `;
@@ -4248,6 +4253,7 @@ async function handleDeletePromotion(id, code) {
 // 9. PHÂN HỆ KIỂM DUYỆT ĐÁNH GIÁ
 // ==========================================================================
 let currentReviewsPage = 1;
+let currentAdminReviews = [];
 
 async function loadAdminReviews(page = 1) {
   currentReviewsPage = page;
@@ -4276,7 +4282,8 @@ async function loadAdminReviews(page = 1) {
       document.getElementById('statRevRejected').textContent = (Number(s.rejected || 0) + Number(s.hidden || 0));
     }
 
-    renderAdminReviewsTable(json.data || []);
+    currentAdminReviews = json.data || [];
+    renderAdminReviewsTable(currentAdminReviews);
   } catch (err) {
     if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-rose-500">Lỗi kết nối kiểm duyệt.</td></tr>`;
   }
@@ -4352,7 +4359,10 @@ function renderAdminReviewsTable(reviews) {
         </button>
       `;
     }
-    actionsHtml += `</div>`;
+    actionsHtml += `
+      <button onclick="openReviewCrudModal(${r.id})" class="p-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg transition" title="Sửa đánh giá"><i class="ph ph-pencil-simple text-sm"></i></button>
+      <button onclick="deleteAdminReview(${r.id})" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Xóa đánh giá"><i class="ph ph-trash text-sm"></i></button>
+    </div>`;
 
     return `
       <tr class="hover:bg-stone-50 transition">
@@ -4538,9 +4548,15 @@ function renderCustomersTable(customers) {
             ${u.status === 'active' ? 'Hoạt động' : 'Bị khóa'}
           </span>
         </td>
-        <td class="py-3 px-4 text-right">
+        <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+          <button onclick="openCustomerModal(${u.id})" class="p-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg transition" title="Sửa khách hàng">
+            <i class="ph ph-pencil-simple text-sm"></i>
+          </button>
           <button onclick="handleToggleCustomer(${u.id}, '${u.status}')" class="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-semibold transition">
             ${u.status === 'active' ? 'Khóa' : 'Mở khóa'}
+          </button>
+          <button onclick="deleteAdminCustomer(${u.id}, '${escapeHtml(u.full_name)}')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Xóa khách hàng">
+            <i class="ph ph-trash text-sm"></i>
           </button>
         </td>
       </tr>
@@ -4558,6 +4574,160 @@ async function handleToggleCustomer(id, currentStatus) {
     });
     loadAdminCustomers();
   } catch (e) {}
+}
+
+function openCustomerModal(id = null) {
+  const modal = document.getElementById('customerCrudModal');
+  if (!modal) return;
+  const cust = id ? currentCustomers.find(c => Number(c.id) === Number(id)) : null;
+  document.getElementById('customerModalTitle').textContent = cust ? `Sửa Khách Hàng #${cust.id}` : 'Thêm Khách Hàng Mới';
+  document.getElementById('custIdInput').value = cust ? cust.id : '';
+  document.getElementById('custNameInput').value = cust ? (cust.full_name || '') : '';
+  document.getElementById('custEmailInput').value = cust ? (cust.email || '') : '';
+  document.getElementById('custPhoneInput').value = cust ? (cust.phone || '') : '';
+  document.getElementById('custStatusInput').value = cust ? (cust.status || 'active') : 'active';
+  document.getElementById('custPasswordInput').value = '';
+  modal.classList.remove('hidden');
+}
+
+function closeCustomerModal() {
+  document.getElementById('customerCrudModal')?.classList.add('hidden');
+}
+
+async function handleSaveCustomer(e) {
+  e.preventDefault();
+  const id = document.getElementById('custIdInput').value;
+  const payload = {
+    full_name: document.getElementById('custNameInput').value.trim(),
+    email: document.getElementById('custEmailInput').value.trim(),
+    phone: document.getElementById('custPhoneInput').value.trim(),
+    status: document.getElementById('custStatusInput').value,
+    password: document.getElementById('custPasswordInput').value
+  };
+  try {
+    const url = id ? `../api/admin/customers.php?id=${id}` : '../api/admin/customers.php';
+    const res = await fetch(url, {
+      method: id ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (json.success) {
+      showAdminToast(json.message || 'Lưu khách hàng thành công!', 'success');
+      closeCustomerModal();
+      loadAdminCustomers();
+    } else {
+      showAdminToast(json.message || 'Không thể lưu khách hàng.', 'error');
+    }
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+async function deleteAdminCustomer(id, name) {
+  if (!confirm(`Xóa khách hàng "${name}" (#${id})?`)) return;
+  try {
+    const res = await fetch(`../api/admin/customers.php?id=${id}`, { method: 'DELETE' });
+    const json = await res.json();
+    if (json.success) {
+      showAdminToast(json.message || 'Đã xóa khách hàng.', 'success');
+      loadAdminCustomers();
+    } else {
+      showAdminToast(json.message || 'Không thể xóa khách hàng.', 'error');
+    }
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+function openReviewCrudModal(id = null) {
+  const modal = document.getElementById('reviewCrudModal');
+  if (!modal) return;
+  const rev = id ? currentAdminReviews.find(r => Number(r.id) === Number(id)) : null;
+  document.getElementById('reviewCrudModalTitle').textContent = rev ? `Sửa Đánh Giá #${rev.id}` : 'Thêm Đánh Giá Mới';
+  document.getElementById('revCrudIdInput').value = rev ? rev.id : '';
+  document.getElementById('revCrudProductRow').classList.toggle('hidden', !!rev);
+  document.getElementById('revCrudProductIdInput').value = rev ? (rev.product_id || '') : '1';
+  document.getElementById('revCrudNameInput').value = rev ? (rev.user_name || '') : '';
+  document.getElementById('revCrudRatingInput').value = rev ? String(rev.rating || 5) : '5';
+  document.getElementById('revCrudCommentInput').value = rev ? (rev.comment || '') : '';
+  document.getElementById('revCrudStatusInput').value = rev ? (rev.moderation_status || 'approved') : 'approved';
+  modal.classList.remove('hidden');
+}
+
+function closeReviewCrudModal() {
+  document.getElementById('reviewCrudModal')?.classList.add('hidden');
+}
+
+async function handleSaveReviewCrud(e) {
+  e.preventDefault();
+  const id = document.getElementById('revCrudIdInput').value;
+  const payload = {
+    customer_name: document.getElementById('revCrudNameInput').value.trim(),
+    rating: Number(document.getElementById('revCrudRatingInput').value || 5),
+    comment: document.getElementById('revCrudCommentInput').value.trim(),
+    status: document.getElementById('revCrudStatusInput').value
+  };
+  try {
+    let res;
+    if (id) {
+      res = await fetch(`../api/admin/reviews.php?id=${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } else {
+      payload.action = 'create';
+      payload.product_id = Number(document.getElementById('revCrudProductIdInput').value || 0);
+      res = await fetch('../api/admin/reviews.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }
+    const json = await res.json();
+    if (json.success) {
+      showAdminToast(json.message || 'Lưu đánh giá thành công!', 'success');
+      closeReviewCrudModal();
+      loadAdminReviews(currentReviewsPage);
+    } else {
+      showAdminToast(json.message || 'Không thể lưu đánh giá.', 'error');
+    }
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+async function deleteAdminReview(id) {
+  if (!confirm(`Xóa vĩnh viễn đánh giá #${id}?`)) return;
+  try {
+    const res = await fetch(`../api/admin/reviews.php?id=${id}`, { method: 'DELETE' });
+    const json = await res.json();
+    if (json.success) {
+      showAdminToast(json.message || 'Đã xóa đánh giá.', 'success');
+      loadAdminReviews(currentReviewsPage);
+    } else {
+      showAdminToast(json.message || 'Không thể xóa đánh giá.', 'error');
+    }
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+async function deleteAdminOrder(id, orderCode) {
+  if (!confirm(`Xóa vĩnh viễn đơn hàng đã hủy #${orderCode}?`)) return;
+  try {
+    const res = await fetch(`../api/admin/orders.php?id=${id}`, { method: 'DELETE' });
+    const json = await res.json();
+    if (json.success) {
+      showAdminToast(json.message || 'Đã xóa đơn hàng.', 'success');
+      loadAdminOrders();
+    } else {
+      showAdminToast(json.message || 'Không thể xóa đơn hàng.', 'error');
+    }
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
 }
 
 // ==========================================================================
