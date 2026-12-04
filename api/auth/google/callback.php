@@ -8,7 +8,7 @@ api_only_method('GET');
 $cfg = bloomora_oauth_config();
 $baseUrl = $cfg['base_url'];
 $redirectErr = function (string $msg) use ($baseUrl): void {
-    header('Location: ' . $baseUrl . '/index.html?auth_error=' . rawurlencode($msg));
+    header('Location: ' . $baseUrl . '/index.php?auth_error=' . rawurlencode($msg));
     exit;
 };
 
@@ -48,15 +48,15 @@ try {
 
     if ($result['status'] === 'confirm_link_required') {
         $_SESSION['pending_social_link'] = array_merge($result['profile'], ['expires_at' => time() + 600]);
-        header('Location: ' . $baseUrl . '/index.html?social_action=confirm_link&provider=google&email=' . rawurlencode($result['email']));
+        header('Location: ' . $baseUrl . '/index.php?social_action=confirm_link&provider=google&email=' . rawurlencode($result['email']));
         exit;
     }
     if ($result['status'] === 'linked') {
-        header('Location: ' . $baseUrl . '/index.html?social_action=linked&provider=google');
+        header('Location: ' . $baseUrl . '/index.php?social_action=linked&provider=google');
         exit;
     }
 
-    header('Location: ' . $baseUrl . '/index.html?social_action=login_success&provider=google');
+    header('Location: ' . $baseUrl . '/index.php?social_action=login_success&provider=google');
     exit;
 } catch (Throwable $e) {
     error_log('[Google OAuth Callback] ' . $e->getMessage());

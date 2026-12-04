@@ -10,7 +10,7 @@ $baseUrl = $cfg['base_url'];
 $svc = new GoogleOAuthService($cfg['google']);
 
 if (!$svc->isConfigured()) {
-    header('Location: ' . $baseUrl . '/index.html?auth_error=' . rawurlencode('Đăng nhập Google chưa được cấu hình (thiếu GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET trong .env).'));
+    header('Location: ' . $baseUrl . '/index.php?auth_error=' . rawurlencode('Đăng nhập Google chưa được cấu hình (thiếu GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET trong .env).'));
     exit;
 }
 

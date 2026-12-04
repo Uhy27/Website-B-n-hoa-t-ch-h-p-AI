@@ -184,6 +184,7 @@ const VIEW_METADATA = {
   'promotions': { title: 'Chiến Dịch Khuyến Mãi & Vouchers', breadcrumb: 'Marketing / Khuyến Mãi & Vouchers' },
   'reviews':    { title: 'Kiểm Duyệt Đánh Giá & Ảnh Thực Tế', breadcrumb: 'Marketing / Đánh Giá & Ảnh Thực Tế' },
   'customers':  { title: 'Hồ Sơ Khách Hàng & Phân Khúc VIP', breadcrumb: 'Marketing / Khách Hàng & VIP' },
+  'news':       { title: 'Quản Lý Tin Tức Hoa & Bài Viết', breadcrumb: 'Marketing / Tin Tức Hoa' },
   'reports':    { title: 'Báo Cáo Hoạt Động & Doanh Thu Chi Tiết', breadcrumb: 'Báo Cáo / Doanh Thu & Hiệu Suất' },
   'staff':      { title: 'Quản Lý Nhân Sự & Phân Quyền RBAC', breadcrumb: 'Hệ Thống / Nhân Sự & Phân Quyền' },
   'settings':   { title: 'Cài Đặt Cửa Hàng & Nhật Ký Kiểm Toán', breadcrumb: 'Hệ Thống / Cài Đặt & Nhật Ký' },
@@ -271,6 +272,9 @@ function dispatchViewLoader(viewName) {
       break;
     case 'customers':
       loadAdminCustomers();
+      break;
+    case 'news':
+      loadAdminNews();
       break;
     case 'reports':
       loadReportsData();
@@ -613,14 +617,17 @@ function renderOrdersTable(orders) {
           <button onclick="openOrderDetailModal(${o.id})" class="p-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg transition" title="Xem chi tiết & In phiếu">
             <i class="ph ph-eye text-sm"></i>
           </button>
+          ${['pending_payment', 'received'].includes(o.order_status) ? `
+            <button onclick="acceptAdminOrder(${o.id}, '${escapeHtml(o.order_code)}')" class="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-semibold shadow transition">
+              Tiếp nhận đơn
+            </button>
+          ` : ''}
+          <button onclick="openEditOrderInfoModal(${o.id})" class="p-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg transition" title="Sửa thông tin đơn">
+            <i class="ph ph-pencil-simple text-sm"></i>
+          </button>
           <button onclick="openUpdateOrderModal(${o.id})" class="px-2.5 py-1.5 bg-stone-900 hover:bg-black text-white rounded-lg text-xs font-semibold shadow transition">
             Cập nhật
           </button>
-          ${o.order_status === 'cancelled' && o.payment_status !== 'paid' && o.payment_status !== 'partially_refunded' ? `
-            <button onclick="deleteAdminOrder(${o.id}, '${escapeHtml(o.order_code)}')" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg transition" title="Xóa đơn đã hủy">
-              <i class="ph ph-trash text-sm"></i>
-            </button>
-          ` : ''}
         </td>
       </tr>
     `;
@@ -4714,19 +4721,418 @@ async function deleteAdminReview(id) {
   }
 }
 
-async function deleteAdminOrder(id, orderCode) {
-  if (!confirm(`Xóa vĩnh viễn đơn hàng đã hủy #${orderCode}?`)) return;
+async function acceptAdminOrder(orderId, orderCode) {
+  if (!confirm(`Xác nhận tiếp nhận xử lý đơn hàng #${orderCode}?\nSau khi tiếp nhận, khách hàng sẽ không thể tự hủy đơn.`)) return;
   try {
-    const res = await fetch(`../api/admin/orders.php?id=${id}`, { method: 'DELETE' });
+    const res = await fetch('../api/admin/orders.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'accept_order', orderId })
+    });
     const json = await res.json();
     if (json.success) {
-      showAdminToast(json.message || 'Đã xóa đơn hàng.', 'success');
+      showAdminToast(json.message || `Đã tiếp nhận đơn #${orderCode}`, 'success');
       loadAdminOrders();
+    } else {
+      showAdminToast(json.message || 'Không thể tiếp nhận đơn.', 'error');
+    }
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+async function openCreateOrderModal() {
+  const modal = document.getElementById('createOrderModal');
+  const sel = document.getElementById('createOrderProductId');
+  const dateInput = document.getElementById('createOrderDate');
+  if (!modal || !sel) return;
+  if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+  sel.innerHTML = '<option value="">Đang tải sản phẩm...</option>';
+  modal.classList.remove('hidden');
+  try {
+    const res = await fetch('../api/admin/products.php?limit=100');
+    const json = await res.json();
+    const items = json.data?.items || json.data || [];
+    sel.innerHTML = items.filter(p => Number(p.stock_quantity || 0) > 0 && Number(p.is_active ?? 1) === 1)
+      .map(p => `<option value="${p.id}">${escapeHtml(p.name)} (${formatMoney(p.price)} • Kho: ${p.stock_quantity})</option>`).join('')
+      || '<option value="">Không còn sản phẩm khả dụng</option>';
+  } catch (e) {
+    sel.innerHTML = '<option value="">Lỗi tải danh sách sản phẩm</option>';
+  }
+}
+
+function closeCreateOrderModal() {
+  document.getElementById('createOrderModal')?.classList.add('hidden');
+}
+
+async function handleCreateOrderSubmit(e) {
+  e.preventDefault();
+  const payload = {
+    action: 'create',
+    product_id: Number(document.getElementById('createOrderProductId').value || 0),
+    quantity: Number(document.getElementById('createOrderQty').value || 1),
+    receiver_name: document.getElementById('createOrderReceiverName').value.trim(),
+    receiver_phone: document.getElementById('createOrderReceiverPhone').value.trim(),
+    receiver_address: document.getElementById('createOrderAddress').value.trim(),
+    delivery_date: document.getElementById('createOrderDate').value,
+    delivery_time_slot: document.getElementById('createOrderSlot').value,
+    payment_method: document.getElementById('createOrderPayment').value,
+    ribbon_message: document.getElementById('createOrderRibbon').value.trim(),
+    notes: document.getElementById('createOrderNotes').value.trim()
+  };
+  try {
+    const res = await fetch('../api/admin/orders.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (json.success) {
+      showAdminToast(json.message || 'Đã tạo đơn hàng mới thành công!', 'success');
+      closeCreateOrderModal();
+      loadAdminOrders();
+    } else {
+      showAdminToast(json.message || 'Không thể tạo đơn hàng.', 'error');
+    }
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+function openEditOrderInfoModal(orderId) {
+  const o = currentOrders.find(x => Number(x.id) === Number(orderId));
+  if (!o) return;
+  document.getElementById('editOrdIdInput').value = o.id;
+  document.getElementById('editOrderInfoTitle').textContent = `Sửa Thông Tin Đơn #${o.order_code}`;
+  document.getElementById('editOrdReceiverName').value = o.receiver_name || '';
+  document.getElementById('editOrdReceiverPhone').value = o.receiver_phone || '';
+  document.getElementById('editOrdAddress').value = o.receiver_address || '';
+  document.getElementById('editOrdDate').value = o.delivery_date || '';
+  document.getElementById('editOrdSlot').value = o.delivery_time_slot || '';
+  document.getElementById('editOrdRibbon').value = o.ribbon_message || '';
+  document.getElementById('editOrdCard').value = o.card_message || '';
+  document.getElementById('editOrdNotes').value = o.notes || '';
+  document.getElementById('editOrderInfoModal')?.classList.remove('hidden');
+}
+
+function closeEditOrderInfoModal() {
+  document.getElementById('editOrderInfoModal')?.classList.add('hidden');
+}
+
+async function handleEditOrderInfoSubmit(e) {
+  e.preventDefault();
+  const payload = {
+    action: 'edit_info',
+    orderId: Number(document.getElementById('editOrdIdInput').value || 0),
+    receiver_name: document.getElementById('editOrdReceiverName').value.trim(),
+    receiver_phone: document.getElementById('editOrdReceiverPhone').value.trim(),
+    receiver_address: document.getElementById('editOrdAddress').value.trim(),
+    delivery_date: document.getElementById('editOrdDate').value,
+    delivery_time_slot: document.getElementById('editOrdSlot').value.trim(),
+    ribbon_message: document.getElementById('editOrdRibbon').value.trim(),
+    card_message: document.getElementById('editOrdCard').value.trim(),
+    notes: document.getElementById('editOrdNotes').value.trim()
+  };
+  try {
+    const res = await fetch('../api/admin/orders.php', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (json.success) {
+      showAdminToast(json.message || 'Đã cập nhật thông tin đơn hàng!', 'success');
+      closeEditOrderInfoModal();
+      loadAdminOrders();
+    } else {
+      showAdminToast(json.message || 'Không thể cập nhật đơn hàng.', 'error');
+    }
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+function openDeleteOrderModal(id, orderCode) {
+  document.getElementById('delOrdIdInput').value = id;
+  document.getElementById('delOrdCodeInput').value = orderCode;
+  document.getElementById('delOrdCodeDisplay').textContent = `#${orderCode}`;
+  document.getElementById('delOrdReasonInput').value = '';
+  document.getElementById('deleteOrderModal')?.classList.remove('hidden');
+}
+
+function closeDeleteOrderModal() {
+  document.getElementById('deleteOrderModal')?.classList.add('hidden');
+}
+
+async function handleDeleteOrderSubmit(e) {
+  e.preventDefault();
+  const id = document.getElementById('delOrdIdInput').value;
+  const orderCode = document.getElementById('delOrdCodeInput').value;
+  const reason = document.getElementById('delOrdReasonInput').value.trim();
+  if (reason.length < 3) {
+    showAdminToast('Vui lòng nhập lý do xóa đơn hàng (ít nhất 3 ký tự).', 'error');
+    return;
+  }
+  const btn = document.getElementById('delOrdSubmitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Đang xóa...';
+  try {
+    const res = await fetch(`../api/admin/orders.php?id=${id}`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reason })
+    });
+    const json = await res.json();
+    if (json.success) {
+      closeDeleteOrderModal();
+      loadAdminOrders();
+      showAdminToast(json.message || `Đã xóa đơn #${orderCode}. Lý do: ${reason}`, 'success');
     } else {
       showAdminToast(json.message || 'Không thể xóa đơn hàng.', 'error');
     }
   } catch (err) {
     showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Xác Nhận Xóa Đơn';
+  }
+}
+
+// ==========================================================================
+// 10B. PHÂN HỆ QUẢN LÝ TIN TỨC HOA
+// ==========================================================================
+let currentNewsPosts = [];
+let currentNewsCategories = [];
+
+async function loadAdminNews() {
+  const q = document.getElementById('newsAdminSearch')?.value.trim() || '';
+  const categoryId = document.getElementById('newsAdminCatFilter')?.value || '0';
+  const status = document.getElementById('newsAdminStatusFilter')?.value || 'all';
+  const tbody = document.getElementById('newsAdminTableBody');
+  if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-stone-400">Đang tải bài viết...</td></tr>`;
+
+  try {
+    const params = new URLSearchParams({ q, category_id: categoryId, status });
+    const res = await fetch(`../api/admin/news.php?${params.toString()}`);
+    if (res.status === 401) { window.location.href = 'login.php'; return; }
+    const json = await res.json();
+    if (!json.success) return;
+
+    currentNewsPosts = json.data || [];
+    currentNewsCategories = json.categories || [];
+
+    if (json.stats) {
+      document.getElementById('statNewsTotal').textContent = json.stats.total || 0;
+      document.getElementById('statNewsPublished').textContent = json.stats.published || 0;
+      document.getElementById('statNewsFeatured').textContent = json.stats.featured || 0;
+      document.getElementById('statNewsHidden').textContent = Number(json.stats.draft || 0) + Number(json.stats.hidden || 0);
+    }
+
+    const catFilter = document.getElementById('newsAdminCatFilter');
+    const postCatSel = document.getElementById('newsPostCategoryInput');
+    if (catFilter) {
+      const prev = catFilter.value;
+      catFilter.innerHTML = `<option value="0">Tất cả danh mục</option>` + currentNewsCategories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+      catFilter.value = prev;
+    }
+    if (postCatSel) {
+      postCatSel.innerHTML = currentNewsCategories.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
+    }
+
+    renderAdminNewsTable(currentNewsPosts);
+  } catch (e) {
+    if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-rose-500">Lỗi tải danh sách tin tức.</td></tr>`;
+  }
+}
+
+function renderAdminNewsTable(posts) {
+  const tbody = document.getElementById('newsAdminTableBody');
+  if (!tbody) return;
+  if (!posts.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-10 text-stone-400">Chưa có bài viết nào phù hợp.</td></tr>`;
+    return;
+  }
+  const badgeMap = {
+    published: 'bg-emerald-100 text-emerald-800',
+    draft: 'bg-stone-100 text-stone-700',
+    hidden: 'bg-amber-100 text-amber-800',
+    deleted: 'bg-rose-100 text-rose-700'
+  };
+  tbody.innerHTML = posts.map(p => `
+    <tr class="hover:bg-stone-50 transition">
+      <td class="py-3 px-4 font-mono font-bold text-stone-500">#${p.id}</td>
+      <td class="py-3 px-4">
+        <div class="flex items-center space-x-3">
+          <img src="../${escapeHtml(p.thumbnail || 'uploads/products/bouquets/PRD005/main.webp')}" class="w-11 h-11 rounded-xl object-cover border border-stone-200 shrink-0" />
+          <div class="min-w-0 max-w-sm">
+            <div class="font-bold text-stone-900 line-clamp-2 break-words leading-snug">${escapeHtml(p.title)}</div>
+            <div class="text-[10px] text-stone-400 font-mono truncate mt-0.5">${escapeHtml(p.slug)}</div>
+          </div>
+        </div>
+      </td>
+      <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-semibold">${escapeHtml(p.category_name)}</span></td>
+      <td class="py-3 px-4">
+        <button onclick="quickToggleNewsPost(${p.id}, {is_featured: ${Number(p.is_featured) === 1 ? 0 : 1}})" class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${Number(p.is_featured) === 1 ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-stone-50 text-stone-400 border-stone-200'}">
+          ${Number(p.is_featured) === 1 ? '★ Nổi bật' : 'Thường'}
+        </button>
+      </td>
+      <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeMap[p.status] || 'bg-stone-100'}">${escapeHtml(p.status)}</span></td>
+      <td class="py-3 px-4 font-mono text-[11px] text-stone-500">${escapeHtml((p.published_at || p.created_at || '').slice(0, 16))}</td>
+      <td class="py-3 px-4 text-right whitespace-nowrap space-x-1">
+        ${p.status === 'published'
+          ? `<button onclick="quickToggleNewsPost(${p.id}, {status: 'hidden'})" class="px-2 py-1 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-[11px] font-semibold">Ẩn</button>`
+          : `<button onclick="quickToggleNewsPost(${p.id}, {status: 'published'})" class="px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-lg text-[11px] font-semibold">Xuất bản</button>`}
+        <button onclick="openNewsPostModal(${p.id})" class="p-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg"><i class="ph ph-pencil-simple text-sm"></i></button>
+        <button onclick="softDeleteNewsPost(${p.id})" class="p-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-lg"><i class="ph ph-trash text-sm"></i></button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openNewsPostModal(id = null) {
+  const modal = document.getElementById('newsPostModal');
+  if (!modal) return;
+  const p = id ? currentNewsPosts.find(x => Number(x.id) === Number(id)) : null;
+  document.getElementById('newsPostModalTitle').textContent = p ? `Sửa Bài Viết #${p.id}` : 'Thêm Bài Viết Mới';
+  document.getElementById('newsPostIdInput').value = p ? p.id : '';
+  document.getElementById('newsPostTitleInput').value = p ? (p.title || '') : '';
+  document.getElementById('newsPostCategoryInput').value = p ? String(p.category_id) : (currentNewsCategories[0]?.id || '1');
+  document.getElementById('newsPostThumbInput').value = p ? (p.thumbnail || '') : 'uploads/products/bouquets/PRD005/main.webp';
+  document.getElementById('newsPostStatusInput').value = p ? (p.status || 'published') : 'published';
+  document.getElementById('newsPostExcerptInput').value = p ? (p.excerpt || '') : '';
+  document.getElementById('newsPostContentInput').value = p ? (p.content || '') : '';
+  document.getElementById('newsPostFeaturedInput').checked = !!(p && Number(p.is_featured) === 1);
+  modal.classList.remove('hidden');
+}
+
+function closeNewsPostModal() {
+  document.getElementById('newsPostModal')?.classList.add('hidden');
+}
+
+async function uploadNewsThumbnail(inputEl) {
+  const file = inputEl.files?.[0];
+  if (!file) return;
+  const fd = new FormData();
+  fd.append('image', file);
+  try {
+    const res = await fetch('../api/admin/upload.php', { method: 'POST', body: fd });
+    const json = await res.json();
+    if (json.success && json.url) {
+      document.getElementById('newsPostThumbInput').value = json.url;
+      showAdminToast('Đã upload ảnh đại diện bài viết!', 'success');
+    } else {
+      showAdminToast(json.message || 'Upload ảnh thất bại.', 'error');
+    }
+  } catch (e) {
+    showAdminToast('Lỗi upload ảnh.', 'error');
+  }
+}
+
+async function handleSaveNewsPost(e) {
+  e.preventDefault();
+  const id = document.getElementById('newsPostIdInput').value;
+  const payload = {
+    title: document.getElementById('newsPostTitleInput').value.trim(),
+    category_id: Number(document.getElementById('newsPostCategoryInput').value || 1),
+    thumbnail: document.getElementById('newsPostThumbInput').value.trim(),
+    status: document.getElementById('newsPostStatusInput').value,
+    excerpt: document.getElementById('newsPostExcerptInput').value.trim(),
+    content: document.getElementById('newsPostContentInput').value.trim(),
+    is_featured: document.getElementById('newsPostFeaturedInput').checked ? 1 : 0
+  };
+  try {
+    const url = id ? `../api/admin/news.php?id=${id}` : '../api/admin/news.php';
+    const res = await fetch(url, {
+      method: id ? 'PUT' : 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const json = await res.json();
+    if (json.success) {
+      showAdminToast(json.message || 'Đã lưu bài viết!', 'success');
+      closeNewsPostModal();
+      loadAdminNews();
+    } else {
+      showAdminToast(json.message || 'Không thể lưu bài viết.', 'error');
+    }
+  } catch (err) {
+    showAdminToast('Lỗi kết nối máy chủ.', 'error');
+  }
+}
+
+async function quickToggleNewsPost(id, patch) {
+  const res = await fetch(`../api/admin/news.php?id=${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(patch)
+  });
+  const json = await res.json();
+  if (json.success) {
+    showAdminToast(json.message || 'Đã cập nhật!', 'success');
+    loadAdminNews();
+  }
+}
+
+async function softDeleteNewsPost(id) {
+  if (!confirm(`Chuyển bài viết #${id} vào thùng rác (xóa mềm)?`)) return;
+  const res = await fetch(`../api/admin/news.php?id=${id}`, { method: 'DELETE' });
+  const json = await res.json();
+  if (json.success) {
+    showAdminToast(json.message || 'Đã xóa mềm bài viết.', 'success');
+    loadAdminNews();
+  }
+}
+
+async function openNewsCategoryModal() {
+  document.getElementById('newsCategoryModal')?.classList.remove('hidden');
+  const res = await fetch('../api/admin/news.php?type=categories');
+  const json = await res.json();
+  const box = document.getElementById('newsCategoriesListBox');
+  if (!box) return;
+  box.innerHTML = (json.data || []).map(c => `
+    <div class="flex items-center justify-between p-2.5 bg-stone-50 border border-stone-200 rounded-xl">
+      <div>
+        <strong class="text-stone-900">${escapeHtml(c.name)}</strong>
+        <span class="block text-[10px] text-stone-400 font-mono">${escapeHtml(c.slug)} • ${c.post_count || 0} bài</span>
+      </div>
+      <button type="button" onclick="deleteNewsCategory(${c.id})" class="p-1.5 text-rose-600 hover:bg-rose-100 rounded-lg"><i class="ph ph-trash"></i></button>
+    </div>
+  `).join('');
+}
+
+function closeNewsCategoryModal() {
+  document.getElementById('newsCategoryModal')?.classList.add('hidden');
+}
+
+async function handleSaveNewsCategory(e) {
+  e.preventDefault();
+  const name = document.getElementById('newNewsCatName').value.trim();
+  if (!name) return;
+  const res = await fetch('../api/admin/news.php?type=categories', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name })
+  });
+  const json = await res.json();
+  if (json.success) {
+    document.getElementById('newNewsCatName').value = '';
+    showAdminToast(json.message, 'success');
+    openNewsCategoryModal();
+    loadAdminNews();
+  } else {
+    showAdminToast(json.message || 'Lỗi thêm danh mục.', 'error');
+  }
+}
+
+async function deleteNewsCategory(id) {
+  const res = await fetch(`../api/admin/news.php?type=categories&id=${id}`, { method: 'DELETE' });
+  const json = await res.json();
+  if (json.success) {
+    showAdminToast(json.message, 'success');
+    openNewsCategoryModal();
+    loadAdminNews();
+  } else {
+    showAdminToast(json.message || 'Không thể xóa danh mục.', 'error');
   }
 }
 

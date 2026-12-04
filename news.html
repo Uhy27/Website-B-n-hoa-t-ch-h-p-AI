@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tin Tức Hoa | Bloomora Florist — Thế Giới Hoa Tươi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["'Be Vietnam Pro'", 'sans-serif'],
+            serif: ["'Playfair Display'", 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/base/variables.css?v=3.2" />
+  <link rel="stylesheet" href="assets/css/pages/news.css?v=3.2" />
+</head>
+<body class="bg-[#FFFDF9] text-stone-800 antialiased min-h-screen flex flex-col">
+
+  <!-- HEADER ĐỒNG BỘ BLOOMORA -->
+  <header class="sticky top-0 z-40 bg-[#FFFDF9]/95 backdrop-blur border-b border-stone-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center space-x-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-rose-700 to-rose-500 flex items-center justify-center text-white shadow-md shadow-rose-600/25">
+          <i class="ph ph-flower-lotus text-2xl"></i>
+        </div>
+        <div>
+          <div class="font-serif-title text-xl sm:text-2xl font-bold tracking-tight text-stone-900 group-hover:text-rose-600 transition">BLOOMORA</div>
+          <div class="text-[10px] uppercase tracking-widest text-amber-700 font-semibold -mt-0.5">FLORAL JOURNAL</div>
+        </div>
+      </a>
+
+      <nav class="flex items-center gap-2 sm:gap-3 text-xs font-semibold">
+        <a href="index.html" class="px-3.5 py-2 rounded-xl text-stone-600 hover:text-rose-700 hover:bg-rose-50 transition flex items-center gap-1.5">
+          <i class="ph ph-storefront text-base"></i>
+          <span>Cửa Hàng Hoa</span>
+        </a>
+        <a href="news.html" onclick="event.preventDefault(); showListView();" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200/80 flex items-center gap-1.5">
+          <i class="ph ph-newspaper text-base"></i>
+          <span>Tin tức hoa</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- TRANG DANH SÁCH TIN TỨC -->
+    <div id="newsListView">
+      <!-- A. HERO SECTION -->
+      <section class="border-b border-amber-100/80 bg-gradient-to-b from-[#FFF9F4] to-[#FFFDF9]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest text-amber-800 bg-amber-50 border border-amber-200/80">
+              <i class="ph ph-sparkle text-amber-600"></i> Tạp chí hoa tươi Bloomora
+            </span>
+            <h1 class="font-serif-title text-3xl sm:text-4xl lg:text-5xl font-bold text-stone-900 leading-tight">
+              Thế giới hoa tươi – <span class="text-rose-600 italic">Nơi cảm xúc nở rộ</span>
+            </h1>
+            <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
+              Khám phá ngôn ngữ ý nghĩa của từng loài hoa, bí quyết chọn hoa tinh tế theo từng dịp lễ, cách giữ hoa tươi lâu tại nhà và những xu hướng thiết kế hoa quà tặng đương đại.
+            </p>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl overflow-hidden border border-amber-200/70 shadow-lg bg-white p-2">
+              <img src="uploads/products/bouquets/PRD005/main.webp" alt="Thế giới hoa tươi Bloomora" class="w-full h-64 sm:h-72 object-cover rounded-2xl" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- B. BÀI VIẾT NỔI BẬT -->
+      <section id="featuredSection" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 hidden">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-rose-600">Lựa chọn từ biên tập viên</span>
+            <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-stone-900">Bài Viết Nổi Bật</h2>
+          </div>
+        </div>
+        <div id="featuredPostsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </section>
+
+      <!-- C, D, E. BỘ LỌC DANH MỤC, TÌM KIẾM & DANH SÁCH BÀI VIẾT -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-stone-200/80">
+          <div id="categoryPills" class="flex flex-wrap gap-2"></div>
+
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <div class="relative flex-1 sm:flex-initial">
+              <input type="text" id="newsSearchInput" onkeyup="if(event.key==='Enter'){loadNewsList(1)}" placeholder="Tìm tiêu đề bài viết..."
+                class="w-full sm:w-56 bg-white border border-stone-200 rounded-xl pl-9 pr-3 py-2.5 text-stone-800 focus:outline-none focus:border-rose-400" />
+              <i class="ph ph-magnifying-glass text-stone-400 absolute left-3 top-3 text-sm"></i>
+            </div>
+            <select id="newsSortSelect" onchange="loadNewsList(1)" class="bg-white border border-stone-200 rounded-xl px-3 py-2.5 text-stone-700 font-semibold focus:outline-none">
+              <option value="newest">Mới nhất</option>
+              <option value="oldest">Cũ nhất</option>
+            </select>
+            <button onclick="loadNewsList(1)" class="px-4 py-2.5 bg-stone-900 hover:bg-black text-white rounded-xl font-semibold transition">Tìm</button>
+          </div>
+        </div>
+
+        <div id="newsPostsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div id="newsEmptyState" class="hidden py-16 text-center bg-white rounded-3xl border border-stone-200/80">
+          <i class="ph ph-flower text-4xl text-rose-300"></i>
+          <h3 class="font-serif-title text-lg font-bold text-stone-800 mt-2">Chưa tìm thấy bài viết phù hợp</h3>
+          <p class="text-xs text-stone-500 mt-1">Thử thay đổi từ khóa tìm kiếm hoặc chọn danh mục khác.</p>
+          <button onclick="resetNewsFilter()" class="mt-4 px-4 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100 transition">Xem tất cả bài viết</button>
+        </div>
+
+        <div id="newsPagination" class="flex items-center justify-center gap-2 pt-4"></div>
+      </section>
+    </div>
+
+    <!-- TRANG CHI TIẾT BÀI VIẾT -->
+    <div id="newsDetailView" class="hidden max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      <button onclick="showListView()" class="inline-flex items-center gap-2 text-xs font-bold text-stone-600 hover:text-rose-700 bg-white px-4 py-2 rounded-xl border border-stone-200 shadow-xs transition">
+        <i class="ph ph-arrow-left"></i>
+        <span>Quay lại Tin tức hoa</span>
+      </button>
+
+      <article id="newsArticleContainer" class="bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden"></article>
+
+      <section id="relatedPostsSection" class="pt-4 space-y-4">
+        <h3 class="font-serif-title text-2xl font-bold text-stone-900">Bài Viết Liên Quan</h3>
+        <div id="relatedPostsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-stone-200/80 bg-[#FAF6F0] py-8 mt-12 text-center text-xs text-stone-500">
+    <div class="max-w-7xl mx-auto px-4">
+      <p class="font-serif-title text-stone-800 font-bold text-base mb-1">Bloomora Florist</p>
+      <p>© 2026 Bloomora — Nghệ thuật hoa tươi &amp; cảm xúc tinh tế.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/pages/news.js?v=3.1"></script>
+</body>
+</html>

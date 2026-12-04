@@ -10,7 +10,7 @@ $baseUrl = $cfg['base_url'];
 $svc = new FacebookOAuthService($cfg['facebook']);
 
 if (!$svc->isConfigured()) {
-    header('Location: ' . $baseUrl . '/index.html?auth_error=' . rawurlencode('Đăng nhập Facebook chưa được cấu hình (thiếu FACEBOOK_APP_ID / FACEBOOK_APP_SECRET trong .env).'));
+    header('Location: ' . $baseUrl . '/index.php?auth_error=' . rawurlencode('Đăng nhập Facebook chưa được cấu hình (thiếu FACEBOOK_APP_ID / FACEBOOK_APP_SECRET trong .env).'));
     exit;
 }
 

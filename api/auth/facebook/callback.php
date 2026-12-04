@@ -8,7 +8,7 @@ api_only_method('GET');
 $cfg = bloomora_oauth_config();
 $baseUrl = $cfg['base_url'];
 $redirectErr = function (string $msg) use ($baseUrl): void {
-    header('Location: ' . $baseUrl . '/index.html?auth_error=' . rawurlencode($msg));
+    header('Location: ' . $baseUrl . '/index.php?auth_error=' . rawurlencode($msg));
     exit;
 };
 
@@ -48,20 +48,20 @@ try {
 
     if ($result['status'] === 'email_required') {
         $_SESSION['pending_social_signup'] = array_merge($result['profile'], ['expires_at' => time() + 900]);
-        header('Location: ' . $baseUrl . '/index.html?social_action=complete_email&provider=facebook');
+        header('Location: ' . $baseUrl . '/index.php?social_action=complete_email&provider=facebook');
         exit;
     }
     if ($result['status'] === 'confirm_link_required') {
         $_SESSION['pending_social_link'] = array_merge($result['profile'], ['expires_at' => time() + 600]);
-        header('Location: ' . $baseUrl . '/index.html?social_action=confirm_link&provider=facebook&email=' . rawurlencode($result['email']));
+        header('Location: ' . $baseUrl . '/index.php?social_action=confirm_link&provider=facebook&email=' . rawurlencode($result['email']));
         exit;
     }
     if ($result['status'] === 'linked') {
-        header('Location: ' . $baseUrl . '/index.html?social_action=linked&provider=facebook');
+        header('Location: ' . $baseUrl . '/index.php?social_action=linked&provider=facebook');
         exit;
     }
 
-    header('Location: ' . $baseUrl . '/index.html?social_action=login_success&provider=facebook');
+    header('Location: ' . $baseUrl . '/index.php?social_action=login_success&provider=facebook');
     exit;
 } catch (Throwable $e) {
     error_log('[Facebook OAuth Callback] ' . $e->getMessage());

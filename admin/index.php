@@ -49,7 +49,7 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
-  <link rel="stylesheet" href="../css/style.css?v=2.4">
+  <link rel="stylesheet" href="../css/style.css?v=3.2">
 
   <script>
     tailwind.config = {
@@ -208,6 +208,10 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
             <button onclick="switchView('customers')" id="nav-customers" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800/80 transition">
               <i class="ph ph-users text-lg text-teal-400"></i>
               <span>Khách Hàng & VIP</span>
+            </button>
+            <button onclick="switchView('news')" id="nav-news" class="sidebar-link w-full flex items-center space-x-3 px-3 py-2 rounded-xl text-stone-300 hover:text-white hover:bg-stone-800/80 transition">
+              <i class="ph ph-newspaper text-lg text-rose-300"></i>
+              <span>Tin Tức Hoa</span>
             </button>
           </div>
         </div>
@@ -463,6 +467,10 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
               <button onclick="loadAdminOrders()" class="px-3.5 py-2 bg-stone-900 hover:bg-black text-white rounded-xl font-semibold transition flex items-center space-x-1">
                 <i class="ph ph-magnifying-glass"></i>
                 <span>Lọc</span>
+              </button>
+              <button onclick="openCreateOrderModal()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow transition flex items-center space-x-1">
+                <i class="ph ph-plus-bold"></i>
+                <span>Tạo Đơn Hàng</span>
               </button>
             </div>
           </div>
@@ -1334,6 +1342,69 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
               <tbody id="customersTableBody" class="divide-y divide-stone-100">
                 <!-- Rendered via JS -->
               </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 10B. VIEW: QUẢN LÝ TIN TỨC HOA ================= -->
+      <section id="view-news" class="hidden space-y-5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+            <span class="text-xs text-stone-400 font-semibold block">Tổng Bài Viết</span>
+            <h3 id="statNewsTotal" class="text-2xl font-bold text-stone-900 font-serif-title mt-1">0</h3>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+            <span class="text-xs text-stone-400 font-semibold block">Đang Xuất Bản</span>
+            <h3 id="statNewsPublished" class="text-2xl font-bold text-emerald-600 font-serif-title mt-1">0</h3>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+            <span class="text-xs text-stone-400 font-semibold block">Bài Viết Nổi Bật</span>
+            <h3 id="statNewsFeatured" class="text-2xl font-bold text-amber-600 font-serif-title mt-1">0</h3>
+          </div>
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+            <span class="text-xs text-stone-400 font-semibold block">Bản Nháp / Ẩn</span>
+            <h3 id="statNewsHidden" class="text-2xl font-bold text-stone-600 font-serif-title mt-1">0</h3>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="p-5 sm:p-6 border-b border-stone-100 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <h2 class="text-lg font-bold text-stone-900 font-serif-title">Quản Lý Tin Tức Hoa &amp; Danh Mục</h2>
+              <p class="text-xs text-stone-400">Thêm, sửa, xóa mềm, xuất bản, ẩn và đánh dấu nổi bật bài viết trên trang Tin tức hoa</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <input type="text" id="newsAdminSearch" onkeyup="if(event.key==='Enter') loadAdminNews()" placeholder="Tìm tiêu đề, slug..." class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 w-44 focus:outline-none">
+              <select id="newsAdminCatFilter" onchange="loadAdminNews()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+                <option value="0">Tất cả danh mục</option>
+              </select>
+              <select id="newsAdminStatusFilter" onchange="loadAdminNews()" class="bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+                <option value="all">Tất cả (trừ đã xóa)</option>
+                <option value="published">Đã xuất bản</option>
+                <option value="draft">Bản nháp</option>
+                <option value="hidden">Đang ẩn</option>
+                <option value="deleted">Đã xóa mềm</option>
+              </select>
+              <button onclick="openNewsCategoryModal()" class="px-3.5 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-xl font-bold transition">+ Danh Mục Tin</button>
+              <button onclick="openNewsPostModal()" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow transition">+ Thêm Bài Viết</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs text-stone-600">
+              <thead class="bg-stone-50 text-[11px] text-stone-400 uppercase border-b border-stone-200/80">
+                <tr>
+                  <th class="py-3 px-4 font-semibold">ID</th>
+                  <th class="py-3 px-4 font-semibold">Ảnh &amp; Tiêu Đề</th>
+                  <th class="py-3 px-4 font-semibold">Danh Mục</th>
+                  <th class="py-3 px-4 font-semibold">Nổi Bật</th>
+                  <th class="py-3 px-4 font-semibold">Trạng Thái</th>
+                  <th class="py-3 px-4 font-semibold">Ngày Xuất Bản</th>
+                  <th class="py-3 px-4 font-semibold text-right">Thao Tác</th>
+                </tr>
+              </thead>
+              <tbody id="newsAdminTableBody" class="divide-y divide-stone-100"></tbody>
             </table>
           </div>
         </div>
@@ -2956,6 +3027,248 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
     </div>
   </div>
 
+  <!-- MODAL: TẠO ĐƠN HÀNG MỚI (ADMIN) -->
+  <div id="createOrderModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeCreateOrderModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl z-10 border border-stone-200">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50">
+        <h3 class="text-base font-bold text-stone-900 font-serif-title">Tạo Đơn Hàng Mới (Tại Quầy / Đặt Hộ)</h3>
+        <button type="button" onclick="closeCreateOrderModal()" class="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <form onsubmit="handleCreateOrderSubmit(event)" class="p-6 space-y-3 text-xs">
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2">
+            <label class="block font-semibold text-stone-700 mb-1">Sản Phẩm Hoa <span class="text-rose-500">*</span></label>
+            <select id="createOrderProductId" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Số Lượng <span class="text-rose-500">*</span></label>
+            <input type="number" id="createOrderQty" min="1" value="1" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Tên Người Nhận <span class="text-rose-500">*</span></label>
+            <input type="text" id="createOrderReceiverName" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">SĐT Người Nhận <span class="text-rose-500">*</span></label>
+            <input type="text" id="createOrderReceiverPhone" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Địa Chỉ Giao Hoa <span class="text-rose-500">*</span></label>
+          <input type="text" id="createOrderAddress" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Ngày Giao</label>
+            <input type="date" id="createOrderDate" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Khung Giờ</label>
+            <select id="createOrderSlot" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+              <option value="09:00 - 11:00">09:00 - 11:00</option>
+              <option value="11:00 - 14:00">11:00 - 14:00</option>
+              <option value="14:00 - 17:00">14:00 - 17:00</option>
+              <option value="17:00 - 20:00">17:00 - 20:00</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Thanh Toán</label>
+            <select id="createOrderPayment" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+              <option value="cod">COD (Tiền mặt)</option>
+              <option value="vietqr">SePay / VietQR</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Lời Chúc Thiệp / Băng Rôn</label>
+          <input type="text" id="createOrderRibbon" placeholder="Chúc mừng / Tặng yêu thương..." class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Ghi Chú Đơn Hàng</label>
+          <textarea id="createOrderNotes" rows="2" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none"></textarea>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
+          <button type="button" onclick="closeCreateOrderModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Đóng</button>
+          <button type="submit" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Tạo Đơn Hàng</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SỬA THÔNG TIN ĐƠN HÀNG -->
+  <div id="editOrderInfoModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeEditOrderInfoModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl z-10 border border-stone-200">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50">
+        <h3 id="editOrderInfoTitle" class="text-base font-bold text-stone-900 font-serif-title">Sửa Thông Tin Đơn Hàng</h3>
+        <button type="button" onclick="closeEditOrderInfoModal()" class="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <form onsubmit="handleEditOrderInfoSubmit(event)" class="p-6 space-y-3 text-xs">
+        <input type="hidden" id="editOrdIdInput" value="">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Tên Người Nhận <span class="text-rose-500">*</span></label>
+            <input type="text" id="editOrdReceiverName" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">SĐT Người Nhận <span class="text-rose-500">*</span></label>
+            <input type="text" id="editOrdReceiverPhone" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Địa Chỉ Giao Hoa <span class="text-rose-500">*</span></label>
+          <input type="text" id="editOrdAddress" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Ngày Giao</label>
+            <input type="date" id="editOrdDate" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Khung Giờ</label>
+            <input type="text" id="editOrdSlot" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Nội Dung Băng Rôn</label>
+          <input type="text" id="editOrdRibbon" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Lời Chúc Thiệp</label>
+          <textarea id="editOrdCard" rows="2" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Ghi Chú</label>
+          <textarea id="editOrdNotes" rows="2" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none"></textarea>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
+          <button type="button" onclick="closeEditOrderInfoModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Đóng</button>
+          <button type="submit" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Lưu Thay Đổi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: XÁC NHẬN XÓA ĐƠN HÀNG (BẮT BUỘC NHẬP LÝ DO) -->
+  <div id="deleteOrderModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeDeleteOrderModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-md w-full shadow-2xl z-10 border border-rose-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-rose-100 flex items-center justify-between bg-rose-50">
+        <div class="flex items-center space-x-2 text-rose-700">
+          <i class="ph ph-warning-circle text-xl"></i>
+          <h3 class="text-base font-bold font-serif-title">Xác Nhận Xóa Đơn Hàng</h3>
+        </div>
+        <button type="button" onclick="closeDeleteOrderModal()" class="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <form onsubmit="handleDeleteOrderSubmit(event)" class="p-6 space-y-3 text-xs">
+        <input type="hidden" id="delOrdIdInput" value="">
+        <input type="hidden" id="delOrdCodeInput" value="">
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 leading-relaxed">
+          Bạn đang yêu cầu xóa vĩnh viễn đơn hàng <strong id="delOrdCodeDisplay" class="font-mono text-rose-700">#--</strong>. Thao tác này sẽ hoàn tồn kho (nếu đơn chưa hủy) và được lưu vào nhật ký quản trị.
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Chọn nhanh lý do xóa</label>
+          <select onchange="if(this.value) document.getElementById('delOrdReasonInput').value = this.value;" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+            <option value="">-- Hoặc tự nhập lý do bên dưới --</option>
+            <option value="Khách yêu cầu hủy và xóa đơn đặt nhầm">Khách yêu cầu hủy và xóa đơn đặt nhầm</option>
+            <option value="Đơn hàng trùng lặp hệ thống">Đơn hàng trùng lặp hệ thống</option>
+            <option value="Đơn kiểm thử / spam không hợp lệ">Đơn kiểm thử / spam không hợp lệ</option>
+            <option value="Không liên lạc được với người đặt">Không liên lạc được với người đặt</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Lý do xóa đơn hàng <span class="text-rose-500">*</span></label>
+          <textarea id="delOrdReasonInput" rows="3" required minlength="3" placeholder="Nhập rõ lý do xóa đơn hàng (bắt buộc)..." class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-rose-500"></textarea>
+        </div>
+        <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
+          <button type="button" onclick="closeDeleteOrderModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Hủy Bỏ</button>
+          <button type="submit" id="delOrdSubmitBtn" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Xác Nhận Xóa Đơn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: THÊM / SỬA BÀI VIẾT TIN TỨC HOA -->
+  <div id="newsPostModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeNewsPostModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl z-10 border border-stone-200">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50">
+        <h3 id="newsPostModalTitle" class="text-base font-bold text-stone-900 font-serif-title">Thêm Bài Viết Mới</h3>
+        <button type="button" onclick="closeNewsPostModal()" class="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <form onsubmit="handleSaveNewsPost(event)" class="p-6 space-y-3.5 text-xs">
+        <input type="hidden" id="newsPostIdInput" value="">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Tiêu Đề Bài Viết <span class="text-rose-500">*</span></label>
+            <input type="text" id="newsPostTitleInput" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-1 focus:ring-rose-500">
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Danh Mục <span class="text-rose-500">*</span></label>
+            <select id="newsPostCategoryInput" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block font-semibold text-stone-700 mb-1">Ảnh Đại Diện (URL hoặc Upload)</label>
+            <div class="flex gap-2">
+              <input type="text" id="newsPostThumbInput" placeholder="uploads/products/bouquets/PRD005/main.webp" class="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+              <label class="px-3 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold cursor-pointer">
+                Upload
+                <input type="file" accept="image/*" class="hidden" onchange="uploadNewsThumbnail(this)">
+              </label>
+            </div>
+          </div>
+          <div>
+            <label class="block font-semibold text-stone-700 mb-1">Trạng Thái</label>
+            <select id="newsPostStatusInput" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+              <option value="published">Xuất bản (Published)</option>
+              <option value="draft">Bản nháp (Draft)</option>
+              <option value="hidden">Ẩn bài viết (Hidden)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Mô Tả Ngắn</label>
+          <textarea id="newsPostExcerptInput" rows="2" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block font-semibold text-stone-700 mb-1">Nội Dung Bài Viết (Hỗ trợ HTML &amp; &lt;img&gt;) <span class="text-rose-500">*</span></label>
+          <textarea id="newsPostContentInput" rows="6" required class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 font-mono text-[11px] focus:outline-none"></textarea>
+        </div>
+        <label class="flex items-center space-x-2 cursor-pointer font-semibold text-stone-700">
+          <input type="checkbox" id="newsPostFeaturedInput" class="rounded text-rose-600">
+          <span>Đánh dấu bài viết Nổi Bật</span>
+        </label>
+        <div class="pt-3 border-t border-stone-100 flex justify-end space-x-2">
+          <button type="button" onclick="closeNewsPostModal()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl font-semibold">Đóng</button>
+          <button type="submit" class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold shadow">Lưu Bài Viết</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: QUẢN LÝ DANH MỤC TIN TỨC -->
+  <div id="newsCategoryModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div onclick="closeNewsCategoryModal()" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm"></div>
+    <div class="relative bg-white rounded-3xl max-w-lg w-full max-h-[88vh] overflow-y-auto shadow-2xl z-10 border border-stone-200">
+      <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50">
+        <h3 class="text-base font-bold text-stone-900 font-serif-title">Danh Mục Tin Tức Hoa</h3>
+        <button type="button" onclick="closeNewsCategoryModal()" class="p-1.5 text-stone-400 hover:text-stone-700 rounded-lg"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <div class="p-6 space-y-4 text-xs">
+        <form onsubmit="handleSaveNewsCategory(event)" class="flex gap-2">
+          <input type="text" id="newNewsCatName" required placeholder="Tên danh mục mới..." class="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-3 py-2 focus:outline-none">
+          <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold">Thêm</button>
+        </form>
+        <div id="newsCategoriesListBox" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: LIGHTBOX ZOOM PHOTO -->
   <div id="adminLightboxModal" class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-black/85 backdrop-blur-sm p-4" onclick="closeAdminLightbox()">
     <button type="button" onclick="closeAdminLightbox()" class="absolute top-4 right-4 text-white hover:text-rose-400 text-2xl p-2 transition">
@@ -2968,6 +3281,6 @@ $adminRole = $roleLabels[$rawRole] ?? 'Nhân Viên';
   <div id="adminToastContainer" class="fixed top-5 right-5 z-[90] flex flex-col items-end space-y-2 pointer-events-none"></div>
 
   <!-- JAVASCRIPT MASTER SPA CONTROLLER -->
-  <script src="js/admin_app.js?v=2.8"></script>
+  <script src="js/admin_app.js?v=3.0"></script>
 </body>
 </html>

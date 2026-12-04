@@ -7,16 +7,16 @@ declare(strict_types=1);
  */
 function bloomora_oauth_config(): array
 {
-    $baseUrl = rtrim((string)bloomora_env('APP_BASE_URL', ''), '/');
-    if ($baseUrl === '' && !empty($_SERVER['HTTP_HOST'])) {
+    $envBaseUrl = rtrim((string)bloomora_env('APP_BASE_URL', ''), '/');
+    $reqBaseUrl = '';
+    if (!empty($_SERVER['HTTP_HOST'])) {
         $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
         $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
         $rootPath = preg_replace('#/api(/.*)?$#', '', $scriptDir);
-        $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim((string)$rootPath, '/');
+        $reqBaseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim((string)$rootPath, '/');
     }
-    if ($baseUrl === '') {
-        $baseUrl = 'http://localhost/flow';
-    }
+
+    $baseUrl = $reqBaseUrl !== '' ? $reqBaseUrl : ($envBaseUrl !== '' ? $envBaseUrl : 'http://localhost/flow');
 
     return [
         'base_url' => $baseUrl,
