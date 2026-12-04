@@ -2,62 +2,117 @@
 declare(strict_types=1);
 
 /**
- * POST /api/chat.php - Bloomora AI Chatbot Assistant Endpoint
+ * API Chatbot AI cho Bloomora Florist
+ * GET  /api/chat.php?action=status          -> Kiểm tra trạng thái dịch vụ AI & phiên đăng nhập
+ * GET  /api/chat.php?action=history&session_id=... -> Lấy lịch sử hội thoại theo quyền phiên
+ * POST /api/chat.php?action=reset           -> Đặt lại phiên trò chuyện mới
+ * POST /api/chat.php                        -> Gửi tin nhắn tới Bloomora AI Assistant
  */
-
 require_once __DIR__ . '/../core/bootstrap.php';
 
+init_secure_session();
+header('Content-Type: application/json; charset=UTF-8');
+
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$sessionUserId = !empty($_SESSION['user_id']) ? (int)$_SESSION['user_id'] : null;
 
 if ($method === 'GET') {
-    // Health check or session history
-    $action = trim((string)($_GET['action'] ?? 'status'));
+    $action = (string)($_GET['action'] ?? 'health');
+
+    if ($action === 'status' || $action === 'health') {
+        $ai = new AIService();
+        $availability = $ai->getAiAvailability();
+        json_response([
+            'success'      => true,
+            'status'       => 'ok',
+            'ai_ready'     => $availability['configured'],
+            'logged_in'    => ($sessionUserId !== null && $sessionUserId > 0),
+        ]);
+    }
+
     if ($action === 'history') {
-        $sessionId = sanitize_string($_GET['session_id'] ?? '', 64);
-        if (empty($sessionId)) {
-            json_response(['success' => false, 'message' => 'Thiếu session_id.'], 400);
+        $sid = ChatValidator::sanitizeSessionId((string)($_GET['session_id'] ?? ''));
+        $repo = new ChatRepository();
+        if ($sid === '' || !$repo->canAccessSession($sid, $sessionUserId)) {
+            json_response([
+                'success'    => true,
+                'session_id' => $sid,
+                'messages'   => [],
+            ]);
         }
-        $pdo = getDBConnection();
-        $stmt = $pdo->prepare("SELECT id, sender, message, intent, metadata, created_at FROM chat_messages WHERE session_id = :sid ORDER BY id ASC LIMIT 50");
-        $stmt->execute([':sid' => $sessionId]);
-        $messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
-        foreach ($messages as &$m) {
-            if (!empty($m['metadata'])) {
-                $m['metadata'] = json_decode((string)$m['metadata'], true);
-            }
-        }
-        json_response(['success' => true, 'session_id' => $sessionId, 'messages' => $messages]);
+
+        json_response([
+            'success'    => true,
+            'session_id' => $sid,
+            'messages'   => $repo->getRecentMessages($sid, 20),
+        ]);
     }
 
-    json_response([
-        'success' => true,
-        'service' => 'Bloomora AI Chatbot Assistant',
-        'status' => 'active',
-        'phase' => 'Phase 1 - Grounded Shopping & Consultation',
-        'timestamp' => bloomora_now()
-    ]);
+    json_response(['success' => false, 'message' => 'Action không hợp lệ.'], 400);
 }
 
-api_only_method('POST');
+if ($method === 'POST') {
+    $input  = get_json_input();
+    $action = (string)($_GET['action'] ?? ($input['action'] ?? 'chat'));
 
-try {
-    $input = get_json_input();
-    $message = sanitize_string($input['message'] ?? '', 1000);
-    $sessionId = sanitize_string($input['session_id'] ?? '', 64);
-    $userId = !empty($input['user_id']) ? (int)$input['user_id'] : null;
-
-    if ($message === '') {
-        json_response(['success' => false, 'message' => 'Nội dung tin nhắn không được để trống.'], 400);
+    if ($action === 'reset') {
+        $oldSid = (string)($input['session_id'] ?? '');
+        $repo   = new ChatRepository();
+        $newSid = $repo->resetSession($oldSid, $sessionUserId);
+        json_response([
+            'success'    => true,
+            'session_id' => $newSid,
+            'message'    => 'Đã khởi tạo cuộc trò chuyện mới.',
+        ]);
     }
 
-    $aiService = new AIService();
-    $result = $aiService->handleMessage($sessionId, $message, $userId);
+    $rateKey = $sessionUserId !== null
+        ? 'user_' . $sessionUserId
+        : 'ip_' . ($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1');
 
-    json_response($result);
-} catch (Throwable $e) {
-    error_log('[Chat API Error] ' . $e->getMessage());
-    json_response([
-        'success' => false,
-        'message' => 'Hệ thống trợ lý AI đang bận. Quý khách vui lòng liên hệ hotline 1900 8888 để được hỗ trợ nhanh nhất.'
-    ], 500);
+    if (!ChatValidator::checkRateLimit($rateKey)) {
+        json_response([
+            'success'    => false,
+            'error_code' => 'RATE_LIMITED',
+            'message'    => 'Bạn gửi tin nhắn hơi nhanh rồi ạ, vui lòng chờ khoảng 1 phút rồi thử lại nhé!',
+            'reply'      => 'Bạn gửi tin nhắn hơi nhanh rồi ạ, vui lòng chờ khoảng 1 phút rồi thử lại nhé!',
+        ], 429);
+    }
+
+    $rawMessage = (string)($input['message'] ?? '');
+    $validated  = ChatValidator::validateMessage($rawMessage);
+    if (empty($validated['ok'])) {
+        $errMsg = (string)($validated['message'] ?? 'Vui lòng nhập nội dung tin nhắn hợp lệ.');
+        json_response([
+            'success'    => false,
+            'error_code' => 'INVALID_INPUT',
+            'message'    => $errMsg,
+            'reply'      => $errMsg,
+        ], 400);
+    }
+
+    $sessionId = ChatValidator::sanitizeSessionId((string)($input['session_id'] ?? ''));
+
+    try {
+        $aiService = new AIService();
+        // Tuyệt đối chỉ truyền $sessionUserId lấy từ $_SESSION['user_id'], bỏ qua mọi user_id từ body
+        $result = $aiService->handleMessage($sessionId, (string)$validated['clean_message'], $sessionUserId);
+
+        if (empty($result['success'])) {
+            $status = ($result['error_code'] ?? '') === 'INVALID_INPUT' ? 400 : 503;
+            json_response($result, $status);
+        }
+
+        json_response($result, 200);
+    } catch (Throwable $e) {
+        error_log('[Bloomora Chat API] ' . $e->getMessage());
+        json_response([
+            'success'    => false,
+            'error_code' => 'SERVER_ERROR',
+            'message'    => 'Hệ thống tư vấn AI tạm thời gặp sự cố. Bạn vui lòng thử lại sau ít phút nhé!',
+            'reply'      => 'Hệ thống tư vấn AI tạm thời gặp sự cố. Bạn vui lòng thử lại sau ít phút nhé!',
+        ], 500);
+    }
 }
+
+json_response(['success' => false, 'message' => 'Phương thức không được hỗ trợ.'], 405);

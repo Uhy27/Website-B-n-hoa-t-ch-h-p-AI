@@ -1,243 +1,431 @@
 /**
- * Bloomora AI Shopping & Flower Consultation Chatbot Widget
- * Phase 1: Grounded Tool-Calling & Dynamic Product Cards
+ * Bloomora AI Assistant Widget (v3.3)
+ * Hội thoại đa lượt thực thụ với Gemini / OpenAI backend, tải lịch sử, nút tạo cuộc trò chuyện mới,
+ * hiển thị thẻ sản phẩm thực tế, tin tức hoa & trạng thái lỗi trung thực khi dịch vụ AI gián đoạn.
  */
-
 (function () {
   'use strict';
 
-  // 1. Session Initialization
-  const STORAGE_KEY = 'bloomora_ai_session_id';
-  let sessionId = localStorage.getItem(STORAGE_KEY);
-  if (!sessionId) {
-    sessionId = 'sess_' + Math.random().toString(36).substring(2, 12) + Date.now().toString(36);
-    localStorage.setItem(STORAGE_KEY, sessionId);
-  }
+  const API_URL = 'api/chat.php';
+  const STORAGE_KEY = 'bloomora_chat_session_id';
+  const FALLBACK_IMG = 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=400&q=80';
+
+  const STARTER_CHIPS = [
+    'Tư vấn hoa sinh nhật dưới 700k',
+    'Hoa khai trương sang trọng',
+    'Hoa hồng đỏ có ý nghĩa gì?',
+    'Shop có mã giảm giá nào không?',
+    'Kiểm tra đơn hàng của tôi'
+  ];
+
+  const MODAL_IDS = [
+    'authModal',
+    'socialAccountsModal',
+    'socialActionModal',
+    'quickViewModal',
+    'productDetailModal',
+    'checkoutModal',
+    'orderSuccessModal',
+    'myOrdersModal',
+    'orderTrackingModal'
+  ];
 
   let isOpen = false;
   let isSending = false;
+  let historyLoaded = false;
+  let sessionId = getOrCreateSessionId();
+  let lastUserMessage = '';
 
-  // 2. Build DOM Elements
-  function createWidgetDOM() {
-    let btn = document.getElementById('bloomora-chat-btn');
-    if (!btn) {
-      btn = document.createElement('button');
-      btn.id = 'bloomora-chat-btn';
-      btn.className = 'bloomora-chat-launcher';
-      btn.setAttribute('aria-label', 'Mở Trợ lý AI Bloomora');
-      btn.innerHTML = `
-        <span class="bloomora-launcher-badge">🌸</span>
-        <span class="font-bold text-xs tracking-wide">Trợ lý AI Bloomora</span>
-      `;
-      btn.style.position = 'fixed';
-      btn.style.bottom = '20px';
-      btn.style.right = '20px';
-      btn.style.zIndex = '30';
-      document.body.appendChild(btn);
+  function getOrCreateSessionId() {
+    try {
+      let sid = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY) || '';
+      sid = sid.replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 64);
+      if (!sid) {
+        sid = 'sess_' + Math.random().toString(36).substring(2, 10) + '_' + Date.now().toString(36);
+      }
+      localStorage.setItem(STORAGE_KEY, sid);
+      sessionStorage.setItem(STORAGE_KEY, sid);
+      return sid;
+    } catch (e) {
+      return 'sess_' + Date.now();
     }
+  }
 
-    // Modal container
-    let modal = document.getElementById('bloomora-chat-modal');
-    if (!modal) {
-      modal = document.createElement('div');
-      modal.id = 'bloomora-chat-modal';
-      modal.className = 'bloomora-chat-window';
-      modal.setAttribute('role', 'dialog');
-      modal.setAttribute('aria-modal', 'true');
-      modal.setAttribute('aria-label', 'Cửa sổ tư vấn hoa AI');
-      modal.innerHTML = `
-        <!-- Header -->
-        <div class="bloomora-chat-header">
-          <div class="bloomora-header-info">
-            <div class="bloomora-header-avatar">
-              <i class="ph ph-flower-lotus"></i>
-            </div>
-            <div class="bloomora-header-text">
-              <h3>Trợ lý Hoa Bloomora</h3>
-              <div class="bloomora-header-status">
-                <span class="bloomora-status-dot"></span>
-                <span>Tư vấn trực tuyến • Chuẩn giá thật</span>
-              </div>
+  function persistSessionId(nextId) {
+    if (!nextId) return;
+    sessionId = String(nextId).replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 64) || sessionId;
+    try {
+      localStorage.setItem(STORAGE_KEY, sessionId);
+      sessionStorage.setItem(STORAGE_KEY, sessionId);
+    } catch (e) {
+      // Bỏ qua nếu trình duyệt chặn storage
+    }
+  }
+
+  function createWidgetDOM() {
+    if (document.getElementById('bloomora-chat-window')) return;
+
+    const chatWin = document.createElement('div');
+    chatWin.id = 'bloomora-chat-window';
+    chatWin.className = 'bloomora-chat-window';
+    chatWin.setAttribute('role', 'dialog');
+    chatWin.setAttribute('aria-label', 'Bloomora AI Assistant');
+
+    chatWin.innerHTML = `
+      <div class="bloomora-chat-header">
+        <div class="bloomora-header-info">
+          <div class="bloomora-header-avatar">
+            <i class="ph-fill ph-flower-lotus"></i>
+          </div>
+          <div class="bloomora-header-text">
+            <h3>Bloomora AI Assistant</h3>
+            <div class="bloomora-header-status">
+              <span class="bloomora-status-dot"></span>
+              <span>Trợ lý tư vấn hoa tươi 24/7</span>
             </div>
           </div>
-          <button id="bloomora-chat-close" class="bloomora-chat-close-btn" aria-label="Đóng chat">
+        </div>
+        <div class="bloomora-header-actions">
+          <button type="button" class="bloomora-header-btn" id="bloomora-chat-reset" title="Cuộc trò chuyện mới" aria-label="Cuộc trò chuyện mới">
+            <i class="ph ph-arrow-counter-clockwise"></i>
+          </button>
+          <button type="button" class="bloomora-chat-close-btn" id="bloomora-chat-close" title="Đóng khung chat" aria-label="Đóng khung chat">
             <i class="ph ph-x"></i>
           </button>
         </div>
+      </div>
+      <div class="bloomora-chat-messages" id="bloomora-chat-msgs"></div>
+      <form class="bloomora-chat-footer" id="bloomora-chat-form" autocomplete="off">
+        <input
+          type="text"
+          id="bloomora-chat-input"
+          class="bloomora-chat-input"
+          maxlength="1000"
+          placeholder="Nhập dịp tặng, ngân sách, tên hoa hoặc mã đơn..."
+        />
+        <button type="submit" id="bloomora-chat-send" class="bloomora-chat-send-btn" title="Gửi tin nhắn" aria-label="Gửi tin nhắn">
+          <i class="ph-fill ph-paper-plane-right"></i>
+        </button>
+      </form>
+    `;
 
-        <!-- Messages Body -->
-        <div id="bloomora-chat-msgs" class="bloomora-chat-messages"></div>
+    document.body.appendChild(chatWin);
 
-        <!-- Footer Input -->
-        <form id="bloomora-chat-form" class="bloomora-chat-footer">
-          <input type="text" id="bloomora-chat-input" class="bloomora-chat-input" 
-                 placeholder="Ví dụ: Hoa trắng dưới 500k tặng mẹ..." 
-                 autocomplete="off" maxlength="300" required />
-          <button type="submit" id="bloomora-chat-send" class="bloomora-chat-send-btn" aria-label="Gửi tin nhắn">
-            <i class="ph ph-paper-plane-right-fill"></i>
-          </button>
-        </form>
-      `;
-      document.body.appendChild(modal);
+    const toggleBtn = document.getElementById('bloomora-chat-btn');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', toggleChat);
     }
 
-    // Event listeners
-    const closeBtn = document.getElementById('bloomora-chat-close');
+    document.getElementById('bloomora-chat-close').addEventListener('click', () => {
+      if (isOpen) toggleChat();
+    });
+
+    document.getElementById('bloomora-chat-reset').addEventListener('click', resetConversation);
+
     const form = document.getElementById('bloomora-chat-form');
     const input = document.getElementById('bloomora-chat-input');
+    const sendBtn = document.getElementById('bloomora-chat-send');
 
-    btn.addEventListener('click', toggleChat);
-    if (closeBtn) closeBtn.addEventListener('click', toggleChat);
+    const syncSendState = () => {
+      sendBtn.disabled = isSending || input.value.trim().length === 0;
+    };
+    input.addEventListener('input', syncSendState);
+    syncSendState();
 
-    if (form) {
-      form.addEventListener('submit', function (e) {
-        e.preventDefault();
-        const val = input.value.trim();
-        if (!val || isSending) return;
-        sendMessage(val);
-        input.value = '';
-      });
-    }
-
-    // Close on Escape
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && isOpen) {
-        toggleChat();
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const txt = input.value.trim();
+      if (txt && !isSending) {
+        sendMessage(txt);
       }
     });
 
-    // Initial greeting bubble
-    showInitialGreeting();
+    const msgsEl = document.getElementById('bloomora-chat-msgs');
+    msgsEl.addEventListener('click', (e) => {
+      const chipBtn = e.target.closest('[data-chat-chip]');
+      if (chipBtn) {
+        const query = chipBtn.getAttribute('data-chat-chip');
+        if (query && !isSending) sendMessage(query);
+        return;
+      }
+
+      const detailBtn = e.target.closest('[data-chat-view]');
+      if (detailBtn) {
+        const pid = Number(detailBtn.getAttribute('data-chat-view'));
+        if (pid > 0) window.bloomoraChatOpenDetail(pid);
+        return;
+      }
+
+      const cartBtn = e.target.closest('[data-chat-cart]');
+      if (cartBtn) {
+        const pid = Number(cartBtn.getAttribute('data-chat-cart'));
+        if (pid > 0) window.bloomoraChatAddToCart(pid);
+        return;
+      }
+
+      const actionBtn = e.target.closest('[data-chat-action]');
+      if (actionBtn) {
+        const actionType = actionBtn.getAttribute('data-chat-action');
+        if (actionType === 'retry' && lastUserMessage && !isSending) {
+          sendMessage(lastUserMessage, { skipUserEcho: true });
+        } else if (actionType === 'open_login') {
+          if (isOpen) toggleChat();
+          if (typeof window.openAuthModal === 'function') {
+            window.openAuthModal('login');
+          }
+        }
+      }
+    });
   }
 
-  function toggleChat() {
-    isOpen = !isOpen;
-    const modal = document.getElementById('bloomora-chat-modal');
-    const input = document.getElementById('bloomora-chat-input');
+  async function toggleChat() {
+    const win = document.getElementById('bloomora-chat-window');
+    if (!win) return;
 
+    isOpen = !isOpen;
     if (isOpen) {
-      modal.classList.add('open');
-      setTimeout(() => input.focus(), 200);
+      win.classList.add('open');
+      if (!historyLoaded) {
+        await loadConversationHistory();
+      }
+      setTimeout(() => {
+        const inp = document.getElementById('bloomora-chat-input');
+        if (inp) inp.focus();
+      }, 220);
       scrollToBottom();
     } else {
-      modal.classList.remove('open');
+      win.classList.remove('open');
+    }
+  }
+
+  async function loadConversationHistory() {
+    historyLoaded = true;
+    const msgsContainer = document.getElementById('bloomora-chat-msgs');
+    if (!msgsContainer) return;
+
+    try {
+      const res = await fetch(`${API_URL}?action=history&session_id=${encodeURIComponent(sessionId)}`, {
+        credentials: 'same-origin'
+      });
+      if (!res.ok) {
+        showInitialGreeting();
+        return;
+      }
+      const data = await res.json();
+      if (data && data.success && Array.isArray(data.messages) && data.messages.length > 0) {
+        msgsContainer.innerHTML = '';
+        data.messages.forEach((m) => {
+          if (m.sender === 'user') {
+            renderUserBubble(m.message || '', formatTimeFromDate(m.created_at));
+          } else if (m.sender === 'bot') {
+            const meta = (m.metadata && typeof m.metadata === 'object') ? m.metadata : {};
+            renderBotBubble(m.message || '', {
+              products: Array.isArray(meta.products) ? meta.products : [],
+              articles: Array.isArray(meta.articles) ? meta.articles : [],
+              actions: Array.isArray(meta.actions) ? meta.actions : [],
+              time: formatTimeFromDate(m.created_at)
+            });
+          }
+        });
+        scrollToBottom();
+      } else {
+        showInitialGreeting();
+      }
+    } catch (e) {
+      showInitialGreeting();
+    }
+  }
+
+  async function resetConversation() {
+    if (isSending) return;
+    const resetBtn = document.getElementById('bloomora-chat-reset');
+    if (resetBtn) resetBtn.disabled = true;
+
+    try {
+      const res = await fetch(`${API_URL}?action=reset`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ action: 'reset', session_id: sessionId })
+      });
+      const data = await res.json();
+      if (data && data.session_id) {
+        persistSessionId(data.session_id);
+      }
+    } catch (e) {
+      persistSessionId('sess_' + Math.random().toString(36).substring(2, 10) + '_' + Date.now().toString(36));
+    } finally {
+      lastUserMessage = '';
+      historyLoaded = true;
+      const msgsContainer = document.getElementById('bloomora-chat-msgs');
+      if (msgsContainer) msgsContainer.innerHTML = '';
+      showInitialGreeting();
+      if (resetBtn) resetBtn.disabled = false;
+      const inp = document.getElementById('bloomora-chat-input');
+      if (inp) inp.focus();
     }
   }
 
   function showInitialGreeting() {
-    const greetingText = `Dạ Bloomora kính chào quý khách! 🌸\n\nEm là **Trợ lý AI của Bloomora**. Em có thể tư vấn mẫu hoa theo **dịp tặng**, **đối tượng nhận**, **màu sắc** và **ngân sách** thật từ tiệm hoa.\n\nBạn có thể thử bấm các gợi ý bên dưới hoặc nhắn trực tiếp cho em nhé:`;
-    const initialChips = [
-      'Hoa trắng dưới 500k tặng mẹ',
-      'Hoa hồng đỏ tặng người yêu',
-      'Kệ hoa khai trương tài lộc',
-      'Cách giữ hoa tươi lâu'
-    ];
-    renderBotBubble(greetingText, [], initialChips);
+    const msgsContainer = document.getElementById('bloomora-chat-msgs');
+    if (!msgsContainer || msgsContainer.children.length > 0) return;
+
+    const greeting =
+      'Xin chào bạn! Em là **Bloomora AI Assistant**.\n' +
+      'Em có thể giúp bạn chọn mẫu hoa theo dịp và ngân sách, kiểm tra tồn kho, xem mã ưu đãi, tìm hiểu ý nghĩa loài hoa hoặc tra cứu đơn hàng Bloomora.\n\n' +
+      'Bạn đang muốn tìm hoa cho dịp nào hôm nay ạ?';
+
+    renderBotBubble(greeting, {
+      chips: STARTER_CHIPS
+    });
   }
 
-  // 3. Send Message to Backend API
-  async function sendMessage(text) {
+  async function sendMessage(text, options = {}) {
     if (isSending) return;
-    isSending = true;
+    const cleanText = String(text || '').trim();
+    if (!cleanText) return;
 
-    // Render User Message
-    renderUserBubble(text);
+    const input = document.getElementById('bloomora-chat-input');
     const sendBtn = document.getElementById('bloomora-chat-send');
-    sendBtn.disabled = true;
 
-    // Show Typing Indicator
-    const typingId = showTypingIndicator();
+    lastUserMessage = cleanText;
+    if (!options.skipUserEcho) {
+      renderUserBubble(cleanText);
+    }
+    input.value = '';
+
+    isSending = true;
+    sendBtn.disabled = true;
     scrollToBottom();
 
+    const typingId = showTypingIndicator();
+
     try {
-      const response = await fetch('api/chat.php', {
+      const response = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
         body: JSON.stringify({
-          session_id: sessionId,
-          message: text
+          message: cleanText,
+          session_id: sessionId
         })
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
       removeTypingIndicator(typingId);
 
-      if (data && data.success) {
-        renderBotBubble(data.message, data.products || [], data.quick_replies || []);
+      if (data && data.session_id) {
+        persistSessionId(data.session_id);
+      }
+
+      if (response.ok && data && data.success) {
+        const replyText = data.reply || data.message || '';
+        renderBotBubble(replyText, {
+          products: Array.isArray(data.products) ? data.products : [],
+          articles: Array.isArray(data.articles) ? data.articles : [],
+          actions: Array.isArray(data.actions) ? data.actions : []
+        });
       } else {
-        renderBotBubble(
-          data.message || 'Dạ hệ thống tư vấn đang bận một chút, quý khách có thể liên hệ hotline 1900 8888 để được hỗ trợ ngay ạ!',
-          [],
-          ['Liên hệ hotline', 'Xem tất cả sản phẩm']
-        );
+        const errMsg = (data && (data.reply || data.message))
+          ? (data.reply || data.message)
+          : 'Xin lỗi bạn, trợ lý Bloomora AI đang gián đoạn kết nối tạm thời. Bạn vui lòng thử gửi lại sau ít phút nhé!';
+        renderBotBubble(errMsg, {
+          isError: true,
+          actions: (data && Array.isArray(data.actions) && data.actions.length > 0)
+            ? data.actions
+            : [{ type: 'retry', label: 'Thử gửi lại' }]
+        });
       }
     } catch (err) {
-      console.error('[Chatbot Error]', err);
+      console.error('[Bloomora Chat]', err);
       removeTypingIndicator(typingId);
       renderBotBubble(
-        'Dạ kết nối với hệ thống tư vấn gặp gián đoạn. Bạn thử lại sau ít giây hoặc gọi trực tiếp Hotline 1900 8888 nhé!',
-        [],
-        ['Thử lại', 'Xem hoa sinh nhật']
+        'Kết nối tới máy chủ tư vấn đang bị gián đoạn. Bạn kiểm tra mạng hoặc bấm thử gửi lại nhé!',
+        {
+          isError: true,
+          actions: [{ type: 'retry', label: 'Thử gửi lại' }]
+        }
       );
     } finally {
       isSending = false;
-      sendBtn.disabled = false;
+      sendBtn.disabled = input.value.trim().length === 0;
+      input.focus();
       scrollToBottom();
     }
   }
 
-  // 4. Render Message Bubbles
-  function renderUserBubble(text) {
+  function renderUserBubble(text, customTime = null) {
     const msgsContainer = document.getElementById('bloomora-chat-msgs');
+    if (!msgsContainer) return;
+
     const row = document.createElement('div');
     row.className = 'bloomora-msg-row user';
     row.innerHTML = `
       <div class="bloomora-msg-bubble">
-        ${escapeHtml(text)}
-        <span class="bloomora-msg-time">${getCurrentTime()}</span>
+        <div>${escapeHtml(text).replace(/\n/g, '<br>')}</div>
+        <span class="bloomora-msg-time">${escapeHtml(customTime || getCurrentTime())}</span>
       </div>
     `;
     msgsContainer.appendChild(row);
   }
 
-  function renderBotBubble(text, products = [], quickReplies = []) {
+  function renderBotBubble(text, opts = {}) {
     const msgsContainer = document.getElementById('bloomora-chat-msgs');
+    if (!msgsContainer) return;
+
+    const products = opts.products || [];
+    const articles = opts.articles || [];
+    const actions  = opts.actions || [];
+    const chips    = opts.chips || [];
+    const isError  = !!opts.isError;
+    const timeStr  = opts.time || getCurrentTime();
+
     const row = document.createElement('div');
     row.className = 'bloomora-msg-row bot';
 
-    let formattedText = formatMarkdown(text);
-
     let html = `
-      <div class="bloomora-msg-bubble">
-        <div>${formattedText}</div>
+      <div class="bloomora-msg-bubble${isError ? ' is-error' : ''}">
+        <div class="bloomora-msg-content">${formatMarkdown(text)}</div>
     `;
 
-    // Render Grounded Product Cards from JSON Payload
-    if (products && products.length > 0) {
+    if (products.length > 0) {
       html += `<div class="bloomora-product-cards">`;
-      products.forEach(p => {
-        const thumb = p.thumbnail || 'https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=400&q=80';
-        const price = p.formatted_price || formatPrice(p.price);
-        const reasonTag = p.match_reasons && p.match_reasons[0] ? p.match_reasons[0] : (p.category_name || 'Hoa tươi thiết kế');
-        const scoreBadge = p.score ? `<span class="bloomora-card-tag">⭐ ${p.score}% phù hợp</span>` : '';
+      products.forEach((p) => {
+        const pid = Number(p.id) || 0;
+        const thumb = p.thumbnail ? escapeHtml(p.thumbnail) : FALLBACK_IMG;
+        const priceStr = escapeHtml(p.formatted_price || formatPrice(p.effective_price || p.price));
+        const oldPriceHtml = p.formatted_original_price
+          ? `<span class="bloomora-card-old-price">${escapeHtml(p.formatted_original_price)}</span>`
+          : '';
+        const stockQty = Number(p.stock_quantity ?? 1);
+        const inStock = stockQty > 0 && p.stock_status !== 'out_of_stock';
+        const stockBadge = inStock
+          ? `<span class="bloomora-stock-badge">Còn ${stockQty}</span>`
+          : `<span class="bloomora-stock-badge is-out">Hết hàng</span>`;
+        const scoreBadge = p.score
+          ? `<span class="bloomora-card-tag">${escapeHtml(String(p.score))}% hợp</span>`
+          : (p.category_name ? `<span class="bloomora-card-tag">${escapeHtml(p.category_name)}</span>` : '');
 
         html += `
-          <div class="bloomora-product-card" data-product-id="${p.id}">
-            <img class="bloomora-card-thumb" src="${thumb}" alt="${escapeHtml(p.name)}" loading="lazy" 
-                 onerror="this.src='https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=400&q=80'" />
+          <div class="bloomora-product-card" data-product-id="${pid}">
+            <img class="bloomora-card-thumb" src="${thumb}" alt="${escapeHtml(p.name || 'Hoa tươi Bloomora')}" loading="lazy"
+                 onerror="this.src='${FALLBACK_IMG}'" />
             <div class="bloomora-card-body">
-              <div class="bloomora-card-title">${escapeHtml(p.name)}</div>
+              <div class="bloomora-card-title">${escapeHtml(p.name || '')}</div>
               <div class="bloomora-card-meta">
-                <span class="bloomora-card-price">${price}</span>
+                <span class="bloomora-card-price">${priceStr}</span>
+                ${oldPriceHtml}
+                ${stockBadge}
                 ${scoreBadge}
               </div>
               <div class="bloomora-card-actions">
-                <button type="button" class="bloomora-card-btn-view" onclick="window.bloomoraChatOpenDetail(${p.id})">
-                  <i class="ph ph-eye"></i> Xem mẫu
+                <button type="button" class="bloomora-card-btn-view" data-chat-view="${pid}">
+                  <i class="ph ph-eye"></i> Xem chi tiết
                 </button>
-                <button type="button" class="bloomora-card-btn-cart" onclick="window.bloomoraChatAddToCart(${p.id})">
-                  <i class="ph ph-shopping-bag"></i> Mua ngay
-                </button>
+                ${inStock ? `
+                <button type="button" class="bloomora-card-btn-cart" data-chat-cart="${pid}">
+                  <i class="ph ph-shopping-bag"></i> Thêm vào giỏ
+                </button>` : ''}
               </div>
             </div>
           </div>
@@ -246,26 +434,43 @@
       html += `</div>`;
     }
 
-    // Render Quick Action Chips
-    if (quickReplies && quickReplies.length > 0) {
-      html += `<div class="bloomora-quick-replies">`;
-      quickReplies.forEach(chip => {
-        html += `<button type="button" class="bloomora-chip" onclick="window.bloomoraChatSendChip('${escapeHtml(chip)}')">${escapeHtml(chip)}</button>`;
+    if (articles.length > 0) {
+      html += `<div class="bloomora-article-list">`;
+      articles.forEach((a) => {
+        const href = a.url ? escapeHtml(a.url) : '#';
+        html += `
+          <a class="bloomora-article-link" href="${href}" target="_blank" rel="noopener">
+            <i class="ph ph-newspaper-clipping"></i>
+            <span>${escapeHtml(a.title || '')}</span>
+          </a>
+        `;
       });
       html += `</div>`;
     }
 
-    html += `
-        <span class="bloomora-msg-time">${getCurrentTime()}</span>
-      </div>
-    `;
+    if (actions.length > 0) {
+      html += `<div class="bloomora-quick-replies">`;
+      actions.forEach((act) => {
+        const type = escapeHtml(act.type || '');
+        const label = escapeHtml(act.label || '');
+        html += `<button type="button" class="bloomora-action-btn" data-chat-action="${type}">${label}</button>`;
+      });
+      html += `</div>`;
+    }
 
+    if (chips.length > 0) {
+      html += `<div class="bloomora-quick-replies">`;
+      chips.forEach((chip) => {
+        html += `<button type="button" class="bloomora-chip" data-chat-chip="${escapeHtml(chip)}">${escapeHtml(chip)}</button>`;
+      });
+      html += `</div>`;
+    }
+
+    html += `<span class="bloomora-msg-time">${escapeHtml(timeStr)}</span></div>`;
     row.innerHTML = html;
     msgsContainer.appendChild(row);
-    scrollToBottom();
   }
 
-  // 5. Typing Indicator
   function showTypingIndicator() {
     const msgsContainer = document.getElementById('bloomora-chat-msgs');
     const id = 'typing-' + Date.now();
@@ -274,12 +479,13 @@
     row.className = 'bloomora-msg-row bot';
     row.innerHTML = `
       <div class="bloomora-typing-bubble">
-        <span class="bloomora-dot"></span>
-        <span class="bloomora-dot"></span>
-        <span class="bloomora-dot"></span>
+        <div class="bloomora-dot"></div>
+        <div class="bloomora-dot"></div>
+        <div class="bloomora-dot"></div>
       </div>
     `;
     msgsContainer.appendChild(row);
+    scrollToBottom();
     return id;
   }
 
@@ -288,143 +494,125 @@
     if (el) el.remove();
   }
 
-  function scrollToBottom() {
-    const msgsContainer = document.getElementById('bloomora-chat-msgs');
-    if (msgsContainer) {
-      msgsContainer.scrollTop = msgsContainer.scrollHeight;
-    }
-  }
-
-  // 6. Global Hooks for Product Card Actions
   window.bloomoraChatOpenDetail = function (productId) {
+    if (isOpen) toggleChat();
     if (typeof window.openQuickView === 'function') {
       window.openQuickView(productId);
-    } else {
-      const card = document.querySelector(`.product-card[data-id="${productId}"]`);
-      if (card) {
-        card.scrollIntoView({ behavior: 'smooth' });
-        card.classList.add('ring-4', 'ring-rose-500');
-        setTimeout(() => card.classList.remove('ring-4', 'ring-rose-500'), 2500);
-      }
+    } else if (typeof window.openProductDetail === 'function') {
+      window.openProductDetail(productId);
     }
   };
 
   window.bloomoraChatAddToCart = function (productId) {
     if (typeof window.addToCart === 'function') {
       window.addToCart(productId, 1);
-      if (typeof window.showToast === 'function') {
-        window.showToast('Đã thêm sản phẩm từ Trợ lý AI vào giỏ hàng!', 'success');
-      }
+      if (isOpen) toggleChat();
     } else {
       window.bloomoraChatOpenDetail(productId);
     }
   };
 
   window.bloomoraChatSendChip = function (query) {
-    if (isSending) return;
-    sendMessage(query);
+    if (!isSending && query) {
+      sendMessage(query);
+    }
   };
 
-  // Helper Utilities
+  function scrollToBottom() {
+    const msgs = document.getElementById('bloomora-chat-msgs');
+    if (msgs) msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function formatMarkdown(text) {
+    let safe = escapeHtml(String(text || ''));
+    safe = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    safe = safe.replace(/__(.*?)__/g, '<strong>$1</strong>');
+    safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+    safe = safe.replace(/\n/g, '<br>');
+    return safe;
+  }
+
   function escapeHtml(str) {
-    if (!str) return '';
-    return str.toString()
+    return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
+      .replace(/'/g, '&#39;');
   }
 
-  function formatMarkdown(text) {
-    if (!text) return '';
-    let s = escapeHtml(text);
-    // Bold **text**
-    s = s.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    // Bullet points
-    s = s.replace(/^[•\-\*]\s+(.*)$/gm, '&bull; $1');
-    // Line breaks
-    s = s.replace(/\n/g, '<br>');
-    return s;
-  }
-
-  function formatPrice(num) {
-    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(num);
+  function formatPrice(val) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return '0đ';
+    return new Intl.NumberFormat('vi-VN').format(n) + 'đ';
   }
 
   function getCurrentTime() {
-    const d = new Date();
-    return d.getHours().toString().padStart(2, '0') + ':' + d.getMinutes().toString().padStart(2, '0');
+    const now = new Date();
+    return now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
   }
 
-  // 7. Auto-hide floating actions & chatbot whenever ANY modal or drawer is open
-  function checkModalsState() {
-    if (typeof window.updateFloatingActionsVisibility === 'function') {
-      window.updateFloatingActionsVisibility();
-      return;
-    }
-
-    const cartDrawer = document.getElementById('cartDrawer');
-    const isCartOpen = cartDrawer && !cartDrawer.classList.contains('translate-x-full');
-    const isCheckoutOpen = document.getElementById('checkoutModal') && !document.getElementById('checkoutModal').classList.contains('hidden');
-    const isQuickViewOpen = document.getElementById('quickViewModal') && !document.getElementById('quickViewModal').classList.contains('hidden');
-    const isAuthOpen = document.getElementById('authModal') && !document.getElementById('authModal').classList.contains('hidden');
-    const isOrdersOpen = document.getElementById('myOrdersModal') && !document.getElementById('myOrdersModal').classList.contains('hidden');
-    const isTrackingOpen = document.getElementById('orderTrackingModal') && !document.getElementById('orderTrackingModal').classList.contains('hidden');
-    const isSuccessOpen = document.getElementById('orderSuccessModal') && !document.getElementById('orderSuccessModal').classList.contains('hidden');
-    const isLightboxOpen = document.getElementById('reviewImageLightbox') && !document.getElementById('reviewImageLightbox').classList.contains('hidden');
-    const isBodyLocked = document.body.classList.contains('overflow-hidden') || document.body.classList.contains('cart-open');
-
-    const shouldHide = isCartOpen || isCheckoutOpen || isQuickViewOpen || isAuthOpen || isOrdersOpen || isTrackingOpen || isSuccessOpen || isLightboxOpen || isBodyLocked;
-
-    const floatingGroup = document.getElementById('floatingActionsGroup');
-    const chatModal = document.getElementById('bloomora-chat-modal');
-
-    if (shouldHide) {
-      if (floatingGroup) {
-        floatingGroup.style.setProperty('display', 'none', 'important');
-        floatingGroup.classList.add('hidden-by-modal');
-      }
-      if (chatModal) {
-        chatModal.classList.remove('open');
-        chatModal.classList.add('hidden-by-modal');
-        isOpen = false;
-      }
-    } else {
-      if (floatingGroup) {
-        floatingGroup.style.display = 'flex';
-        floatingGroup.classList.remove('hidden-by-modal');
-      }
-      if (chatModal) chatModal.classList.remove('hidden-by-modal');
-    }
+  function formatTimeFromDate(mysqlDateTime) {
+    if (!mysqlDateTime) return getCurrentTime();
+    const d = new Date(String(mysqlDateTime).replace(' ', 'T'));
+    if (Number.isNaN(d.getTime())) return getCurrentTime();
+    return d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
   }
 
-  // Setup observer and event listeners
   function initModalStateWatcher() {
-    const observer = new MutationObserver(checkModalsState);
-    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    const syncVisibility = () => {
+      const floatGrp = document.getElementById('floatingActionsGroup');
+      const chatWin = document.getElementById('bloomora-chat-window');
+      let anyModalOpen = document.body.classList.contains('overflow-hidden')
+        || document.body.classList.contains('has-modal-open')
+        || document.body.classList.contains('cart-open');
 
-    const drawer = document.getElementById('cartDrawer');
-    if (drawer) {
-      observer.observe(drawer, { attributes: true, attributeFilter: ['class'] });
-    }
+      if (!anyModalOpen) {
+        const cartDrawer = document.getElementById('cartDrawer');
+        if (cartDrawer && !cartDrawer.classList.contains('translate-x-full')) {
+          anyModalOpen = true;
+        }
+      }
 
-    ['click', 'keydown', 'touchend'].forEach(evt => {
-      document.addEventListener(evt, () => setTimeout(checkModalsState, 80), { passive: true });
+      if (!anyModalOpen) {
+        for (let i = 0; i < MODAL_IDS.length; i++) {
+          const el = document.getElementById(MODAL_IDS[i]);
+          if (el && !el.classList.contains('hidden')) {
+            anyModalOpen = true;
+            break;
+          }
+        }
+      }
+
+      if (anyModalOpen) {
+        if (floatGrp) floatGrp.classList.add('hidden-by-modal');
+        if (chatWin) chatWin.classList.add('hidden-by-modal');
+        if (isOpen) {
+          isOpen = false;
+          if (chatWin) chatWin.classList.remove('open');
+        }
+      } else {
+        if (floatGrp) floatGrp.classList.remove('hidden-by-modal');
+        if (chatWin) chatWin.classList.remove('hidden-by-modal');
+      }
+    };
+
+    const observer = new MutationObserver(syncVisibility);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class', 'style'] });
+
+    const watchIds = MODAL_IDS.concat(['cartDrawer']);
+    watchIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        observer.observe(el, { attributes: true, attributeFilter: ['class', 'style'] });
+      }
     });
 
-    checkModalsState();
+    syncVisibility();
   }
 
-  // Initialize on DOM ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      createWidgetDOM();
-      initModalStateWatcher();
-    });
-  } else {
+  document.addEventListener('DOMContentLoaded', () => {
     createWidgetDOM();
     initModalStateWatcher();
-  }
-
+  });
 })();

@@ -147,7 +147,7 @@
   <script src="assets/js/modules/cart_checkout.js?v=3.1"></script>
   <script src="assets/js/modules/auth_orders.js?v=3.1"></script>
   <script src="assets/js/pages/home.js?v=3.1"></script>
-  <script src="js/chatbot.js?v=2.4"></script>
+  <script src="js/chatbot.js?v=3.3"></script>
 </body>
 
 </html>

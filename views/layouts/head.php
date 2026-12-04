@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="assets/css/base/variables.css?v=3.1">
   <link rel="stylesheet" href="assets/css/components/ui.css?v=3.1">
   <link rel="stylesheet" href="assets/css/pages/reviews_modals.css?v=3.1">
-  <link rel="stylesheet" href="css/chatbot.css?v=2.4">
+  <link rel="stylesheet" href="css/chatbot.css?v=3.3">
 
   <script>
     tailwind.config = {
